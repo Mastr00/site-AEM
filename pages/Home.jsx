@@ -1,8 +1,10 @@
 import React from 'react';
 import { ArrowRight, Users, Heart, Calendar, Globe, GraduationCap } from 'lucide-react';
 import FeatureCard from '../components/ui/FeatureCard';
+import { useLanguage } from '../src/contexts/LanguageContext';
 
 export default function Home({ navigate }) {
+  const { t } = useLanguage();
   return (
     <div className="animate-fade-in">
       {/* Hero Section - Style moderne comme le code de référence */}
@@ -22,21 +24,21 @@ export default function Home({ navigate }) {
             {/* Badge */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-600/10 border border-yellow-600/30 text-yellow-700 text-xs font-bold uppercase tracking-widest mb-2">
               <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
-              Association Étudiante
+              {t('hero.badge')}
             </div>
 
             {/* Main Heading */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-serif font-bold leading-tight md:leading-[1.1]">
-              <span className="text-emerald-900 block">L'Excellence</span>
-              <span className="text-emerald-900 block">Marocaine</span>
+              <span className="text-emerald-900 block">{t('hero.title1')}</span>
+              <span className="text-emerald-900 block">{t('hero.title2')}</span>
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-700 to-red-500 block">
-                sur la Côte d'Azur
+                {t('hero.title3')}
               </span>
             </h1>
 
             {/* Description */}
             <p className="text-base sm:text-lg md:text-xl text-stone-600 max-w-lg mx-auto md:mx-0 leading-relaxed">
-              Bienvenue à l'AEM Nice-PACA. Nous accompagnons, fédérons et célébrons les étudiants marocains de la région.
+              {t('hero.description')}
             </p>
 
             {/* CTA Buttons */}
@@ -45,13 +47,13 @@ export default function Home({ navigate }) {
                 onClick={() => navigate('contact')}
                 className="px-8 py-4 bg-emerald-900 text-white rounded-lg font-semibold hover:bg-emerald-800 transition-all shadow-xl shadow-emerald-900/20 hover:scale-105 flex items-center justify-center gap-2"
               >
-                Nous Rejoindre <ArrowRight size={18} />
+                {t('hero.cta')} <ArrowRight size={18} />
               </button>
               <button
                 onClick={() => navigate('about')}
                 className="px-8 py-4 bg-white border border-stone-200 text-stone-700 rounded-lg font-semibold hover:bg-stone-50 transition-all hover:border-emerald-900/30"
               >
-                En savoir plus
+                {t('hero.learnMore')}
               </button>
             </div>
           </div>

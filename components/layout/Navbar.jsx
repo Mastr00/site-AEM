@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import LanguageSelector from '../../src/components/LanguageSelector';
+import { useLanguage } from '../../src/contexts/LanguageContext';
 
 export default function Navbar({ currentPage, navigate }) {
+  const { t } = useLanguage();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -30,13 +32,12 @@ export default function Navbar({ currentPage, navigate }) {
           />
         </div>
 
-        {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-8">
           {[
-            { label: 'Home', id: 'home' },
-            { label: 'À Propos', id: 'about' },
-            { label: 'Événements', id: 'events' },
-            { label: 'Contact', id: 'contact' }
+            { label: t('nav.home'), id: 'home' },
+            { label: t('nav.about'), id: 'about' },
+            { label: t('nav.events'), id: 'events' },
+            { label: t('nav.contact'), id: 'contact' }
           ].map((item) => (
             <button
               key={item.id}
@@ -56,7 +57,7 @@ export default function Navbar({ currentPage, navigate }) {
             onClick={() => handleNav('contact')}
             className="bg-red-700 hover:bg-red-800 text-white px-6 py-2 rounded-full font-medium transition-all shadow-lg hover:-translate-y-0.5"
           >
-            Rejoindre
+            {t('nav.join')}
           </button>
         </div>
 
@@ -70,10 +71,10 @@ export default function Navbar({ currentPage, navigate }) {
       {isMenuOpen && (
         <div className="absolute top-full left-0 w-full bg-white shadow-xl border-t border-stone-100 flex flex-col p-4 md:hidden animate-in slide-in-from-top-5 duration-300">
           {/* Items identiques au desktop adaptés pour mobile */}
-          <button onClick={() => handleNav('home')} className="py-3 text-left border-b border-stone-100 font-medium">Home</button>
-          <button onClick={() => handleNav('about')} className="py-3 text-left border-b border-stone-100 font-medium">À Propos</button>
-          <button onClick={() => handleNav('events')} className="py-3 text-left border-b border-stone-100 font-medium">Événements</button>
-          <button onClick={() => handleNav('contact')} className="py-3 text-left font-medium">Contact</button>
+          <button onClick={() => handleNav('home')} className="py-3 text-left border-b border-stone-100 font-medium">{t('nav.home')}</button>
+          <button onClick={() => handleNav('about')} className="py-3 text-left border-b border-stone-100 font-medium">{t('nav.about')}</button>
+          <button onClick={() => handleNav('events')} className="py-3 text-left border-b border-stone-100 font-medium">{t('nav.events')}</button>
+          <button onClick={() => handleNav('contact')} className="py-3 text-left font-medium">{t('nav.contact')}</button>
         </div>
       )}
     </nav>
