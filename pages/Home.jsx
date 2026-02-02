@@ -44,7 +44,7 @@ export default function Home({ navigate }) {
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
               <button
-                onClick={() => navigate('contact')}
+                onClick={() => window.open('https://docs.google.com/forms/d/e/1FAIpQLScdTRFW0oBNmDEaZOEh8J2pvjY1rArNNeHYDXfzxeH8geGRaw/viewform?usp=publish-editor', '_blank')}
                 className="px-8 py-4 bg-emerald-900 text-white rounded-lg font-semibold hover:bg-emerald-800 transition-all shadow-xl shadow-emerald-900/20 hover:scale-105 flex items-center justify-center gap-2"
               >
                 {t('hero.cta')} <ArrowRight size={18} />
@@ -140,7 +140,7 @@ export default function Home({ navigate }) {
               {t('cta.description')}
             </p>
             <button
-              onClick={() => navigate('contact')}
+              onClick={() => window.open('https://docs.google.com/forms/d/e/1FAIpQLScdTRFW0oBNmDEaZOEh8J2pvjY1rArNNeHYDXfzxeH8geGRaw/viewform?usp=publish-editor', '_blank')}
               className="px-10 py-5 bg-white text-emerald-900 font-bold rounded-lg shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-1 active:scale-95 flex items-center gap-3 mx-auto hover:bg-stone-50"
             >
               {t('cta.button')}

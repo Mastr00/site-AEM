@@ -54,7 +54,7 @@ export default function About() {
               {timeline.map((item, idx) => (
                 <div key={idx} className="flex gap-6 items-start animate-slide-up" style={{ animationDelay: `${idx * 0.1}s` }}>
                   <div className="flex-shrink-0">
-                    <div className="w-16 h-16 rounded-full bg-gradient-moroccan flex items-center justify-center text-white font-bold shadow-lg">
+                    <div className="w-16 h-16 rounded-full bg-emerald-900 flex items-center justify-center text-yellow-600 font-bold shadow-lg">
                       {item.year}
                     </div>
                   </div>

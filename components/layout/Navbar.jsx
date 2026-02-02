@@ -54,7 +54,7 @@ export default function Navbar({ currentPage, navigate }) {
           {/* Language Selector */}
           <LanguageSelector />
           <button
-            onClick={() => handleNav('contact')}
+            onClick={() => window.open('https://docs.google.com/forms/d/e/1FAIpQLScdTRFW0oBNmDEaZOEh8J2pvjY1rArNNeHYDXfzxeH8geGRaw/viewform?usp=publish-editor', '_blank')}
             className="bg-red-700 hover:bg-red-800 text-white px-6 py-2 rounded-full font-medium transition-all shadow-lg hover:-translate-y-0.5"
           >
             {t('nav.join')}
