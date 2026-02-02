@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import EventCard from '../components/ui/EventCard';
+import { useLanguage } from '../src/contexts/LanguageContext';
 
 export default function Events() {
+    const { t } = useLanguage();
     const [filter, setFilter] = useState('tous');
 
     const allEvents = [
@@ -23,26 +25,26 @@ export default function Events() {
         <div className="pt-10 min-h-screen animate-fade-in bg-stone-50">
             <div className="container mx-auto px-4 py-12">
                 <div className="text-center mb-12">
-                    <h1 className="text-4xl md:text-5xl font-serif font-bold text-emerald-900 mt-2 mb-4 animate-slide-down">Nos Événements</h1>
+                    <h1 className="text-4xl md:text-5xl font-serif font-bold text-emerald-900 mt-2 mb-4 animate-slide-down">{t('events.title')}</h1>
                     <p className="text-lg text-stone-600 max-w-2xl mx-auto animate-slide-up">
-                        Rejoignez-nous pour des expériences inoubliables tout au long de l'année
+                        {t('events.subtitle')}
                     </p>
                 </div>
 
                 {/* Filter Buttons */}
                 <div className="flex flex-wrap justify-center gap-3 mb-12 animate-scale-in">
                     {[
-                        { label: 'Tous', value: 'tous' },
-                        { label: 'Social', value: 'social' },
-                        { label: 'Culturel', value: 'culturel' },
-                        { label: 'Académique', value: 'academique' },
+                        { label: t('events.filters.all'), value: 'tous' },
+                        { label: t('events.filters.social'), value: 'social' },
+                        { label: t('events.filters.cultural'), value: 'culturel' },
+                        { label: t('events.filters.academic'), value: 'academique' },
                     ].map((item) => (
                         <button
                             key={item.value}
                             onClick={() => setFilter(item.value)}
                             className={`px-6 py-2 rounded-full font-semibold transition-all duration-300 transform hover:-translate-y-0.5 ${filter === item.value
-                                    ? 'bg-emerald-900 text-white shadow-lg'
-                                    : 'bg-white text-stone-700 border border-stone-200 hover:border-emerald-300'
+                                ? 'bg-emerald-900 text-white shadow-lg'
+                                : 'bg-white text-stone-700 border border-stone-200 hover:border-emerald-300'
                                 }`}
                         >
                             {item.label}
@@ -66,7 +68,7 @@ export default function Events() {
 
                 {filteredEvents.length === 0 && (
                     <div className="text-center py-20">
-                        <p className="text-stone-500 text-lg">Aucun événement trouvé pour cette catégorie</p>
+                        <p className="text-stone-500 text-lg">{t('events.noEvents')}</p>
                     </div>
                 )}
             </div>

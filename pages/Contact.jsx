@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { Mail, MapPin, Instagram, ArrowRight, Send, CheckCircle, XCircle } from 'lucide-react';
+import { useLanguage } from '../src/contexts/LanguageContext';
 
 export default function Contact() {
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -62,9 +64,9 @@ export default function Contact() {
           {/* Contact Info Colonne Gauche */}
           <div className="space-y-8 animate-slide-up">
             <div>
-              <h1 className="text-4xl font-serif font-bold text-emerald-900 mb-4">Contactez-nous</h1>
+              <h1 className="text-4xl font-serif font-bold text-emerald-900 mb-4">{t('contact.title')}</h1>
               <p className="text-stone-600">
-                Vous avez une question ? Vous souhaitez devenir membre ou partenaire ? N'hésitez pas à nous envoyer un message.
+                {t('contact.subtitle')}
               </p>
             </div>
 
@@ -74,7 +76,7 @@ export default function Contact() {
                   <Mail size={24} />
                 </div>
                 <div>
-                  <h3 className="font-bold text-stone-800">Email</h3>
+                  <h3 className="font-bold text-stone-800">{t('contact.email')}</h3>
                   <p className="text-stone-600">contact@aem-nice.com</p>
                 </div>
               </div>
@@ -83,8 +85,8 @@ export default function Contact() {
                   <MapPin size={24} />
                 </div>
                 <div>
-                  <h3 className="font-bold text-stone-800">Localisation</h3>
-                  <p className="text-stone-600">Campus Fac des Sciences<br />Nice, France</p>
+                  <h3 className="font-bold text-stone-800">{t('contact.location')}</h3>
+                  <p className="text-stone-600">{t('contact.locationAddress')}<br />{t('contact.locationCity')}</p>
                 </div>
               </div>
             </div>
@@ -92,8 +94,8 @@ export default function Contact() {
             {/* Social Proof Box */}
             <div className="gradient-moroccan text-white p-8 rounded-2xl relative overflow-hidden shadow-xl animate-glow-pulse">
               <div className="relative z-10">
-                <h3 className="text-xl font-serif font-bold mb-2">Suivez nos aventures</h3>
-                <p className="text-white/90 text-sm mb-6">Retrouvez toutes nos stories et annonces en temps réel sur Instagram.</p>
+                <h3 className="text-xl font-serif font-bold mb-2">{t('contact.socialTitle')}</h3>
+                <p className="text-white/90 text-sm mb-6">{t('contact.socialDesc')}</p>
                 <a href="https://instagram.com/aem_nice_paca" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-yellow-300 font-bold hover:text-yellow-200 transition-colors animated-underline">
                   @aem_nice_paca <ArrowRight size={16} />
                 </a>
@@ -109,7 +111,7 @@ export default function Contact() {
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-stone-700">Prénom</label>
+                  <label className="text-sm font-bold text-stone-700">{t('contact.form.firstName')}</label>
                   <input
                     required
                     type="text"
@@ -121,7 +123,7 @@ export default function Contact() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-bold text-stone-700">Nom</label>
+                  <label className="text-sm font-bold text-stone-700">{t('contact.form.lastName')}</label>
                   <input
                     required
                     type="text"
@@ -135,7 +137,7 @@ export default function Contact() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-bold text-stone-700">Email</label>
+                <label className="text-sm font-bold text-stone-700">{t('contact.form.email')}</label>
                 <input
                   required
                   type="email"
@@ -148,7 +150,7 @@ export default function Contact() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-bold text-stone-700">Message</label>
+                <label className="text-sm font-bold text-stone-700">{t('contact.form.message')}</label>
                 <textarea
                   required
                   rows="4"
@@ -156,7 +158,7 @@ export default function Contact() {
                   value={formData.message}
                   onChange={handleChange}
                   className="w-full px-4 py-3 bg-stone-50 border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-900/20 focus:border-emerald-900 transition-all"
-                  placeholder="Bonjour, je souhaiterais..."
+                  placeholder={t('contact.form.placeholderMessage')}
                 />
               </div>
 
@@ -168,12 +170,12 @@ export default function Contact() {
                 {status === 'sending' ? (
                   <>
                     <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    Envoi en cours...
+                    {t('contact.form.sending')}
                   </>
                 ) : (
                   <>
                     <Send size={20} />
-                    Envoyer le message
+                    {t('contact.form.send')}
                   </>
                 )}
               </button>
@@ -182,14 +184,14 @@ export default function Contact() {
               {status === 'success' && (
                 <div className="flex items-center gap-3 p-4 bg-emerald-50 border border-emerald-200 rounded-lg text-emerald-900 animate-slide-down">
                   <CheckCircle size={24} className="flex-shrink-0" />
-                  <p className="text-sm font-medium">Message envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.</p>
+                  <p className="text-sm font-medium">{t('contact.form.success')}</p>
                 </div>
               )}
 
               {status === 'error' && (
                 <div className="flex items-center gap-3 p-4 bg-red-50 border border-red-200 rounded-lg text-red-900 animate-slide-down">
                   <XCircle size={24} className="flex-shrink-0" />
-                  <p className="text-sm font-medium">Une erreur s'est produite. Veuillez réessayer.</p>
+                  <p className="text-sm font-medium">{t('contact.form.error')}</p>
                 </div>
               )}
             </form>

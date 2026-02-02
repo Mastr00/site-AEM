@@ -39,6 +39,64 @@
         "description": "Become a member of the AEM Nice-PACA community and participate in our mission of solidarity and excellence.",
         "button": "Contact Us"
     },
+    "about": {
+        "title": "Our Story & Mission",
+        "intro1": "Founded by a group of passionate students, the Moroccan Students Association of Nice-PACA was born from a simple desire: to create a home away from home.",
+        "intro2": "Our mission is twofold: to facilitate the integration of Moroccan students into the academic and social fabric of Nice, while highlighting our rich cultural heritage to the local community.",
+        "vision": {
+            "title": "Vision",
+            "desc": "To become the reference for student mutual aid in the south of France and a cultural bridge between Morocco and France."
+        },
+        "values": {
+            "title": "Values",
+            "desc": "Solidarity, Excellence, Respect and Conviviality are the key words that guide each of our actions."
+        },
+        "timelineTitle": "Our Journey",
+        "timeline": {
+            "2015": "Foundation of the association by 5 passionate students",
+            "2017": "First major cultural event with 200+ participants",
+            "2019": "Partnerships with local universities established",
+            "2023": "Regional expansion throughout PACA"
+        },
+        "stats": {
+            "members": "Members",
+            "events": "Events/year",
+            "experience": "Years of experience",
+            "devoted": "Devoted"
+        }
+    },
+    "events": {
+        "title": "Our Events",
+        "subtitle": "Join us for unforgettable experiences throughout the year",
+        "filters": {
+            "all": "All",
+            "social": "Social",
+            "cultural": "Cultural",
+            "academic": "Academic"
+        },
+        "noEvents": "No events found for this category"
+    },
+    "contact": {
+        "title": "Contact Us",
+        "subtitle": "Do you have a question? Would you like to become a member or partner? Don't hesitate to send us a message.",
+        "email": "Email",
+        "location": "Location",
+        "locationAddress": "Faculty of Sciences Campus",
+        "locationCity": "Nice, France",
+        "socialTitle": "Follow our adventures",
+        "socialDesc": "Find all our stories and announcements in real time on Instagram.",
+        "form": {
+            "firstName": "First Name",
+            "lastName": "Last Name",
+            "email": "Email",
+            "message": "Message",
+            "placeholderMessage": "Hello, I would like...",
+            "sending": "Sending...",
+            "send": "Send Message",
+            "success": "Message sent successfully! We will respond to you as soon as possible.",
+            "error": "An error occurred. Please try again."
+        }
+    },
     "footer": {
         "about": "About",
         "aboutDesc": "The Moroccan Students Association of Nice-PACA has been supporting and uniting Moroccan students since 2010.",

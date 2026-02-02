@@ -39,6 +39,64 @@
         "description": "Devenez membre de la communauté AEM Nice-PACA et participez à notre mission de solidarité et d'excellence.",
         "button": "Contactez-nous"
     },
+    "about": {
+        "title": "Notre Histoire & Mission",
+        "intro1": "Fondée par un groupe d'étudiants passionnés, l'Association des Étudiants Marocains de Nice-PACA est née d'une volonté simple : créer un foyer loin de chez soi.",
+        "intro2": "Notre mission est double : faciliter l'intégration des étudiants marocains dans le tissu académique et social niçois, tout en faisant rayonner notre riche patrimoine culturel auprès de la communauté locale.",
+        "vision": {
+            "title": "Vision",
+            "desc": "Devenir la référence d'entraide étudiante dans le sud de la France et un pont culturel entre le Maroc et la France."
+        },
+        "values": {
+            "title": "Valeurs",
+            "desc": "Solidarité, Excellence, Respect et Convivialité sont les maîtres mots qui guident chacune de nos actions."
+        },
+        "timelineTitle": "Notre Parcours",
+        "timeline": {
+            "2015": "Fondation de l'association par 5 étudiants passionnés",
+            "2017": "Premier grand événement culturel avec 200+ participants",
+            "2019": "Partenariats avec universités locales établis",
+            "2023": "Expansion régionale à toute la PACA"
+        },
+        "stats": {
+            "members": "Membres",
+            "events": "Événements/an",
+            "experience": "Ans d'expérience",
+            "devoted": "Dévoués"
+        }
+    },
+    "events": {
+        "title": "Nos Événements",
+        "subtitle": "Rejoignez-nous pour des expériences inoubliables tout au long de l'année",
+        "filters": {
+            "all": "Tous",
+            "social": "Social",
+            "cultural": "Culturel",
+            "academic": "Académique"
+        },
+        "noEvents": "Aucun événement trouvé pour cette catégorie"
+    },
+    "contact": {
+        "title": "Contactez-nous",
+        "subtitle": "Vous avez une question ? Vous souhaitez devenir membre ou partenaire ? N'hésitez pas à nous envoyer un message.",
+        "email": "Email",
+        "location": "Localisation",
+        "locationAddress": "Campus Fac des Sciences",
+        "locationCity": "Nice, France",
+        "socialTitle": "Suivez nos aventures",
+        "socialDesc": "Retrouvez toutes nos stories et annonces en temps réel sur Instagram.",
+        "form": {
+            "firstName": "Prénom",
+            "lastName": "Nom",
+            "email": "Email",
+            "message": "Message",
+            "placeholderMessage": "Bonjour, je souhaiterais...",
+            "sending": "Envoi en cours...",
+            "send": "Envoyer le message",
+            "success": "Message envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.",
+            "error": "Une erreur s'est produite. Veuillez réessayer."
+        }
+    },
     "footer": {
         "about": "À Propos",
         "aboutDesc": "L'Association des Étudiants Marocains de Nice-PACA accompagne et fédère les étudiants marocains depuis 2010.",
