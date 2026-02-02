@@ -34,6 +34,11 @@
             "desc": "Événements culturels marocains pour célébrer notre patrimoine et partager nos traditions avec la communauté niçoise."
         }
     },
+    "cta": {
+        "title": "Prêt à Rejoindre l'Aventure ?",
+        "description": "Devenez membre de la communauté AEM Nice-PACA et participez à notre mission de solidarité et d'excellence.",
+        "button": "Contactez-nous"
+    },
     "footer": {
         "about": "À Propos",
         "aboutDesc": "L'Association des Étudiants Marocains de Nice-PACA accompagne et fédère les étudiants marocains depuis 2010.",

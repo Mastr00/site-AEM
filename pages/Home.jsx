@@ -133,17 +133,17 @@ export default function Home({ navigate }) {
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6">
-              Prêt à Rejoindre l'Aventure ?
+            <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6 text-yellow-600">
+              {t('cta.title')}
             </h2>
             <p className="text-xl mb-8 text-white/90">
-              Devenez membre de la communauté AEM Nice-PACA et participez à notre mission de solidarité et d'excellence.
+              {t('cta.description')}
             </p>
             <button
               onClick={() => navigate('contact')}
               className="px-10 py-5 bg-white text-emerald-900 font-bold rounded-lg shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-1 active:scale-95 flex items-center gap-3 mx-auto hover:bg-stone-50"
             >
-              Contactez-nous
+              {t('cta.button')}
               <ArrowRight size={24} />
             </button>
           </div>

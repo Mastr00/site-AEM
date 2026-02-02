@@ -34,6 +34,11 @@
             "desc": "Moroccan cultural events to celebrate our heritage and share our traditions with the Nice community."
         }
     },
+    "cta": {
+        "title": "Ready to Join the Adventure?",
+        "description": "Become a member of the AEM Nice-PACA community and participate in our mission of solidarity and excellence.",
+        "button": "Contact Us"
+    },
     "footer": {
         "about": "About",
         "aboutDesc": "The Moroccan Students Association of Nice-PACA has been supporting and uniting Moroccan students since 2010.",
