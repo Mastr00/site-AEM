@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { LanguageProvider } from './src/contexts/LanguageContext';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Home from './pages/Home';
@@ -15,17 +16,19 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-800 font-sans selection:bg-emerald-900 selection:text-white">
-      <Navbar currentPage={currentPage} navigate={navigate} />
-      
-      <main className="pt-20">
-        {currentPage === 'home' && <Home navigate={navigate} />}
-        {currentPage === 'about' && <About />}
-        {currentPage === 'events' && <Events />}
-        {currentPage === 'contact' && <Contact />}
-      </main>
+    <LanguageProvider>
+      <div className="min-h-screen bg-stone-50 text-stone-800 font-sans selection:bg-emerald-900 selection:text-white">
+        <Navbar currentPage={currentPage} navigate={navigate} />
 
-      <Footer navigate={navigate} />
-    </div>
+        <main className="pt-20">
+          {currentPage === 'home' && <Home navigate={navigate} />}
+          {currentPage === 'about' && <About />}
+          {currentPage === 'events' && <Events />}
+          {currentPage === 'contact' && <Contact />}
+        </main>
+
+        <Footer navigate={navigate} />
+      </div>
+    </LanguageProvider>
   );
 }

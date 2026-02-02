@@ -15,7 +15,7 @@ export default function Home({ navigate }) {
           <div className="absolute inset-0 zellige-pattern-css"></div>
         </div>
 
-        <div className="container mx-auto px-4 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+        <div className="container mx-auto px-4 sm:px-6 md:px-8 relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
 
           {/* Left Column - Content */}
           <div className="text-center md:text-left space-y-6 animate-slide-up">
@@ -26,7 +26,7 @@ export default function Home({ navigate }) {
             </div>
 
             {/* Main Heading */}
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif font-bold leading-[1.1]">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-serif font-bold leading-tight md:leading-[1.1]">
               <span className="text-emerald-900 block">L'Excellence</span>
               <span className="text-emerald-900 block">Marocaine</span>
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-700 to-red-500 block">
@@ -35,7 +35,7 @@ export default function Home({ navigate }) {
             </h1>
 
             {/* Description */}
-            <p className="text-lg md:text-xl text-stone-600 max-w-lg mx-auto md:mx-0 leading-relaxed">
+            <p className="text-base sm:text-lg md:text-xl text-stone-600 max-w-lg mx-auto md:mx-0 leading-relaxed">
               Bienvenue à l'AEM Nice-PACA. Nous accompagnons, fédérons et célébrons les étudiants marocains de la région.
             </p>
 

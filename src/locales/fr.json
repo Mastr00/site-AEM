@@ -1,0 +1,28 @@
+{
+    "nav": {
+        "home": "Accueil",
+        "about": "À Propos",
+        "events": "Événements",
+        "contact": "Contact",
+        "join": "Rejoindre"
+    },
+    "hero": {
+        "badge": "Association Étudiante",
+        "title1": "L'Excellence",
+        "title2": "Marocaine",
+        "title3": "sur la Côte d'Azur",
+        "description": "Bienvenue à l'AEM Nice-PACA. Nous accompagnons, fédérons et célébrons les étudiants marocains de la région.",
+        "cta": "Nous Rejoindre",
+        "learnMore": "En savoir plus",
+        "members": "Membres"
+    },
+    "features": {
+        "title": "Pourquoi Nous Rejoindre?",
+        "community": "Communauté Unie",
+        "communityDesc": "Intégrez un réseau d'entraide et de solidarité entre étudiants marocains",
+        "events": "Événements Culturels",
+        "eventsDesc": "Participez à des événements culturels, sportifs et académiques réguliers",
+        "support": "Accompagnement Étudiant",
+        "supportDesc": "Bénéficiez d'un soutien pour vos démarches administratives et votre vie étudiante"
+    }
+}

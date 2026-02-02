@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import LanguageSelector from '../../src/components/LanguageSelector';
 
 export default function Navbar({ currentPage, navigate }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -20,12 +21,12 @@ export default function Navbar({ currentPage, navigate }) {
     <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white/90 backdrop-blur-md shadow-lg py-3' : 'bg-transparent py-5'}`}>
       <div className="container mx-auto px-4 md:px-8 flex justify-between items-center">
 
-        {/* Logo - Just Image, bigger */}
+        {/* Logo - Responsive sizes */}
         <div className="cursor-pointer group" onClick={() => handleNav('home')}>
           <img
             src="/assets/logo.jpeg"
             alt="AEM Logo"
-            className="h-16 md:h-20 w-auto object-contain border-2 border-dore shadow-md group-hover:scale-105 transition-transform rounded-lg"
+            className="h-12 md:h-16 lg:h-20 w-auto object-contain border-2 border-dore shadow-md group-hover:scale-105 transition-transform rounded-lg"
           />
         </div>
 
@@ -48,6 +49,9 @@ export default function Navbar({ currentPage, navigate }) {
               )}
             </button>
           ))}
+
+          {/* Language Selector */}
+          <LanguageSelector />
           <button
             onClick={() => handleNav('contact')}
             className="bg-red-700 hover:bg-red-800 text-white px-6 py-2 rounded-full font-medium transition-all shadow-lg hover:-translate-y-0.5"

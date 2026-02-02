@@ -1,0 +1,28 @@
+{
+    "nav": {
+        "home": "Home",
+        "about": "About",
+        "events": "Events",
+        "contact": "Contact",
+        "join": "Join Us"
+    },
+    "hero": {
+        "badge": "Student Association",
+        "title1": "Moroccan",
+        "title2": "Excellence",
+        "title3": "on the French Riviera",
+        "description": "Welcome to AEM Nice-PACA. We support, unite and celebrate Moroccan students in the region.",
+        "cta": "Join Us",
+        "learnMore": "Learn More",
+        "members": "Members"
+    },
+    "features": {
+        "title": "Why Join Us?",
+        "community": "United Community",
+        "communityDesc": "Join a network of mutual support and solidarity among Moroccan students",
+        "events": "Cultural Events",
+        "eventsDesc": "Participate in regular cultural, sports and academic events",
+        "support": "Student Support",
+        "supportDesc": "Benefit from support for your administrative procedures and student life"
+    }
+}
