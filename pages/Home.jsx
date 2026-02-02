@@ -67,7 +67,7 @@ export default function Home({ navigate }) {
             <div className="absolute inset-0 bg-stone-200 rounded-2xl -rotate-3 border border-stone-300 flex items-center justify-center overflow-hidden">
               <div className="text-center p-8 opacity-40">
                 <Users size={64} className="mx-auto mb-4 text-emerald-900" />
-                <p className="font-serif italic text-stone-600">Photo de groupe / Événement</p>
+                <p className="font-serif italic text-stone-600">{t('hero.imagePlaceholder')}</p>
               </div>
             </div>
 
@@ -78,8 +78,8 @@ export default function Home({ navigate }) {
                   <Heart size={20} fill="currentColor" />
                 </div>
                 <div>
-                  <p className="text-xs text-stone-500 uppercase font-bold">Communauté</p>
-                  <p className="text-emerald-900 font-bold text-lg">+500 Membres</p>
+                  <p className="text-xs text-stone-500 uppercase font-bold">{t('hero.community')}</p>
+                  <p className="text-emerald-900 font-bold text-lg">+500 {t('hero.members')}</p>
                 </div>
               </div>
             </div>
@@ -99,26 +99,26 @@ export default function Home({ navigate }) {
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-emerald-900 mb-4">Nos Piliers</h2>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-emerald-900 mb-4">{t('features.title')}</h2>
             <div className="h-1 w-20 bg-yellow-500 mx-auto rounded-full mb-6"></div>
-            <p className="text-stone-600">L'AEM s'engage pour faciliter l'intégration et la réussite de chaque étudiant marocain à Nice.</p>
+            <p className="text-stone-600">{t('features.subtitle')}</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 stagger-children">
             <FeatureCard
               icon={<GraduationCap size={32} />}
-              title="Accompagnement"
-              desc="Aide aux démarches administratives, logement et inscription universitaire pour les nouveaux arrivants."
+              title={t('features.support.title')}
+              desc={t('features.support.desc')}
             />
             <FeatureCard
               icon={<Users size={32} />}
-              title="Intégration"
-              desc="Rencontres, parrainages et sorties pour créer des liens forts dès votre arrivée sur la Côte d'Azur."
+              title={t('features.integration.title')}
+              desc={t('features.integration.desc')}
             />
             <FeatureCard
               icon={<Calendar size={32} />}
-              title="Culture"
-              desc="Promotion de la culture marocaine à travers des événements festifs et gastronomiques."
+              title={t('features.culture.title')}
+              desc={t('features.culture.desc')}
             />
           </div>
         </div>

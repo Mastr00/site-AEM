@@ -14,15 +14,33 @@
         "description": "Welcome to AEM Nice-PACA. We support, unite and celebrate Moroccan students in the region.",
         "cta": "Join Us",
         "learnMore": "Learn More",
-        "members": "Members"
+        "members": "Members",
+        "community": "Community",
+        "imagePlaceholder": "Group Photo / Event"
     },
     "features": {
-        "title": "Why Join Us?",
-        "community": "United Community",
-        "communityDesc": "Join a network of mutual support and solidarity among Moroccan students",
-        "events": "Cultural Events",
-        "eventsDesc": "Participate in regular cultural, sports and academic events",
-        "support": "Student Support",
-        "supportDesc": "Benefit from support for your administrative procedures and student life"
+        "title": "Our Pillars",
+        "subtitle": "AEM is committed to facilitating the integration and success of every Moroccan student in Nice.",
+        "support": {
+            "title": "Support",
+            "desc": "Help with administrative procedures, housing and university registration for newcomers."
+        },
+        "integration": {
+            "title": "Integration",
+            "desc": "Meetings, mentoring and outings to create strong bonds from your arrival on the French Riviera."
+        },
+        "culture": {
+            "title": "Culture",
+            "desc": "Moroccan cultural events to celebrate our heritage and share our traditions with the Nice community."
+        }
+    },
+    "footer": {
+        "about": "About",
+        "aboutDesc": "The Moroccan Students Association of Nice-PACA has been supporting and uniting Moroccan students since 2010.",
+        "quickLinks": "Quick Links",
+        "followUs": "Follow Us",
+        "rights": "All rights reserved.",
+        "madeWith": "Made with",
+        "by": "by the AEM Nice-PACA team"
     }
 }

@@ -14,15 +14,33 @@
         "description": "Bienvenue à l'AEM Nice-PACA. Nous accompagnons, fédérons et célébrons les étudiants marocains de la région.",
         "cta": "Nous Rejoindre",
         "learnMore": "En savoir plus",
-        "members": "Membres"
+        "members": "Membres",
+        "community": "Communauté",
+        "imagePlaceholder": "Photo de groupe / Événement"
     },
     "features": {
-        "title": "Pourquoi Nous Rejoindre?",
-        "community": "Communauté Unie",
-        "communityDesc": "Intégrez un réseau d'entraide et de solidarité entre étudiants marocains",
-        "events": "Événements Culturels",
-        "eventsDesc": "Participez à des événements culturels, sportifs et académiques réguliers",
-        "support": "Accompagnement Étudiant",
-        "supportDesc": "Bénéficiez d'un soutien pour vos démarches administratives et votre vie étudiante"
+        "title": "Nos Piliers",
+        "subtitle": "L'AEM s'engage pour faciliter l'intégration et la réussite de chaque étudiant marocain à Nice.",
+        "support": {
+            "title": "Accompagnement",
+            "desc": "Aide aux démarches administratives, logement et inscription universitaire pour les nouveaux arrivants."
+        },
+        "integration": {
+            "title": "Intégration",
+            "desc": "Rencontres, parrainages et sorties pour créer des liens forts dès votre arrivée sur la Côte d'Azur."
+        },
+        "culture": {
+            "title": "Culture",
+            "desc": "Événements culturels marocains pour célébrer notre patrimoine et partager nos traditions avec la communauté niçoise."
+        }
+    },
+    "footer": {
+        "about": "À Propos",
+        "aboutDesc": "L'Association des Étudiants Marocains de Nice-PACA accompagne et fédère les étudiants marocains depuis 2010.",
+        "quickLinks": "Liens Rapides",
+        "followUs": "Suivez-nous",
+        "rights": "Tous droits réservés.",
+        "madeWith": "Fait avec",
+        "by": "par l'équipe AEM Nice-PACA"
     }
 }
