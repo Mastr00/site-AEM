@@ -1,12 +1,14 @@
 import { createClient } from '@supabase/supabase-js';
 
 /**
- * Supabase client for the public-facing website.
+ * Supabase client for the AEM Nice-PACA site.
  *
- * Uses the PUBLISHABLE key (safe to expose in frontend code). All write access
- * is guarded by Row-Level-Security policies — anon can only INSERT into
- * `membership_applications` and only when consent_privacy is true. Nothing
- * is readable from the public JS client.
+ * Uses the PUBLISHABLE (anon) key — safe to expose in frontend code. All
+ * access is guarded by Row-Level-Security:
+ *   - `anon` or signed-in users can INSERT into membership_applications
+ *     ONLY if consent_privacy = true
+ *   - Only authenticated users whose email is in the admin allow-list
+ *     can SELECT / UPDATE (see admin_rls migration)
  *
  * Env vars override the defaults for flexibility (e.g. staging project).
  */
@@ -21,7 +23,20 @@ const SUPABASE_PUBLISHABLE_KEY =
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
-    persistSession: false,
-    autoRefreshToken: false,
+    // Persist the admin session across reloads (stored in localStorage)
+    persistSession: true,
+    autoRefreshToken: true,
+    // Auto-detect the `?code=...` or `#access_token=...` returned by magic links
+    detectSessionInUrl: true,
   },
 });
+
+/**
+ * Email addresses allowed to access /admin. Must match the RLS policy on the
+ * `membership_applications` table — editing this list in the frontend alone
+ * is NOT enough, you must also update the RLS policy in Supabase.
+ */
+export const ADMIN_EMAILS = ['aem.nice.contact@gmail.com'];
+
+export const isAdminEmail = (email) =>
+  !!email && ADMIN_EMAILS.map((e) => e.toLowerCase()).includes(email.toLowerCase());
