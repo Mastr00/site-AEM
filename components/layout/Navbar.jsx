@@ -43,7 +43,7 @@ export default function Navbar({ currentPage, navigate }) {
 
           <div className="cursor-pointer group" onClick={() => handleNav('home')}>
             <img
-              src="/assets/logo.jpeg"
+              src="/logo.jpeg"
               alt="AEM Logo"
               className="h-12 md:h-16 lg:h-20 w-auto object-contain border-2 border-dore shadow-md group-hover:scale-105 transition-transform rounded-lg press"
             />
@@ -121,7 +121,7 @@ export default function Navbar({ currentPage, navigate }) {
           ></div>
           <div className="relative flex flex-col h-full items-center justify-center px-6">
             <img
-              src="/assets/logo.jpeg"
+              src="/logo.jpeg"
               alt="AEM Logo"
               className="h-24 w-auto rounded-2xl border-2 border-yellow-500 shadow-2xl mb-12"
             />

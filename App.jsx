@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { LanguageProvider } from './src/contexts/LanguageContext';
 import { ThemeProvider } from './src/contexts/ThemeContext';
 import Navbar from './components/layout/Navbar';
@@ -34,6 +36,8 @@ export default function App() {
 
           <Footer navigate={navigate} />
           <BottomNav currentPage={currentPage} navigate={navigate} />
+          <Analytics />
+          <SpeedInsights />
         </div>
       </LanguageProvider>
     </ThemeProvider>

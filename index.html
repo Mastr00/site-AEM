@@ -2,29 +2,126 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Association des Étudiants Marocains de Nice-PACA - Entraide, culture et convivialité pour les étudiants marocains dans le sud de la France." />
-    <meta name="keywords" content="AEM, étudiants marocains, Nice, PACA, association étudiante, culture marocaine" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#064e3b" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1419" media="(prefers-color-scheme: dark)" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="/logo.jpeg" />
+    <link rel="apple-touch-icon" href="/logo.jpeg" />
+
+    <!-- Primary SEO -->
+    <title>AEM Nice-PACA — Association des Étudiants Marocains de Nice et Côte d'Azur</title>
+    <meta name="description" content="Association des Étudiants Marocains de Nice-PACA : accompagnement, intégration et événements culturels pour les étudiants marocains sur la Côte d'Azur. Rejoignez notre communauté à Nice, Sophia Antipolis, Cannes et Marseille." />
+    <meta name="keywords" content="AEM, AEM Nice, AEM PACA, étudiants marocains Nice, association marocaine Nice, association étudiante Nice, étudiants marocains France, communauté marocaine Nice, étudiants marocains Côte d'Azur, association loi 1901 Nice, étudiants Sophia Antipolis, Marseille étudiants marocains, Université Côte d'Azur, Ftour étudiants Nice, diaspora marocaine France" />
     <meta name="author" content="AEM Nice-PACA" />
-    
-    <!-- Open Graph Meta Tags -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta name="geo.region" content="FR-06" />
+    <meta name="geo.placename" content="Nice" />
+    <meta name="geo.position" content="43.7102;7.2620" />
+    <meta name="ICBM" content="43.7102, 7.2620" />
+
+    <!-- Canonical & alternates -->
+    <link rel="canonical" href="https://aem-nice-paca.vercel.app/" />
+    <link rel="alternate" hreflang="fr" href="https://aem-nice-paca.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://aem-nice-paca.vercel.app/?lang=en" />
+    <link rel="alternate" hreflang="ar" href="https://aem-nice-paca.vercel.app/?lang=ar" />
+    <link rel="alternate" hreflang="x-default" href="https://aem-nice-paca.vercel.app/" />
+
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="AEM Nice-PACA - Association des Étudiants Marocains" />
-    <meta property="og:description" content="L'association de référence pour les étudiants marocains de Nice et la région PACA" />
-    <meta property="og:image" content="/og-image.jpg" />
-    
-    <!-- Google Fonts -->
+    <meta property="og:site_name" content="AEM Nice-PACA" />
+    <meta property="og:title" content="AEM Nice-PACA — Association des Étudiants Marocains de Nice" />
+    <meta property="og:description" content="Accompagnement, intégration et événements culturels pour les étudiants marocains sur la Côte d'Azur." />
+    <meta property="og:image" content="https://aem-nice-paca.vercel.app/logo.jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo AEM Nice-PACA" />
+    <meta property="og:url" content="https://aem-nice-paca.vercel.app/" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_MA" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AEM Nice-PACA — Association des Étudiants Marocains" />
+    <meta name="twitter:description" content="L'association de référence des étudiants marocains de Nice et région PACA." />
+    <meta name="twitter:image" content="https://aem-nice-paca.vercel.app/logo.jpeg" />
+
+    <!-- PWA manifest -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Preconnect fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
-    <title>AEM Nice-PACA - Association des Étudiants Marocains</title>
+
+    <!-- Structured Data : Organization / NGO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "NGO",
+      "name": "Association des Étudiants Marocains Nice-PACA",
+      "alternateName": ["AEM Nice-PACA", "AEM Nice"],
+      "url": "https://aem-nice-paca.vercel.app/",
+      "logo": "https://aem-nice-paca.vercel.app/logo.jpeg",
+      "image": "https://aem-nice-paca.vercel.app/logo.jpeg",
+      "description": "Association étudiante loi 1901 fédérant les étudiants marocains de la région Provence-Alpes-Côte d'Azur.",
+      "foundingDate": "2026-01-26",
+      "legalName": "ASSOCIATION DES ETUDIANTS MAROCAINS NICE - PACA",
+      "taxID": "103637872",
+      "vatID": "FR-RNA-W062020853",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "7 Boulevard Auguste Raynaud",
+        "addressLocality": "Nice",
+        "postalCode": "06100",
+        "addressRegion": "Provence-Alpes-Côte d'Azur",
+        "addressCountry": "FR"
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Provence-Alpes-Côte d'Azur"
+      },
+      "memberOf": {
+        "@type": "Organization",
+        "name": "Économie Sociale et Solidaire"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "email": "aem.nice.contact@gmail.com",
+        "availableLanguage": ["French", "Arabic", "English"]
+      },
+      "sameAs": [
+        "https://instagram.com/aem_nice_paca"
+      ]
+    }
+    </script>
+
+    <!-- Structured Data : WebSite with SearchAction -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "AEM Nice-PACA",
+      "url": "https://aem-nice-paca.vercel.app/",
+      "inLanguage": ["fr-FR", "en-US", "ar-MA"],
+      "publisher": {
+        "@type": "NGO",
+        "name": "Association des Étudiants Marocains Nice-PACA"
+      }
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="padding:2rem;font-family:sans-serif;text-align:center">
+        Ce site nécessite JavaScript pour fonctionner. Merci de l'activer dans votre navigateur.
+      </p>
+    </noscript>
     <script type="module" src="/main.jsx"></script>
   </body>
 </html>

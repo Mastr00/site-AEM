@@ -1,0 +1,26 @@
+{
+  "name": "AEM Nice-PACA — Association des Étudiants Marocains",
+  "short_name": "AEM Nice-PACA",
+  "description": "Association des Étudiants Marocains de Nice et région PACA",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fafaf9",
+  "theme_color": "#064e3b",
+  "icons": [
+    {
+      "src": "/logo.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "social", "lifestyle"]
+}
