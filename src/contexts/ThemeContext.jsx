@@ -4,12 +4,9 @@ const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
+    // Light mode by default — only switch to dark if the user explicitly toggled it
     const saved = typeof window !== 'undefined' ? localStorage.getItem('theme') : null;
-    if (saved) return saved;
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-    return 'light';
+    return saved === 'dark' ? 'dark' : 'light';
   });
 
   useEffect(() => {

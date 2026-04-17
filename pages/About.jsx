@@ -1,5 +1,5 @@
 import React from 'react';
-import { Users, Award, Target, Heart, Sparkles, Calendar } from 'lucide-react';
+import { Users, Award, Target, Heart, BadgeCheck, Calendar } from 'lucide-react';
 import { useLanguage } from '../src/contexts/LanguageContext';
 import { useScrollReveal } from '../src/hooks/useScrollReveal';
 import ZelligeDivider from '../components/ui/ZelligeDivider';
@@ -27,7 +27,7 @@ export default function About() {
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-4xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-900/10 dark:bg-yellow-500/10 border border-emerald-900/20 dark:border-yellow-500/30 text-emerald-900 dark:text-yellow-400 text-xs font-bold uppercase tracking-widest mb-4 reveal">
-            <Sparkles size={14} />
+            <BadgeCheck size={14} />
             <span>Association Loi 1901 — RNA W062020853</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-emerald-900 mb-6 reveal">{t('about.title')}</h1>

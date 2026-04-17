@@ -95,17 +95,29 @@ export default function Home({ navigate }) {
 
         </div>
 
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-          <div className="w-6 h-10 border-2 border-yellow-600 rounded-full flex items-start justify-center p-2">
-            <div className="w-1 h-2 bg-yellow-600 rounded-full"></div>
-          </div>
-        </div>
+        <button
+          onClick={() => {
+            document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' });
+          }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 group flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/80 dark:bg-stone-800/80 backdrop-blur-md border border-yellow-600/30 text-emerald-900 dark:text-yellow-400 text-xs font-semibold uppercase tracking-[0.2em] shadow-lg hover:shadow-xl hover:border-yellow-600 transition-all press"
+          aria-label="Découvrir la suite"
+        >
+          <span>Découvrir</span>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 14 14"
+            className="group-hover:translate-y-0.5 transition-transform"
+          >
+            <path d="M7 2 L7 11 M3 7 L7 11 L11 7" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
       </section>
 
       <ZelligeDivider className="container mx-auto px-4" />
 
       {/* Features */}
-      <section className="py-20 bg-white dark:bg-stone-900">
+      <section id="features" className="py-20 bg-white dark:bg-stone-900">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16 reveal">
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-emerald-900 mb-4">{t('features.title')}</h2>

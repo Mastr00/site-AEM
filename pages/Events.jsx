@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Instagram, Calendar, Sparkles } from 'lucide-react';
+import { Instagram, Calendar, BadgeCheck } from 'lucide-react';
 import EventCard from '../components/ui/EventCard';
 import ZelligeDivider from '../components/ui/ZelligeDivider';
 import { useLanguage } from '../src/contexts/LanguageContext';
@@ -27,7 +27,7 @@ export default function Events() {
             <div className="container mx-auto px-4 py-12">
                 <div className="text-center mb-12">
                     <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-600/10 border border-yellow-600/30 text-yellow-700 dark:text-yellow-400 text-xs font-bold uppercase tracking-widest mb-4 reveal">
-                        <Sparkles size={14} />
+                        <BadgeCheck size={14} />
                         <span>Programmation 2026</span>
                     </div>
                     <h1 className="text-4xl md:text-5xl font-serif font-bold text-emerald-900 mt-2 mb-4 reveal">{t('events.title')}</h1>

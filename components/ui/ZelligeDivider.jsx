@@ -1,19 +1,33 @@
 import React from 'react';
 
+/**
+ * Zellige divider — authentic Moroccan khatem (8-point star / Seal of Solomon)
+ * built from two overlapping squares rotated 45°, framed with concentric geometry.
+ */
 export default function ZelligeDivider({ className = '' }) {
   return (
-    <div className={`flex items-center gap-4 my-10 ${className}`}>
-      <div className="flex-1 h-px bg-gradient-to-r from-transparent via-yellow-600/40 to-transparent"></div>
-      <svg width="40" height="40" viewBox="0 0 40 40" className="text-yellow-600 flex-shrink-0" aria-hidden="true">
-        <g fill="currentColor" opacity="0.8">
-          <path d="M20 2 L23 12 L33 12 L25.5 18.5 L28.5 28.5 L20 22 L11.5 28.5 L14.5 18.5 L7 12 L17 12 Z" />
+    <div className={`flex items-center justify-center gap-6 my-12 ${className}`}>
+      <div className="flex-1 h-px bg-gradient-to-r from-transparent via-yellow-600/50 to-yellow-600/20"></div>
+
+      <svg
+        width="44"
+        height="44"
+        viewBox="0 0 44 44"
+        className="text-yellow-600 flex-shrink-0"
+        aria-hidden="true"
+      >
+        {/* Outer circle */}
+        <circle cx="22" cy="22" r="20" fill="none" stroke="currentColor" strokeWidth="0.6" opacity="0.35" />
+        {/* Two overlapping squares = 8-point Khatem */}
+        <g fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round">
+          <rect x="8" y="8" width="28" height="28" />
+          <rect x="8" y="8" width="28" height="28" transform="rotate(45 22 22)" />
         </g>
-        <g fill="none" stroke="currentColor" strokeWidth="1" opacity="0.5">
-          <path d="M20 6 L20 34 M6 20 L34 20 M10 10 L30 30 M30 10 L10 30" />
-          <circle cx="20" cy="20" r="15" />
-        </g>
+        {/* Center dot */}
+        <circle cx="22" cy="22" r="2" fill="currentColor" />
       </svg>
-      <div className="flex-1 h-px bg-gradient-to-r from-transparent via-yellow-600/40 to-transparent"></div>
+
+      <div className="flex-1 h-px bg-gradient-to-r from-yellow-600/20 via-yellow-600/50 to-transparent"></div>
     </div>
   );
 }
