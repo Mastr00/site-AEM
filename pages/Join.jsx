@@ -348,7 +348,7 @@ function FieldError({ error }) {
 /* ---------- Step 1: Identity ---------- */
 function Step1({ form, update, errors, t }) {
   return (
-    <div className="space-y-5 reveal">
+    <div className="space-y-5 animate-fade-in">
       <StepHeader icon={User} title={t('join.step1Title')} />
 
       <div className="grid sm:grid-cols-2 gap-4">
@@ -417,7 +417,7 @@ function Step2({ form, update, errors, t }) {
   const levelKeys = ['l1', 'l2', 'l3', 'm1', 'm2', 'phd', 'other'];
   const currentYear = new Date().getFullYear();
   return (
-    <div className="space-y-5 reveal">
+    <div className="space-y-5 animate-fade-in">
       <StepHeader icon={GraduationCap} title={t('join.step2Title')} />
 
       <div>
@@ -498,7 +498,7 @@ function Step2({ form, update, errors, t }) {
 function Step3({ form, update, errors, t }) {
   const referralKeys = ['instagram', 'word', 'friend', 'university', 'search', 'other'];
   return (
-    <div className="space-y-5 reveal">
+    <div className="space-y-5 animate-fade-in">
       <StepHeader icon={Heart} title={t('join.step3Title')} />
 
       <div>
