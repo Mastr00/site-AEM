@@ -2,7 +2,17 @@
   "permissions": {
     "allow": [
       "Bash(npm run *)",
-      "Bash(npm install *)"
+      "Bash(npm install *)",
+      "mcp__5d2ea08d-df43-4ae3-a571-dc48b7fb3809__list_organizations",
+      "mcp__5d2ea08d-df43-4ae3-a571-dc48b7fb3809__list_projects",
+      "mcp__5d2ea08d-df43-4ae3-a571-dc48b7fb3809__get_cost",
+      "mcp__5d2ea08d-df43-4ae3-a571-dc48b7fb3809__confirm_cost",
+      "mcp__5d2ea08d-df43-4ae3-a571-dc48b7fb3809__create_project",
+      "mcp__5d2ea08d-df43-4ae3-a571-dc48b7fb3809__apply_migration",
+      "mcp__5d2ea08d-df43-4ae3-a571-dc48b7fb3809__get_project_url",
+      "mcp__5d2ea08d-df43-4ae3-a571-dc48b7fb3809__get_publishable_keys",
+      "Bash(npm list *)",
+      "mcp__5d2ea08d-df43-4ae3-a571-dc48b7fb3809__pause_project"
     ]
   }
 }

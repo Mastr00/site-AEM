@@ -11,11 +11,7 @@ export default function BottomNav({ currentPage, navigate }) {
     { id: 'contact', icon: Mail, label: t('nav.contact') },
   ];
 
-  const openJoin = () =>
-    window.open(
-      'https://docs.google.com/forms/d/e/1FAIpQLScdTRFW0oBNmDEaZOEh8J2pvjY1rArNNeHYDXfzxeH8geGRaw/viewform?usp=publish-editor',
-      '_blank'
-    );
+  const joinActive = currentPage === 'join';
 
   return (
     <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-stone-900/95 backdrop-blur-xl border-t border-stone-200 dark:border-stone-700 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
@@ -45,8 +41,13 @@ export default function BottomNav({ currentPage, navigate }) {
           );
         })}
         <button
-          onClick={openJoin}
-          className="flex flex-col items-center gap-1 px-4 py-2 rounded-xl bg-red-700 text-white press -translate-y-2 shadow-lg shadow-red-700/30"
+          onClick={() => navigate('join')}
+          aria-current={joinActive ? 'page' : undefined}
+          className={`flex flex-col items-center gap-1 px-4 py-2 rounded-xl text-white press -translate-y-2 shadow-lg transition-all ${
+            joinActive
+              ? 'bg-red-800 shadow-red-800/40 ring-2 ring-yellow-500'
+              : 'bg-red-700 shadow-red-700/30 hover:bg-red-800'
+          }`}
         >
           <UserPlus size={22} strokeWidth={2.5} />
           <span className="text-[10px] font-semibold">{t('nav.join')}</span>

@@ -26,8 +26,7 @@ export default function Navbar({ currentPage, navigate }) {
     setIsMenuOpen(false);
   };
 
-  const openJoin = () =>
-    window.open('https://docs.google.com/forms/d/e/1FAIpQLScdTRFW0oBNmDEaZOEh8J2pvjY1rArNNeHYDXfzxeH8geGRaw/viewform?usp=publish-editor', '_blank');
+  const openJoin = () => handleNav('join');
 
   const navItems = [
     { label: t('nav.home'), id: 'home' },

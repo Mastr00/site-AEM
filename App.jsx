@@ -11,6 +11,7 @@ import About from './pages/About';
 import Events from './pages/Events';
 import Contact from './pages/Contact';
 import Legal from './pages/Legal';
+import Join from './pages/Join';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState('home');
@@ -32,6 +33,7 @@ export default function App() {
             {currentPage === 'events' && <Events />}
             {currentPage === 'contact' && <Contact />}
             {currentPage === 'legal' && <Legal />}
+            {currentPage === 'join' && <Join navigate={navigate} />}
           </main>
 
           <Footer navigate={navigate} />
