@@ -77,7 +77,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <h3 className="font-bold text-stone-800">{t('contact.email')}</h3>
-                  <p className="text-stone-600">contact@aem-nice.com</p>
+                  <a href="mailto:aem.nice.contact@gmail.com" className="text-stone-600 hover:text-emerald-900 transition-colors">aem.nice.contact@gmail.com</a>
                 </div>
               </div>
               <div className="flex items-start gap-4 group cursor-pointer">

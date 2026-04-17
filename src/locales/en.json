@@ -4,10 +4,11 @@
         "about": "About",
         "events": "Events",
         "contact": "Contact",
-        "join": "Join Us"
+        "join": "Join Us",
+        "legal": "Legal Notice"
     },
     "hero": {
-        "badge": "Student Association",
+        "badge": "Student Association · Since 2026",
         "title1": "Moroccan",
         "title2": "Excellence",
         "title3": "on the French Riviera",
@@ -16,6 +17,7 @@
         "learnMore": "Learn More",
         "members": "Members",
         "community": "Community",
+        "growing": "A growing community",
         "imagePlaceholder": "Group Photo / Event"
     },
     "features": {
@@ -41,7 +43,7 @@
     },
     "about": {
         "title": "Our Story & Mission",
-        "intro1": "Founded by a group of passionate students, the Moroccan Students Association of Nice-PACA was born from a simple desire: to create a home away from home.",
+        "intro1": "Founded on January 26, 2026 by a group of passionate students, the Moroccan Students Association of Nice-PACA was born from a simple desire: to create a home away from home.",
         "intro2": "Our mission is twofold: to facilitate the integration of Moroccan students into the academic and social fabric of Nice, while highlighting our rich cultural heritage to the local community.",
         "vision": {
             "title": "Vision",
@@ -53,15 +55,19 @@
         },
         "timelineTitle": "Our Journey",
         "timeline": {
-            "2015": "Foundation of the association by 5 passionate students",
-            "2017": "First major cultural event with 200+ participants",
-            "2019": "Partnerships with local universities established",
-            "2023": "Regional expansion throughout PACA"
+            "item1Year": "Jan 2026",
+            "item1": "Official creation of the association",
+            "item2Year": "Feb 2026",
+            "item2": "Launch of the first student support network in Nice",
+            "item3Year": "Mar 2026",
+            "item3": "First cultural and integration events",
+            "item4Year": "Tomorrow",
+            "item4": "Expansion across the PACA region and university partnerships"
         },
         "stats": {
-            "members": "Members",
-            "events": "Events/year",
-            "experience": "Years of experience",
+            "members": "Active members",
+            "events": "Planned events",
+            "experience": "Year of founding",
             "devoted": "Devoted"
         }
     },
@@ -74,15 +80,18 @@
             "cultural": "Cultural",
             "academic": "Academic"
         },
-        "noEvents": "No events found for this category"
+        "noEvents": "No events found for this category",
+        "emptyTitle": "First events coming soon",
+        "emptyDesc": "The association was just created. Follow us on Instagram to stay updated on upcoming announcements.",
+        "emptyCta": "Follow us on Instagram"
     },
     "contact": {
         "title": "Contact Us",
         "subtitle": "Do you have a question? Would you like to become a member or partner? Don't hesitate to send us a message.",
         "email": "Email",
-        "location": "Location",
-        "locationAddress": "Faculty of Sciences Campus",
-        "locationCity": "Nice, France",
+        "location": "Registered office",
+        "locationAddress": "7 Boulevard Auguste Raynaud",
+        "locationCity": "06100 Nice, France",
         "socialTitle": "Follow our adventures",
         "socialDesc": "Find all our stories and announcements in real time on Instagram.",
         "form": {
@@ -99,11 +108,63 @@
     },
     "footer": {
         "about": "About",
-        "aboutDesc": "The Moroccan Students Association of Nice-PACA has been supporting and uniting Moroccan students since 2010.",
+        "aboutDesc": "The Moroccan Students Association of Nice-PACA has been supporting and uniting Moroccan students since January 2026.",
         "quickLinks": "Quick Links",
         "followUs": "Follow Us",
         "rights": "All rights reserved.",
         "madeWith": "Made with",
-        "by": "by the AEM Nice-PACA team"
+        "by": "by the AEM Nice-PACA team",
+        "newsletterTitle": "Newsletter",
+        "newsletterDesc": "Get event announcements and news.",
+        "newsletterSend": "Send",
+        "newsletterSuccess": "Subscription confirmed. Thank you!",
+        "legalTitle": "Legal Information",
+        "officialName": "Name",
+        "siren": "SIREN",
+        "siret": "SIRET",
+        "rna": "RNA No.",
+        "address": "Registered office",
+        "legalLink": "Legal Notice"
+    },
+    "legal": {
+        "title": "Legal Notice",
+        "subtitle": "Legal information in accordance with French law",
+        "editorTitle": "Site Publisher",
+        "editorDesc": "This site is published by:",
+        "legalForm": "Legal form",
+        "legalFormValue": "Non-profit association (French 1901 law, ESS)",
+        "declarationDate": "Registration date",
+        "declarationDateValue": "January 26, 2026",
+        "headOffice": "Registered office",
+        "headOfficeValue": "7 Boulevard Auguste Raynaud, 06100 Nice, France",
+        "sirenLabel": "SIREN Number",
+        "siretLabel": "SIRET Number",
+        "rnaLabel": "RNA Number",
+        "apeLabel": "APE Code",
+        "apeValue": "94.99Z — Other voluntary membership organizations",
+        "directorTitle": "Publication Director",
+        "directorDesc": "The President of the association, legal representative of AEM Nice-PACA.",
+        "hostingTitle": "Hosting",
+        "hostingDesc": "This site is hosted by:",
+        "hostingValue": "To be specified (e.g. Vercel Inc., OVH SAS, Netlify...)",
+        "dataTitle": "Personal Data (GDPR)",
+        "dataDesc": "In accordance with the General Data Protection Regulation (GDPR) and the French Data Protection Act, you have the right to access, rectify, delete and oppose personal data concerning you. To exercise these rights, contact us at the email address indicated on the Contact page.",
+        "cookiesTitle": "Cookies",
+        "cookiesDesc": "This site does not use tracking or advertising cookies. Only technical cookies necessary for the proper functioning of the site may be used.",
+        "ipTitle": "Intellectual Property",
+        "ipDesc": "All content on this site (texts, images, logos) is the property of AEM Nice-PACA, unless otherwise stated. Any reproduction, even partial, is prohibited without prior written authorization."
+    },
+    "faq": {
+        "title": "Frequently asked questions",
+        "q1": "How do I join the association?",
+        "a1": "Fill out the membership form via the 'Join Us' button at the top of the site. A board member will get back to you within a few days to finalize your registration.",
+        "q2": "Is there a membership fee?",
+        "a2": "Membership terms and fees are specified during your registration. We remain accessible to all Moroccan students in the PACA region.",
+        "q3": "Who can join AEM Nice-PACA?",
+        "a3": "Any Moroccan student (or of Moroccan origin) enrolled in a higher education institution in the PACA region can join us. Supporters and friends of the community are also welcome at our events.",
+        "q4": "Where do events take place?",
+        "a4": "Our events are mainly held in Nice and nearby cities (Sophia Antipolis, Cannes, Marseille). Exact locations are communicated via our social networks and newsletter.",
+        "q5": "How can I become a volunteer or join the board?",
+        "a5": "Contact us directly via the Contact page, specifying your motivation. We organize an annual general meeting each year to renew the board."
     }
 }

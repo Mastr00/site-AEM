@@ -4,10 +4,11 @@
         "about": "À Propos",
         "events": "Événements",
         "contact": "Contact",
-        "join": "Rejoindre"
+        "join": "Rejoindre",
+        "legal": "Mentions Légales"
     },
     "hero": {
-        "badge": "Association Étudiante",
+        "badge": "Association Étudiante · Depuis 2026",
         "title1": "L'Excellence",
         "title2": "Marocaine",
         "title3": "sur la Côte d'Azur",
@@ -16,6 +17,7 @@
         "learnMore": "En savoir plus",
         "members": "Membres",
         "community": "Communauté",
+        "growing": "Une communauté grandissante",
         "imagePlaceholder": "Photo de groupe / Événement"
     },
     "features": {
@@ -41,7 +43,7 @@
     },
     "about": {
         "title": "Notre Histoire & Mission",
-        "intro1": "Fondée par un groupe d'étudiants passionnés, l'Association des Étudiants Marocains de Nice-PACA est née d'une volonté simple : créer un foyer loin de chez soi.",
+        "intro1": "Fondée le 26 janvier 2026 par un groupe d'étudiants passionnés, l'Association des Étudiants Marocains de Nice-PACA est née d'une volonté simple : créer un foyer loin de chez soi.",
         "intro2": "Notre mission est double : faciliter l'intégration des étudiants marocains dans le tissu académique et social niçois, tout en faisant rayonner notre riche patrimoine culturel auprès de la communauté locale.",
         "vision": {
             "title": "Vision",
@@ -53,15 +55,19 @@
         },
         "timelineTitle": "Notre Parcours",
         "timeline": {
-            "2015": "Fondation de l'association par 5 étudiants passionnés",
-            "2017": "Premier grand événement culturel avec 200+ participants",
-            "2019": "Partenariats avec universités locales établis",
-            "2023": "Expansion régionale à toute la PACA"
+            "item1Year": "Jan 2026",
+            "item1": "Création officielle de l'association",
+            "item2Year": "Fév 2026",
+            "item2": "Lancement du premier réseau d'entraide étudiante à Nice",
+            "item3Year": "Mar 2026",
+            "item3": "Premiers événements culturels et d'intégration",
+            "item4Year": "Demain",
+            "item4": "Expansion à toute la région PACA et partenariats universitaires"
         },
         "stats": {
-            "members": "Membres",
-            "events": "Événements/an",
-            "experience": "Ans d'expérience",
+            "members": "Membres actifs",
+            "events": "Événements planifiés",
+            "experience": "Année de fondation",
             "devoted": "Dévoués"
         }
     },
@@ -74,15 +80,18 @@
             "cultural": "Culturel",
             "academic": "Académique"
         },
-        "noEvents": "Aucun événement trouvé pour cette catégorie"
+        "noEvents": "Aucun événement trouvé pour cette catégorie",
+        "emptyTitle": "Les premiers événements arrivent bientôt",
+        "emptyDesc": "L'association vient d'être créée. Suivez-nous sur Instagram pour ne rien manquer des annonces à venir.",
+        "emptyCta": "Nous suivre sur Instagram"
     },
     "contact": {
         "title": "Contactez-nous",
         "subtitle": "Vous avez une question ? Vous souhaitez devenir membre ou partenaire ? N'hésitez pas à nous envoyer un message.",
         "email": "Email",
-        "location": "Localisation",
-        "locationAddress": "Campus Fac des Sciences",
-        "locationCity": "Nice, France",
+        "location": "Siège social",
+        "locationAddress": "7 Boulevard Auguste Raynaud",
+        "locationCity": "06100 Nice, France",
         "socialTitle": "Suivez nos aventures",
         "socialDesc": "Retrouvez toutes nos stories et annonces en temps réel sur Instagram.",
         "form": {
@@ -99,11 +108,63 @@
     },
     "footer": {
         "about": "À Propos",
-        "aboutDesc": "L'Association des Étudiants Marocains de Nice-PACA accompagne et fédère les étudiants marocains depuis 2010.",
+        "aboutDesc": "L'Association des Étudiants Marocains de Nice-PACA accompagne et fédère les étudiants marocains depuis janvier 2026.",
         "quickLinks": "Liens Rapides",
         "followUs": "Suivez-nous",
         "rights": "Tous droits réservés.",
         "madeWith": "Fait avec",
-        "by": "par l'équipe AEM Nice-PACA"
+        "by": "par l'équipe AEM Nice-PACA",
+        "newsletterTitle": "Newsletter",
+        "newsletterDesc": "Recevez nos annonces d'événements et actualités.",
+        "newsletterSend": "Envoyer",
+        "newsletterSuccess": "Inscription confirmée. Merci !",
+        "legalTitle": "Informations légales",
+        "officialName": "Dénomination",
+        "siren": "SIREN",
+        "siret": "SIRET",
+        "rna": "N° RNA",
+        "address": "Siège social",
+        "legalLink": "Mentions légales"
+    },
+    "legal": {
+        "title": "Mentions Légales",
+        "subtitle": "Informations légales conformément aux obligations françaises",
+        "editorTitle": "Éditeur du site",
+        "editorDesc": "Le présent site est édité par :",
+        "legalForm": "Forme juridique",
+        "legalFormValue": "Association loi 1901 déclarée (ESS)",
+        "declarationDate": "Date de déclaration",
+        "declarationDateValue": "26 janvier 2026",
+        "headOffice": "Siège social",
+        "headOfficeValue": "7 Boulevard Auguste Raynaud, 06100 Nice, France",
+        "sirenLabel": "Numéro SIREN",
+        "siretLabel": "Numéro SIRET",
+        "rnaLabel": "Numéro RNA",
+        "apeLabel": "Code APE",
+        "apeValue": "94.99Z — Autres organisations fonctionnant par adhésion volontaire",
+        "directorTitle": "Directeur de la publication",
+        "directorDesc": "Le Président de l'association, représentant légal de l'AEM Nice-PACA.",
+        "hostingTitle": "Hébergement",
+        "hostingDesc": "Ce site est hébergé par :",
+        "hostingValue": "À préciser (ex. Vercel Inc., OVH SAS, Netlify...)",
+        "dataTitle": "Données personnelles (RGPD)",
+        "dataDesc": "Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi « Informatique et Libertés », vous disposez d'un droit d'accès, de rectification, de suppression et d'opposition aux données personnelles vous concernant. Pour exercer ces droits, contactez-nous à l'adresse email indiquée sur la page Contact.",
+        "cookiesTitle": "Cookies",
+        "cookiesDesc": "Ce site n'utilise pas de cookies de suivi publicitaire. Seuls les cookies techniques nécessaires au bon fonctionnement du site peuvent être utilisés.",
+        "ipTitle": "Propriété intellectuelle",
+        "ipDesc": "L'ensemble du contenu présent sur ce site (textes, images, logos) est la propriété de l'AEM Nice-PACA, sauf mention contraire. Toute reproduction, même partielle, est interdite sans autorisation écrite préalable."
+    },
+    "faq": {
+        "title": "Questions fréquentes",
+        "q1": "Comment rejoindre l'association ?",
+        "a1": "Remplissez le formulaire d'adhésion via le bouton « Rejoindre » en haut du site. Un membre du bureau vous recontactera sous quelques jours pour finaliser votre inscription.",
+        "q2": "Y a-t-il une cotisation ?",
+        "a2": "Les modalités d'adhésion et de cotisation sont précisées lors de votre inscription. Nous restons accessibles à tous les étudiants marocains de la région PACA.",
+        "q3": "Qui peut adhérer à l'AEM Nice-PACA ?",
+        "a3": "Tout étudiant marocain (ou d'origine marocaine) inscrit dans un établissement d'enseignement supérieur en région PACA peut nous rejoindre. Les sympathisants et amis de la communauté sont également les bienvenus lors de nos événements.",
+        "q4": "Où se déroulent les événements ?",
+        "a4": "Nos événements se tiennent principalement à Nice et dans les villes voisines (Sophia Antipolis, Cannes, Marseille). Les lieux précis sont communiqués via nos réseaux sociaux et notre newsletter.",
+        "q5": "Comment devenir bénévole ou rejoindre le bureau ?",
+        "a5": "Contactez-nous directement via la page Contact en précisant votre motivation. Nous organisons chaque année une assemblée générale pour renouveler le bureau."
     }
 }
