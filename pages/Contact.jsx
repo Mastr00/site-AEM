@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, Instagram, ArrowRight, Send, CheckCircle, XCircle } from 'lucide-react';
+import { Mail, Instagram, ArrowRight, Send, CheckCircle, XCircle } from 'lucide-react';
 import { useLanguage } from '../src/contexts/LanguageContext';
 
 export default function Contact() {
@@ -78,15 +78,6 @@ export default function Contact() {
                 <div>
                   <h3 className="font-bold text-stone-800">{t('contact.email')}</h3>
                   <a href="mailto:aem.nice.contact@gmail.com" className="text-stone-600 hover:text-emerald-900 transition-colors">aem.nice.contact@gmail.com</a>
-                </div>
-              </div>
-              <div className="flex items-start gap-4 group cursor-pointer">
-                <div className="bg-emerald-100 p-3 rounded-lg text-emerald-800 group-hover:bg-emerald-900 group-hover:text-white transition-colors">
-                  <MapPin size={24} />
-                </div>
-                <div>
-                  <h3 className="font-bold text-stone-800">{t('contact.location')}</h3>
-                  <p className="text-stone-600">{t('contact.locationAddress')}<br />{t('contact.locationCity')}</p>
                 </div>
               </div>
             </div>

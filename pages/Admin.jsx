@@ -19,6 +19,7 @@ import {
   Save,
   UserX,
   ArrowLeft,
+  Trash2,
 } from 'lucide-react';
 import { supabase, ADMIN_EMAILS, isAdminEmail } from '../src/lib/supabase';
 
@@ -291,6 +292,30 @@ function Dashboard({ session, navigate }) {
     }
   };
 
+  const deleteApp = async (id, label) => {
+    const confirmed = window.confirm(
+      `Supprimer définitivement la candidature de ${label} ?\n\n` +
+      `Cette action est IRRÉVERSIBLE — la ligne sera effacée de la base.\n` +
+      `Pour un rangement non destructif, utilise plutôt "Archiver".`
+    );
+    if (!confirmed) return;
+    // Optimistic remove
+    const prev = apps;
+    setApps((p) => p.filter((a) => a.id !== id));
+    const { error } = await supabase
+      .from('membership_applications')
+      .delete()
+      .eq('id', id);
+    if (error) {
+      console.error(error);
+      alert(
+        'Erreur lors de la suppression : ' + error.message +
+        '\n\nVérifie que la migration 003_admin_delete.sql a bien été exécutée dans Supabase.'
+      );
+      setApps(prev); // rollback
+    }
+  };
+
   const exportCsv = () => {
     const headers = [
       'Date', 'Prénom', 'Nom', 'Email', 'Téléphone', 'Établissement',
@@ -409,7 +434,7 @@ function Dashboard({ session, navigate }) {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6">
             {filtered.map((app) => (
-              <ApplicationCard key={app.id} app={app} onUpdate={updateApp} />
+              <ApplicationCard key={app.id} app={app} onUpdate={updateApp} onDelete={deleteApp} />
             ))}
           </div>
         )}
@@ -421,7 +446,7 @@ function Dashboard({ session, navigate }) {
 /* ===========================================================
  * Card for a single application
  * =========================================================== */
-function ApplicationCard({ app, onUpdate }) {
+function ApplicationCard({ app, onUpdate, onDelete }) {
   const [expanded, setExpanded] = useState(false);
   const [notes, setNotes] = useState(app.notes || '');
   const [notesDirty, setNotesDirty] = useState(false);
@@ -538,26 +563,39 @@ function ApplicationCard({ app, onUpdate }) {
       </div>
 
       {/* Actions */}
-      <div className="p-3 md:p-4 bg-stone-50 dark:bg-stone-900/50 border-t border-stone-100 dark:border-stone-700 grid grid-cols-2 gap-2">
-        {app.status === 'pending' && (
-          <ActionBtn onClick={() => onUpdate(app.id, { status: 'contacted' })} color="blue" icon={Mail}>
-            Marquer contacté
+      <div className="p-3 md:p-4 bg-stone-50 dark:bg-stone-900/50 border-t border-stone-100 dark:border-stone-700 space-y-2">
+        <div className="grid grid-cols-2 gap-2">
+          {app.status === 'pending' && (
+            <ActionBtn onClick={() => onUpdate(app.id, { status: 'contacted' })} color="blue" icon={Mail}>
+              Marquer contacté
+            </ActionBtn>
+          )}
+          {app.status === 'contacted' && (
+            <ActionBtn onClick={() => onUpdate(app.id, { status: 'pending' })} color="stone" icon={ArrowLeft}>
+              Re-en attente
+            </ActionBtn>
+          )}
+          <ActionBtn onClick={() => onUpdate(app.id, { status: 'accepted' })} color="emerald" icon={CheckCircle2} disabled={app.status === 'accepted'}>
+            Accepter
           </ActionBtn>
-        )}
-        {app.status === 'contacted' && (
-          <ActionBtn onClick={() => onUpdate(app.id, { status: 'pending' })} color="stone" icon={ArrowLeft}>
-            Re-en attente
+          <ActionBtn onClick={() => onUpdate(app.id, { status: 'rejected' })} color="red" icon={XCircle} disabled={app.status === 'rejected'}>
+            Refuser
           </ActionBtn>
-        )}
-        <ActionBtn onClick={() => onUpdate(app.id, { status: 'accepted' })} color="emerald" icon={CheckCircle2} disabled={app.status === 'accepted'}>
-          Accepter
-        </ActionBtn>
-        <ActionBtn onClick={() => onUpdate(app.id, { status: 'rejected' })} color="red" icon={XCircle} disabled={app.status === 'rejected'}>
-          Refuser
-        </ActionBtn>
-        <ActionBtn onClick={() => onUpdate(app.id, { status: 'archived' })} color="stone" icon={Archive} disabled={app.status === 'archived'}>
-          Archiver
-        </ActionBtn>
+          <ActionBtn onClick={() => onUpdate(app.id, { status: 'archived' })} color="stone" icon={Archive} disabled={app.status === 'archived'}>
+            Archiver
+          </ActionBtn>
+        </div>
+        {/* Destructive zone — separated visually from the normal flow */}
+        <div className="pt-2 border-t border-stone-200 dark:border-stone-700">
+          <button
+            onClick={() => onDelete(app.id, `${app.first_name} ${app.last_name}`)}
+            title="Supprimer définitivement (spam / troll)"
+            className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-red-700 dark:text-red-400 bg-transparent hover:bg-red-50 dark:hover:bg-red-900/20 border border-dashed border-red-300 dark:border-red-800 transition-all press"
+          >
+            <Trash2 size={14} />
+            Supprimer définitivement
+          </button>
+        </div>
       </div>
     </div>
   );

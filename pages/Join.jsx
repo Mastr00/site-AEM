@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -42,9 +42,20 @@ export default function Join({ navigate }) {
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | submitting | success | error
 
+  // --- Anti-spam (silent) ---
+  // 1) Honeypot: hidden field that real users can't see/fill but naive bots do.
+  //    If filled, we fake a "success" so the bot doesn't retry and leaves.
+  // 2) Time-check: real users need more than 3s to fill 3 steps. Submit earlier
+  //    is almost certainly scripted.
+  const [honeypot, setHoneypot] = useState('');
+  const mountedAtRef = useRef(Date.now());
+  useEffect(() => { mountedAtRef.current = Date.now(); }, []);
+
   const update = (key, value) => {
     setForm((prev) => ({ ...prev, [key]: value }));
     if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }));
+    // Clear any lingering submission error banner as soon as user edits
+    if (status === 'error') setStatus('idle');
   };
 
   const validateStep = (currentStep) => {
@@ -59,6 +70,13 @@ export default function Join({ navigate }) {
     if (currentStep === 2) {
       if (!form.institution.trim()) e.institution = t('join.errors.required');
       if (!form.study_level) e.study_level = t('join.errors.required');
+      if (form.arrival_year) {
+        const year = Number(form.arrival_year);
+        const currentYear = new Date().getFullYear();
+        if (Number.isNaN(year) || year < 2000 || year > currentYear) {
+          e.arrival_year = `Année invalide (entre 2000 et ${currentYear})`;
+        }
+      }
     }
     if (currentStep === 3) {
       if (!form.motivation.trim()) e.motivation = t('join.errors.required');
@@ -80,6 +98,21 @@ export default function Join({ navigate }) {
   const handleSubmit = async (e) => {
     e?.preventDefault?.();
     if (!validateStep(3)) return;
+
+    // ----- Anti-spam gates -----
+    // Honeypot filled → bot. Fake success, nothing hits the DB.
+    if (honeypot.trim() !== '') {
+      console.warn('[Join] honeypot triggered, request dropped');
+      setStatus('success');
+      return;
+    }
+    // Form submitted too fast (< 3s since mount). Very likely a script.
+    const elapsed = Date.now() - mountedAtRef.current;
+    if (elapsed < 3000) {
+      console.warn('[Join] submit too fast:', elapsed, 'ms');
+      setStatus('success');
+      return;
+    }
 
     setStatus('submitting');
     const payload = {
@@ -176,6 +209,22 @@ export default function Join({ navigate }) {
             className="bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-2xl shadow-lg p-6 md:p-10"
             noValidate
           >
+            {/* Honeypot — hidden field for bots. Real users never see or focus it. */}
+            <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', top: 'auto', width: '1px', height: '1px', overflow: 'hidden' }}>
+              <label htmlFor="website-url">
+                Ne pas remplir ce champ
+                <input
+                  id="website-url"
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </label>
+            </div>
+
             {step === 1 && (
               <Step1 form={form} update={update} errors={errors} t={t} />
             )}
@@ -483,11 +532,15 @@ function Step2({ form, update, errors, t }) {
             inputMode="numeric"
             min="2000"
             max={currentYear}
-            placeholder={String(currentYear)}
+            placeholder={`ex : ${currentYear}`}
             value={form.arrival_year}
             onChange={(e) => update('arrival_year', e.target.value)}
-            className={`${inputBase} border-stone-300 dark:border-stone-600`}
+            className={`${inputBase} ${errors.arrival_year ? 'border-red-500' : 'border-stone-300 dark:border-stone-600'}`}
           />
+          <p className="mt-1.5 text-xs text-stone-500 dark:text-stone-400">
+            Écris l'année complète sur 4 chiffres (ex : 2024)
+          </p>
+          <FieldError error={errors.arrival_year} />
         </div>
       </div>
     </div>

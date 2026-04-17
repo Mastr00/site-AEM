@@ -1,5 +1,5 @@
 import React from 'react';
-import { Instagram, Facebook, Mail, Heart, MapPin, FileText } from 'lucide-react';
+import { Instagram, Facebook, Mail, FileText } from 'lucide-react';
 import SocialButton from '../ui/SocialButton';
 import Newsletter from '../ui/Newsletter';
 import { useLanguage } from '../../src/contexts/LanguageContext';
@@ -14,9 +14,21 @@ export default function Footer({ navigate }) {
             <h3 className="text-white font-serif font-bold text-xl mb-4">AEM Nice-PACA</h3>
             <p className="max-w-sm mb-6 text-sm leading-relaxed">{t('footer.aboutDesc')}</p>
             <div className="flex gap-4">
-              <SocialButton icon={<Instagram size={20} />} />
-              <SocialButton icon={<Facebook size={20} />} />
-              <SocialButton icon={<Mail size={20} />} />
+              <SocialButton
+                icon={<Instagram size={20} />}
+                href="https://instagram.com/aem_nice_paca"
+                label="Instagram @aem_nice_paca"
+              />
+              <SocialButton
+                icon={<Facebook size={20} />}
+                href="https://www.facebook.com/groups/1956101437930658/"
+                label="Groupe Facebook AEM Nice-PACA"
+              />
+              <SocialButton
+                icon={<Mail size={20} />}
+                href="mailto:aem.nice.contact@gmail.com"
+                label="Envoyer un email"
+              />
             </div>
 
             {/* Newsletter — discreet collapsible */}
@@ -41,10 +53,6 @@ export default function Footer({ navigate }) {
           <div>
             <h4 className="text-white font-bold mb-6">{t('footer.legalTitle')}</h4>
             <ul className="space-y-2 text-xs leading-relaxed">
-              <li className="flex items-start gap-2">
-                <MapPin size={14} className="mt-0.5 flex-shrink-0 text-yellow-500/70" />
-                <span>7 Bd Auguste Raynaud<br />06100 Nice, France</span>
-              </li>
               <li><span className="text-stone-500">{t('footer.siren')} :</span> 103 637 872</li>
               <li><span className="text-stone-500">{t('footer.siret')} :</span> 103 637 872 00013</li>
               <li><span className="text-stone-500">{t('footer.rna')} :</span> W062020853</li>
@@ -55,7 +63,7 @@ export default function Footer({ navigate }) {
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
           <p>&copy; {new Date().getFullYear()} Association des Étudiants Marocains Nice-PACA. {t('footer.rights')}</p>
           <p className="flex items-center gap-1">
-            {t('footer.madeWith')} <Heart size={12} className="inline text-red-600" fill="currentColor" /> {t('footer.by')}
+            Fait par Mamdouh Mehdi
           </p>
         </div>
       </div>

@@ -52,7 +52,6 @@ export default function Legal() {
                 <InfoRow label={t('footer.officialName')} value="ASSOCIATION DES ETUDIANTS MAROCAINS NICE - PACA" />
                 <InfoRow label={t('legal.legalForm')} value={t('legal.legalFormValue')} />
                 <InfoRow label={t('legal.declarationDate')} value={t('legal.declarationDateValue')} />
-                <InfoRow label={t('legal.headOffice')} value={t('legal.headOfficeValue')} />
                 <InfoRow label={t('legal.sirenLabel')} value="103 637 872" mono />
                 <InfoRow label={t('legal.siretLabel')} value="103 637 872 00013" mono />
                 <InfoRow label={t('legal.rnaLabel')} value="W062020853" mono />
