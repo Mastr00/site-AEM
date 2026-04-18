@@ -21,6 +21,38 @@ import ZelligeDivider from '../components/ui/ZelligeDivider';
 
 const STEP_COUNT = 3;
 
+/* ------------------------------------------------------------------
+   Ban "soft" via localStorage.
+   Quand le leurre se déclenche, on marque le navigateur comme pincé.
+   Toute visite de /join dans les 24h suivantes ré-affiche directement
+   l'écran de vengeance — pas de 2e chance pour le bot naïf.
+   Le bouton "Prouver que je suis humain" efface la marque.
+------------------------------------------------------------------- */
+const BAN_KEY = 'aem_trap_caught_at';
+const BAN_DURATION_MS = 24 * 60 * 60 * 1000; // 24 h
+
+const isBanned = () => {
+  if (typeof window === 'undefined') return false;
+  try {
+    const raw = window.localStorage.getItem(BAN_KEY);
+    if (!raw) return false;
+    const caughtAt = Number(raw);
+    if (!caughtAt || Number.isNaN(caughtAt)) return false;
+    return Date.now() - caughtAt < BAN_DURATION_MS;
+  } catch {
+    // localStorage peut lever (mode privé Safari ancien, quotas…) — fail-open
+    return false;
+  }
+};
+
+const markBanned = () => {
+  try { window.localStorage.setItem(BAN_KEY, String(Date.now())); } catch {}
+};
+
+const clearBan = () => {
+  try { window.localStorage.removeItem(BAN_KEY); } catch {}
+};
+
 const INITIAL_FORM = {
   first_name: '',
   last_name: '',
@@ -44,13 +76,15 @@ export default function Join({ navigate }) {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
-  // Prévisualisation de l'écran bloqué via ?preview=trap dans l'URL
-  // (pratique pour tester sans jouer au bot). Clean-up auto au retour.
-  const initialStatus =
-    typeof window !== 'undefined' &&
-    new URLSearchParams(window.location.search).get('preview') === 'trap'
-      ? 'blocked'
-      : 'idle';
+  // Statut initial :
+  //  - ?preview=trap dans l'URL → écran bloqué (utile pour tester)
+  //  - localStorage contient une marque de ban < 24h → écran bloqué (récidive)
+  const initialStatus = (() => {
+    if (typeof window === 'undefined') return 'idle';
+    const isPreview = new URLSearchParams(window.location.search).get('preview') === 'trap';
+    if (isPreview || isBanned()) return 'blocked';
+    return 'idle';
+  })();
   const [status, setStatus] = useState(initialStatus); // idle | submitting | success | error | blocked
 
   // --- Anti-spam silencieux ---
@@ -114,10 +148,12 @@ export default function Join({ navigate }) {
 
     // ----- Filtres anti-spam -----
     // Le champ leurre est rempli → c'est un bot. On bascule sur l'écran "blocked"
-    // (rien n'est envoyé à Supabase) — écran volontairement absurde et flippant
-    // pour le bot ; les vrais humains ont un bouton d'évasion si faux positif.
+    // (rien n'est envoyé à Supabase) et on pose un flag localStorage pour que
+    // toute future visite de /join depuis ce navigateur retombe direct dans le
+    // piège pendant 24h — pas de 2e chance.
     if (decoyValue.trim() !== '') {
       console.warn('[Join] leurre déclenché, requête bloquée');
+      markBanned();
       setStatus('blocked');
       return;
     }
@@ -125,6 +161,7 @@ export default function Join({ navigate }) {
     const elapsed = Date.now() - mountedAtRef.current;
     if (elapsed < 3000) {
       console.warn('[Join] soumission trop rapide :', elapsed, 'ms');
+      markBanned();
       setStatus('blocked');
       return;
     }
@@ -171,6 +208,7 @@ export default function Join({ navigate }) {
     return (
       <BotTrapScreen
         onEscape={() => {
+          clearBan();
           setDecoyValue('');
           setStatus('idle');
           mountedAtRef.current = Date.now();
