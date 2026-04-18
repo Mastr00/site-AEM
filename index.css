@@ -2,17 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
-/* RTL Support for Arabic */
+/* RTL Support for Arabic
+   ----------------------------------------------------------
+   We rely on the browser's native bidi handling via dir="rtl"
+   on <html>, plus Tailwind's logical utilities (ms-*, me-*,
+   ps-*, pe-*) and the `rtl:` variant for targeted overrides.
+
+   Previous versions of this file globally reversed every .flex
+   (`[dir="rtl"] .flex { flex-direction: row-reverse }`) which
+   broke flex-col layouts, navbars, form fields and cards in
+   Arabic. It has been removed — use `rtl:flex-row-reverse`
+   on the specific elements that need it.
+   ---------------------------------------------------------- */
 [dir="rtl"] {
   text-align: right;
-}
-
-[dir="rtl"] .flex {
-  flex-direction: row-reverse;
-}
-
-[dir="rtl"] .grid {
-  direction: rtl;
 }
 
 [dir="ltr"] {
@@ -88,6 +91,11 @@
 }
 
 @layer components {
+
+  /* Solid Moroccan gradient background (used on Contact "social proof" box) */
+  .gradient-moroccan {
+    background: linear-gradient(135deg, var(--color-vert-empire) 0%, var(--color-vert-empire-dark) 45%, var(--color-rouge-maroc) 100%);
+  }
 
   /* Gradient Text Effects */
   .gradient-text-maroc {
@@ -465,7 +473,7 @@
     animation-delay: 0.4s;
   }
 
-  stagger-children>*:nth-child(5) {
+  .stagger-children>*:nth-child(5) {
     animation-delay: 0.5s;
   }
 
