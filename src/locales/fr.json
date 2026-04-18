@@ -7,6 +7,13 @@
         "join": "Rejoindre",
         "legal": "Mentions Légales"
     },
+    "notFound": {
+        "title": "Page introuvable",
+        "description": "La page que tu cherches n'existe pas ou a été déplacée. Pas de panique, retrouve ton chemin en un clic.",
+        "home": "Retour à l'accueil",
+        "back": "Page précédente",
+        "suggestions": "Peut-être que tu cherchais…"
+    },
     "hero": {
         "badge": "Association Étudiante · Depuis 2026",
         "title1": "L'Excellence",
@@ -18,7 +25,10 @@
         "members": "Membres",
         "community": "Communauté",
         "growing": "Une communauté grandissante",
-        "imagePlaceholder": "Photo de groupe / Événement"
+        "imagePlaceholder": "Photo de groupe / Événement",
+        "sinceLabel": "Depuis",
+        "sinceValue": "Jan. 2026",
+        "discover": "Découvrir"
     },
     "features": {
         "title": "Nos Piliers",
@@ -74,6 +84,8 @@
     "events": {
         "title": "Nos Événements",
         "subtitle": "Rejoignez-nous pour des expériences inoubliables tout au long de l'année",
+        "programTag": "Programmation 2026",
+        "viewDetails": "Voir détails",
         "filters": {
             "all": "Tous",
             "social": "Social",
@@ -118,6 +130,9 @@
         "newsletterDesc": "Recevez nos annonces d'événements et actualités.",
         "newsletterSend": "Envoyer",
         "newsletterSuccess": "Inscription confirmée. Merci !",
+        "newsletterAlready": "Tu es déjà inscrit(e). À bientôt !",
+        "newsletterInvalidEmail": "Email invalide",
+        "newsletterError": "Erreur d'inscription. Réessaie plus tard.",
         "legalTitle": "Informations légales",
         "officialName": "Dénomination",
         "siren": "SIREN",
@@ -148,7 +163,7 @@
         "hostingDesc": "Ce site est hébergé par :",
         "hostingValue": "Vercel Inc. — 340 S Lemon Ave #4133, Walnut, CA 91789, USA — vercel.com",
         "dataTitle": "Données personnelles (RGPD)",
-        "dataDesc": "Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi « Informatique et Libertés », vous disposez d'un droit d'accès, de rectification, de suppression et d'opposition aux données personnelles vous concernant. Pour exercer ces droits, contactez-nous à l'adresse email indiquée sur la page Contact.",
+        "dataDesc": "Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi « Informatique et Libertés », vous disposez d'un droit d'accès, de rectification, de suppression et d'opposition aux données personnelles vous concernant. Pour exercer ces droits, contactez-nous à l'adresse email indiquée sur la page Contact.\n\nDonnées collectées via le formulaire d'adhésion : nom, prénom, email, téléphone (facultatif), établissement, niveau d'études, filière, ville, année d'arrivée, motivation, source de connaissance, et, à des fins techniques anti-fraude, l'agent utilisateur du navigateur (user-agent) ainsi que la langue d'affichage choisie. Ces données sont stockées chez notre hébergeur de base de données (Supabase, Union européenne) et ne sont jamais revendues ni partagées avec des tiers à des fins commerciales. Données collectées via le formulaire de contact : nom, email et message, transmis au bureau de l'association via Formspree.",
         "cookiesTitle": "Cookies",
         "cookiesDesc": "Ce site n'utilise pas de cookies de suivi publicitaire. Seuls les cookies techniques nécessaires au bon fonctionnement du site peuvent être utilisés.",
         "ipTitle": "Propriété intellectuelle",
@@ -213,8 +228,11 @@
             "required": "Ce champ est obligatoire",
             "email": "Adresse email invalide",
             "motivationTooShort": "Minimum 10 caractères",
-            "consentRequired": "Vous devez accepter la politique de confidentialité"
-        }
+            "consentRequired": "Vous devez accepter la politique de confidentialité",
+            "arrivalYearInvalid": "Année invalide (entre 2000 et {year})"
+        },
+        "optional": "facultatif",
+        "arrivalYearHelp": "Écris l'année complète sur 4 chiffres (ex : 2024)"
     },
     "faq": {
         "title": "Questions fréquentes",

@@ -13,6 +13,7 @@ import Contact from './pages/Contact';
 import Legal from './pages/Legal';
 import Join from './pages/Join';
 import Admin from './pages/Admin';
+import NotFound from './pages/NotFound';
 
 // --- URL <-> page mapping ---
 const PATH_TO_PAGE = {
@@ -30,7 +31,9 @@ const PAGE_TO_PATH = Object.fromEntries(
 
 const pathToPage = (pathname) => {
   const clean = pathname.replace(/\/+$/, '') || '/';
-  return PATH_TO_PAGE[clean] || 'home';
+  // Unknown path → 'notfound' so the 404 page shows instead of silently
+  // redirecting to home (confuses users and breaks analytics).
+  return PATH_TO_PAGE[clean] || 'notfound';
 };
 
 export default function App() {
@@ -71,6 +74,7 @@ export default function App() {
             {currentPage === 'legal' && <Legal />}
             {currentPage === 'join' && <Join navigate={navigate} />}
             {currentPage === 'admin' && <Admin navigate={navigate} />}
+            {currentPage === 'notfound' && <NotFound navigate={navigate} />}
           </main>
 
           {!isAdmin && <Footer navigate={navigate} />}

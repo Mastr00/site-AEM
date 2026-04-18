@@ -85,8 +85,8 @@ export default function Home({ navigate }) {
                   <Globe size={20} />
                 </div>
                 <div>
-                  <p className="text-xs text-yellow-400/80 uppercase font-bold">Depuis</p>
-                  <p className="text-white font-bold text-lg">Jan. 2026</p>
+                  <p className="text-xs text-yellow-400/80 uppercase font-bold">{t('hero.sinceLabel')}</p>
+                  <p className="text-white font-bold text-lg">{t('hero.sinceValue')}</p>
                 </div>
               </div>
             </div>
@@ -99,9 +99,9 @@ export default function Home({ navigate }) {
             document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' });
           }}
           className="absolute bottom-8 left-1/2 -translate-x-1/2 group flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/80 dark:bg-stone-800/80 backdrop-blur-md border border-yellow-600/30 text-emerald-900 dark:text-yellow-400 text-xs font-semibold uppercase tracking-[0.2em] shadow-lg hover:shadow-xl hover:border-yellow-600 transition-all press"
-          aria-label="Découvrir la suite"
+          aria-label={t('hero.discover')}
         >
-          <span>Découvrir</span>
+          <span>{t('hero.discover')}</span>
           <svg
             width="14"
             height="14"

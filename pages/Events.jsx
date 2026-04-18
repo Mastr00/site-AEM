@@ -28,9 +28,9 @@ export default function Events() {
                 <div className="text-center mb-12">
                     <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-600/10 border border-yellow-600/30 text-yellow-700 dark:text-yellow-400 text-xs font-bold uppercase tracking-widest mb-4 reveal">
                         <BadgeCheck size={14} />
-                        <span>Programmation 2026</span>
+                        <span>{t('events.programTag')}</span>
                     </div>
-                    <h1 className="text-4xl md:text-5xl font-serif font-bold text-emerald-900 mt-2 mb-4 reveal">{t('events.title')}</h1>
+                    <h1 className="text-4xl md:text-5xl font-serif font-bold text-emerald-900 dark:text-yellow-400 mt-2 mb-4 reveal">{t('events.title')}</h1>
                     <p className="text-lg text-stone-600 dark:text-stone-300 max-w-2xl mx-auto reveal reveal-delay-1">
                         {t('events.subtitle')}
                     </p>

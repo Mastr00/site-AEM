@@ -63,7 +63,15 @@ export default function Footer({ navigate }) {
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
           <p>&copy; {new Date().getFullYear()} Association des Étudiants Marocains Nice-PACA. {t('footer.rights')}</p>
           <p className="flex items-center gap-1">
-            Fait par Mamdouh Mehdi
+            Fait par{' '}
+            <a
+              href="https://mmsa.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-yellow-500 hover:text-yellow-400 transition-colors underline decoration-yellow-500/30 hover:decoration-yellow-400 underline-offset-2 font-semibold"
+            >
+              Mamdouh Mehdi
+            </a>
           </p>
         </div>
       </div>

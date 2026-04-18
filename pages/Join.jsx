@@ -74,7 +74,7 @@ export default function Join({ navigate }) {
         const year = Number(form.arrival_year);
         const currentYear = new Date().getFullYear();
         if (Number.isNaN(year) || year < 2000 || year > currentYear) {
-          e.arrival_year = `Année invalide (entre 2000 et ${currentYear})`;
+          e.arrival_year = t('join.errors.arrivalYearInvalid').replace('{year}', currentYear);
         }
       }
     }
@@ -365,6 +365,8 @@ function StepProgress({ step, t }) {
 
 /* ---------- Shared UI bits ---------- */
 function Label({ htmlFor, children, required = false, optional = false }) {
+  // Local hook import instead of prop-drilling `t` through every step
+  const { t } = useLanguage();
   return (
     <label
       htmlFor={htmlFor}
@@ -374,7 +376,7 @@ function Label({ htmlFor, children, required = false, optional = false }) {
       {required && <span className="text-red-600 ml-1">*</span>}
       {optional && (
         <span className="text-stone-400 font-normal ml-1.5 text-xs">
-          (facultatif)
+          ({t('join.optional')})
         </span>
       )}
     </label>
@@ -538,7 +540,7 @@ function Step2({ form, update, errors, t }) {
             className={`${inputBase} ${errors.arrival_year ? 'border-red-500' : 'border-stone-300 dark:border-stone-600'}`}
           />
           <p className="mt-1.5 text-xs text-stone-500 dark:text-stone-400">
-            Écris l'année complète sur 4 chiffres (ex : 2024)
+            {t('join.arrivalYearHelp')}
           </p>
           <FieldError error={errors.arrival_year} />
         </div>

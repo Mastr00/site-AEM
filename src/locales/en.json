@@ -7,6 +7,13 @@
         "join": "Join Us",
         "legal": "Legal Notice"
     },
+    "notFound": {
+        "title": "Page not found",
+        "description": "The page you're looking for doesn't exist or has been moved. No worries — find your way back in one click.",
+        "home": "Back to home",
+        "back": "Previous page",
+        "suggestions": "Maybe you were looking for…"
+    },
     "hero": {
         "badge": "Student Association · Since 2026",
         "title1": "Moroccan",
@@ -18,7 +25,10 @@
         "members": "Members",
         "community": "Community",
         "growing": "A growing community",
-        "imagePlaceholder": "Group Photo / Event"
+        "imagePlaceholder": "Group Photo / Event",
+        "sinceLabel": "Since",
+        "sinceValue": "Jan. 2026",
+        "discover": "Discover"
     },
     "features": {
         "title": "Our Pillars",
@@ -74,6 +84,8 @@
     "events": {
         "title": "Our Events",
         "subtitle": "Join us for unforgettable experiences throughout the year",
+        "programTag": "2026 Program",
+        "viewDetails": "View details",
         "filters": {
             "all": "All",
             "social": "Social",
@@ -118,6 +130,9 @@
         "newsletterDesc": "Get event announcements and news.",
         "newsletterSend": "Send",
         "newsletterSuccess": "Subscription confirmed. Thank you!",
+        "newsletterAlready": "You're already subscribed. See you soon!",
+        "newsletterInvalidEmail": "Invalid email",
+        "newsletterError": "Subscription failed. Please try again later.",
         "legalTitle": "Legal Information",
         "officialName": "Name",
         "siren": "SIREN",
@@ -148,7 +163,7 @@
         "hostingDesc": "This site is hosted by:",
         "hostingValue": "Vercel Inc. — 340 S Lemon Ave #4133, Walnut, CA 91789, USA — vercel.com",
         "dataTitle": "Personal Data (GDPR)",
-        "dataDesc": "In accordance with the General Data Protection Regulation (GDPR) and the French Data Protection Act, you have the right to access, rectify, delete and oppose personal data concerning you. To exercise these rights, contact us at the email address indicated on the Contact page.",
+        "dataDesc": "In accordance with the General Data Protection Regulation (GDPR) and the French Data Protection Act, you have the right to access, rectify, delete and oppose personal data concerning you. To exercise these rights, contact us at the email address indicated on the Contact page.\n\nData collected via the membership form: first name, last name, email, phone (optional), institution, study level, field, city, arrival year, motivation, referral source, and for anti-fraud technical purposes the browser user-agent and the selected display language. This data is stored with our database provider (Supabase, European Union) and is never sold or shared with third parties for commercial purposes. Data collected via the contact form: name, email and message, forwarded to the association's mailbox via Formspree.",
         "cookiesTitle": "Cookies",
         "cookiesDesc": "This site does not use tracking or advertising cookies. Only technical cookies necessary for the proper functioning of the site may be used.",
         "ipTitle": "Intellectual Property",
@@ -213,8 +228,11 @@
             "required": "This field is required",
             "email": "Invalid email address",
             "motivationTooShort": "Minimum 10 characters",
-            "consentRequired": "You must accept the privacy policy"
-        }
+            "consentRequired": "You must accept the privacy policy",
+            "arrivalYearInvalid": "Invalid year (between 2000 and {year})"
+        },
+        "optional": "optional",
+        "arrivalYearHelp": "Enter the full 4-digit year (e.g. 2024)"
     },
     "faq": {
         "title": "Frequently asked questions",

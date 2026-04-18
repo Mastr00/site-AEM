@@ -2,6 +2,20 @@ import React, { useState } from 'react';
 import { Mail, Instagram, ArrowRight, Send, CheckCircle, XCircle } from 'lucide-react';
 import { useLanguage } from '../src/contexts/LanguageContext';
 
+/**
+ * Contact form endpoint (Formspree).
+ *
+ * The form ID is safe to ship in the frontend — it's how Formspree
+ * integrations work (the endpoint URL is always public). Abuse
+ * protection is handled by Formspree's rate limiting, built-in
+ * spam filter, and the optional "Allowed domains" setting in the
+ * Formspree dashboard.
+ *
+ * Override via VITE_FORMSPREE_ID if you ever migrate to a different form.
+ */
+const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID || 'mvzdrgpv';
+const FORMSPREE_URL = FORMSPREE_ID ? `https://formspree.io/f/${FORMSPREE_ID}` : null;
+
 export default function Contact() {
   const { t } = useLanguage();
   const [formData, setFormData] = useState({
@@ -14,39 +28,41 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Fallback: if the backend hasn't been configured, open the user's
+    // mail client with the message pre-filled so nothing is silently lost.
+    if (!FORMSPREE_URL) {
+      const subject = encodeURIComponent('Contact via site AEM Nice-PACA');
+      const body = encodeURIComponent(
+        `Nom : ${formData.firstName} ${formData.lastName}\n` +
+        `Email : ${formData.email}\n\n` +
+        `${formData.message}`
+      );
+      window.location.href = `mailto:aem.nice.contact@gmail.com?subject=${subject}&body=${body}`;
+      return;
+    }
+
     setStatus('sending');
-
-    // Simulation - Replace with EmailJS later
-    // TODO: Configure EmailJS with your credentials
-    // import emailjs from '@emailjs/browser';
-    // const serviceId = 'YOUR_SERVICE_ID';
-    // const templateId = 'YOUR_TEMPLATE_ID';
-    // const publicKey = 'YOUR_PUBLIC_KEY';
-
-    setTimeout(() => {
-      // Simulate successful send
-      setStatus('success');
-      setFormData({ firstName: '', lastName: '', email: '', message: '' });
-
-      // Reset status after 5s
-      setTimeout(() => setStatus('idle'), 5000);
-    }, 1500);
-
-    /* Uncomment when EmailJS is configured:
     try {
-      await emailjs.send(serviceId, templateId, {
-        from_name: `${formData.firstName} ${formData.lastName}`,
-        from_email: formData.email,
-        message: formData.message,
-      }, publicKey);
+      const res = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: `${formData.firstName} ${formData.lastName}`.trim(),
+          email: formData.email,
+          message: formData.message,
+          _subject: `[Site AEM] Message de ${formData.firstName} ${formData.lastName}`,
+        }),
+      });
+      if (!res.ok) throw new Error('Formspree responded with ' + res.status);
       setStatus('success');
       setFormData({ firstName: '', lastName: '', email: '', message: '' });
       setTimeout(() => setStatus('idle'), 5000);
-    } catch (error) {
+    } catch (err) {
+      console.error('[Contact] Formspree error:', err);
       setStatus('error');
       setTimeout(() => setStatus('idle'), 5000);
     }
-    */
   };
 
   const handleChange = (e) => {

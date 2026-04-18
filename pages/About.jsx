@@ -126,9 +126,9 @@ export default function About() {
 
 function StatCard({ icon: Icon, value, label, color }) {
   const bg = {
-    emerald: 'bg-emerald-50 border-emerald-200 text-emerald-900',
-    red: 'bg-red-50 border-red-200 text-red-900',
-    yellow: 'bg-yellow-50 border-yellow-200 text-yellow-700',
+    emerald: 'bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-300',
+    red:     'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800 text-red-900 dark:text-red-300',
+    yellow:  'bg-yellow-50 dark:bg-yellow-900/20 border-yellow-200 dark:border-yellow-800 text-yellow-700 dark:text-yellow-300',
   };
   return (
     <div className={`text-center p-6 rounded-xl border tilt-card reveal press ${bg[color]}`}>
