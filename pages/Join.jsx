@@ -9,6 +9,10 @@ import {
   GraduationCap,
   Heart,
   Instagram,
+  ShieldAlert,
+  Skull,
+  Wifi,
+  Cpu,
 } from 'lucide-react';
 import { useLanguage } from '../src/contexts/LanguageContext';
 import { useScrollReveal } from '../src/hooks/useScrollReveal';
@@ -40,14 +44,23 @@ export default function Join({ navigate }) {
   const [step, setStep] = useState(1);
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | submitting | success | error
+  // Prévisualisation de l'écran bloqué via ?preview=trap dans l'URL
+  // (pratique pour tester sans jouer au bot). Clean-up auto au retour.
+  const initialStatus =
+    typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).get('preview') === 'trap'
+      ? 'blocked'
+      : 'idle';
+  const [status, setStatus] = useState(initialStatus); // idle | submitting | success | error | blocked
 
-  // --- Anti-spam (silent) ---
-  // 1) Honeypot: hidden field that real users can't see/fill but naive bots do.
-  //    If filled, we fake a "success" so the bot doesn't retry and leaves.
-  // 2) Time-check: real users need more than 3s to fill 3 steps. Submit earlier
-  //    is almost certainly scripted.
-  const [honeypot, setHoneypot] = useState('');
+  // --- Anti-spam silencieux ---
+  // 1) Champ leurre invisible. Un humain ne le voit jamais (positionné hors écran
+  //    + tabindex -1). Un bot naïf remplit tous les champs qu'il trouve → il
+  //    tombe dans le piège et on l'envoie sur l'écran "blocked" (purement
+  //    cosmétique, mais il ne touche pas la base).
+  // 2) Timer : un humain met au minimum 3s à remplir 3 étapes. Soumission plus
+  //    rapide = script. Même traitement.
+  const [decoyValue, setDecoyValue] = useState('');
   const mountedAtRef = useRef(Date.now());
   useEffect(() => { mountedAtRef.current = Date.now(); }, []);
 
@@ -99,18 +112,20 @@ export default function Join({ navigate }) {
     e?.preventDefault?.();
     if (!validateStep(3)) return;
 
-    // ----- Anti-spam gates -----
-    // Honeypot filled → bot. Fake success, nothing hits the DB.
-    if (honeypot.trim() !== '') {
-      console.warn('[Join] honeypot triggered, request dropped');
-      setStatus('success');
+    // ----- Filtres anti-spam -----
+    // Le champ leurre est rempli → c'est un bot. On bascule sur l'écran "blocked"
+    // (rien n'est envoyé à Supabase) — écran volontairement absurde et flippant
+    // pour le bot ; les vrais humains ont un bouton d'évasion si faux positif.
+    if (decoyValue.trim() !== '') {
+      console.warn('[Join] leurre déclenché, requête bloquée');
+      setStatus('blocked');
       return;
     }
-    // Form submitted too fast (< 3s since mount). Very likely a script.
+    // Soumission en moins de 3s depuis le montage : très probablement un script.
     const elapsed = Date.now() - mountedAtRef.current;
     if (elapsed < 3000) {
-      console.warn('[Join] submit too fast:', elapsed, 'ms');
-      setStatus('success');
+      console.warn('[Join] soumission trop rapide :', elapsed, 'ms');
+      setStatus('blocked');
       return;
     }
 
@@ -146,6 +161,27 @@ export default function Join({ navigate }) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
+
+  // ---------- Écran "bot détecté" (humour) ----------
+  // Pas de données envoyées, juste un écran volontairement absurde pour faire
+  // perdre du temps au bot / au script. Un bouton d'évasion est prévu au cas où
+  // un humain serait faussement détecté (ex. gestionnaire de mots de passe
+  // trop zélé qui remplit le champ leurre).
+  if (status === 'blocked') {
+    return (
+      <BotTrapScreen
+        onEscape={() => {
+          setDecoyValue('');
+          setStatus('idle');
+          mountedAtRef.current = Date.now();
+          // Retire ?preview=trap de l'URL sinon on retombe dans le piège au refresh
+          if (typeof window !== 'undefined' && window.location.search.includes('preview=trap')) {
+            window.history.replaceState({}, '', '/join');
+          }
+        }}
+      />
+    );
+  }
 
   // ---------- Success screen ----------
   if (status === 'success') {
@@ -209,7 +245,10 @@ export default function Join({ navigate }) {
             className="bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-2xl shadow-lg p-6 md:p-10"
             noValidate
           >
-            {/* Honeypot — hidden field for bots. Real users never see or focus it. */}
+            {/* Champ leurre : hors écran + tabindex -1 + aria-hidden. Les humains
+                ne le voient jamais ; les bots qui remplissent aveuglément tombent
+                dedans. On laisse volontairement name="website" parce que c'est
+                un nom standard que les bots adorent remplir. */}
             <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', top: 'auto', width: '1px', height: '1px', overflow: 'hidden' }}>
               <label htmlFor="website-url">
                 Ne pas remplir ce champ
@@ -219,8 +258,8 @@ export default function Join({ navigate }) {
                   name="website"
                   tabIndex={-1}
                   autoComplete="off"
-                  value={honeypot}
-                  onChange={(e) => setHoneypot(e.target.value)}
+                  value={decoyValue}
+                  onChange={(e) => setDecoyValue(e.target.value)}
                 />
               </label>
             </div>
@@ -634,6 +673,141 @@ function StepHeader({ icon: Icon, title }) {
       <h2 className="text-xl md:text-2xl font-serif font-bold text-stone-800 dark:text-stone-100">
         {title}
       </h2>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------
+   Écran de "vengeance" pour les bots détectés.
+   Volontairement absurde / drôle / flippant. Zéro donnée envoyée.
+   Inclut une échappatoire pour les (rares) humains faux-positifs.
+------------------------------------------------------------------- */
+function BotTrapScreen({ onEscape }) {
+  // Compteur fake qui ne descendra jamais vraiment à zéro (≈ 7 milliards de secondes)
+  const [seconds, setSeconds] = useState(7_777_777_777);
+  const [glitchCount, setGlitchCount] = useState(0);
+
+  useEffect(() => {
+    const tick = setInterval(() => setSeconds((s) => s - 1), 1000);
+    const glitch = setInterval(() => setGlitchCount((c) => c + 1), 220);
+    return () => { clearInterval(tick); clearInterval(glitch); };
+  }, []);
+
+  // IP et user-agent déformés pour le style "rapport de sécurité"
+  const fakeIp = '6.6.6.' + (glitchCount % 255);
+  const fakeHash = 'SHA-∞::' + Math.abs(Math.sin(glitchCount) * 1e16).toString(16).slice(0, 16).toUpperCase();
+
+  const formatYears = (s) => {
+    const years = Math.floor(s / (365 * 24 * 3600));
+    return years.toLocaleString('fr-FR');
+  };
+
+  return (
+    <div className="min-h-screen bg-black text-red-500 font-mono overflow-hidden relative">
+      {/* scanlines effect */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-20"
+        style={{
+          backgroundImage: 'repeating-linear-gradient(0deg, rgba(255,0,0,0.15) 0px, rgba(255,0,0,0.15) 1px, transparent 1px, transparent 3px)',
+        }}
+      />
+
+      <div className="container mx-auto px-4 py-16 relative z-10 max-w-3xl">
+        {/* Header glitch */}
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center justify-center gap-3 mb-6">
+            <ShieldAlert size={48} className="animate-pulse" />
+            <Skull size={48} className={glitchCount % 2 ? 'rotate-6' : '-rotate-6'} />
+            <ShieldAlert size={48} className="animate-pulse" />
+          </div>
+          <h1
+            className={`text-5xl md:text-7xl font-black tracking-widest mb-3 ${
+              glitchCount % 3 === 0 ? 'translate-x-0.5' : glitchCount % 3 === 1 ? '-translate-x-0.5' : ''
+            } transition-transform`}
+            style={{ textShadow: '3px 0 #00ffff, -3px 0 #ff00ff' }}
+          >
+            ACCÈS REFUSÉ
+          </h1>
+          <p className="text-yellow-400 text-sm md:text-base tracking-widest uppercase">
+            &gt; Activité automatisée détectée_
+          </p>
+        </div>
+
+        {/* Terminal block */}
+        <div className="bg-red-950/40 border border-red-700 rounded-sm p-6 md:p-8 space-y-4 text-sm md:text-base leading-relaxed shadow-[0_0_40px_rgba(239,68,68,0.3)]">
+          <div className="flex items-start gap-2">
+            <span className="text-red-400">[!]</span>
+            <p>
+              <span className="text-yellow-400">ERREUR 403.1415926535</span> — piège anti-bot déclenché.
+              Ta requête a été interceptée par le protocole <span className="text-cyan-400">ZELLIGE-9</span>.
+            </p>
+          </div>
+
+          <div className="flex items-start gap-2">
+            <span className="text-red-400">[!]</span>
+            <p>
+              Tu as rempli un champ qui n'existe pas pour les humains. Félicitations,
+              tu viens de te dénoncer tout seul. 🎉
+            </p>
+          </div>
+
+          <div className="flex items-start gap-2">
+            <span className="text-red-400">[!]</span>
+            <p>
+              Par mesure de rétorsion, tu es désormais prisonnier de cette page
+              pendant <span className="text-yellow-400 font-bold tabular-nums">{formatYears(seconds)} années</span>.
+              Patience, c'est bientôt fini.
+            </p>
+          </div>
+
+          <div className="border-t border-red-800 pt-4 mt-6 grid sm:grid-cols-2 gap-3 text-xs">
+            <TrapStat icon={Wifi} label="IP présumée" value={fakeIp} />
+            <TrapStat icon={Cpu} label="Empreinte" value={fakeHash} />
+            <TrapStat label="Niveau de honte" value="9.87 / 10" />
+            <TrapStat label="Coefficient de bot" value="MAXIMUM" />
+            <TrapStat label="Karma restant" value="−∞" />
+            <TrapStat label="Protocole" value="ZELLIGE-9 actif" />
+          </div>
+
+          <div className="border-t border-red-800 pt-4 mt-4">
+            <p className="text-yellow-400 animate-pulse text-center tracking-widest text-xs">
+              &gt; Compte à rebours : <span className="font-bold tabular-nums">{seconds.toLocaleString('fr-FR')}</span> s_
+            </p>
+          </div>
+        </div>
+
+        {/* Fake console log */}
+        <div className="mt-6 text-xs text-red-400/70 space-y-1 font-mono">
+          <p>&gt; tracing request origin...</p>
+          <p>&gt; analyzing behavioral fingerprint...</p>
+          <p>&gt; cross-referencing bot database...</p>
+          <p className="text-yellow-400">&gt; MATCH FOUND — locking terminal forever_</p>
+          <p className="text-red-500">&gt; au revoir 👋</p>
+        </div>
+
+        {/* Escape hatch for accidental humans (small, discreet) */}
+        <div className="mt-12 text-center">
+          <p className="text-stone-500 text-xs mb-3">
+            Tu es un humain et tu es tombé ici par erreur ?
+          </p>
+          <button
+            onClick={onEscape}
+            className="text-stone-400 hover:text-white underline underline-offset-4 decoration-stone-600 hover:decoration-white text-xs transition-colors"
+          >
+            Prouver que je suis humain et réessayer
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TrapStat({ icon: Icon, label, value }) {
+  return (
+    <div className="flex items-center gap-2">
+      {Icon && <Icon size={14} className="text-red-400 flex-shrink-0" />}
+      <span className="text-red-400/80">{label} :</span>
+      <span className="text-yellow-400 font-bold truncate">{value}</span>
     </div>
   );
 }
