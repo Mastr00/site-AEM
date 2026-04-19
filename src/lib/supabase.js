@@ -26,8 +26,13 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     // Persist the admin session across reloads (stored in localStorage)
     persistSession: true,
     autoRefreshToken: true,
-    // Auto-detect the `?code=...` or `#access_token=...` returned by magic links
+    // Auto-detect the `?code=...` returned by magic links
     detectSessionInUrl: true,
+    // PKCE : le magic link envoie un `code` court qui n'est exchangeable
+    // qu'avec le `code_verifier` stocke en localStorage par le navigateur
+    // qui a initie le flow. Meme si un attaquant intercepte le lien,
+    // il ne peut pas le consommer (pas de verifier chez lui).
+    flowType: 'pkce',
   },
 });
 
