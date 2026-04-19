@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Instagram, Calendar, BadgeCheck } from 'lucide-react';
+import { Instagram, Calendar, BadgeCheck, X } from 'lucide-react';
 import EventCard from '../components/ui/EventCard';
 import ZelligeDivider from '../components/ui/ZelligeDivider';
 import { useLanguage } from '../src/contexts/LanguageContext';
@@ -8,19 +8,29 @@ import { useScrollReveal } from '../src/hooks/useScrollReveal';
 export default function Events() {
     const { t } = useLanguage();
     const [filter, setFilter] = useState('tous');
+    const [selectedEvent, setSelectedEvent] = useState(null);
     useScrollReveal();
 
-    // TODO: replace with real events once confirmed
     const allEvents = [
-        { date: 'À venir', title: 'Événement à définir', location: 'Lieu à préciser', imageColor: 'bg-emerald-100', tag: 'Bientôt', category: 'social' },
-        { date: 'À venir', title: 'Événement à définir', location: 'Lieu à préciser', imageColor: 'bg-red-100', tag: 'Bientôt', category: 'culturel' },
+        { 
+            id: 1,
+            date: '14 Février', 
+            title: 'Partenariat Stratégique : Rencontre avec Attijariwafa bank', 
+            location: 'Agence Attijariwafa bank, Nice', 
+            image: '/event-attijari-logo.jpg', 
+            imageColor: 'bg-white',
+            tag: 'Partenariat', 
+            category: 'social',
+            description: "Un moment convivial et prometteur marquant le début de notre collaboration !\n\nLors d'un brunch généreusement offert par notre nouveau partenaire Attijariwafa bank, nous avons été conviés par M. Saïd Hassissi, directeur de l'agence de Nice.\n\nCet événement a également été l'occasion pour notre présidente, Hinda Dakoune, de participer à une réunion d'échange prestigieuse avec M. Karim Kasri (DGA en charge du Pôle Banque de Détail Europe) et M. Khalil Mahmoudy (Directeur Réseau France Sud).\n\nNous remercions chaleureusement toute l'équipe d'Attijariwafa bank pour leur accueil et leur confiance envers les étudiants marocains de la région.",
+            gallery: ['/event-attijari-1.jpg', '/event-attijari-2.jpg']
+        }
     ];
 
     const filteredEvents = filter === 'tous'
         ? allEvents
         : allEvents.filter(event => event.category === filter);
 
-    const hasRealEvents = false; // switch to true once you add real events
+    const hasRealEvents = true;
 
     return (
         <div className="pt-10 min-h-screen animate-fade-in bg-stone-50 dark:bg-stone-900">
@@ -61,14 +71,14 @@ export default function Events() {
 
                         {/* Events — desktop grid + mobile swipe */}
                         <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children">
-                            {filteredEvents.map((event, idx) => (
-                                <EventCard key={idx} {...event} />
+                            {filteredEvents.map((event) => (
+                                <EventCard key={event.id} {...event} onClick={() => setSelectedEvent(event)} />
                             ))}
                         </div>
                         <div className="md:hidden swipe-track flex gap-4 overflow-x-auto px-1 -mx-1 pb-6 snap-x">
-                            {filteredEvents.map((event, idx) => (
-                                <div key={idx} className="w-[85%] max-w-sm">
-                                    <EventCard {...event} />
+                            {filteredEvents.map((event) => (
+                                <div key={event.id} className="w-[85%] max-w-sm flex-shrink-0">
+                                    <EventCard {...event} onClick={() => setSelectedEvent(event)} />
                                 </div>
                             ))}
                         </div>
@@ -78,6 +88,67 @@ export default function Events() {
                     <EmptyState t={t} />
                 )}
             </div>
+
+            {/* Modal for Event Details */}
+            {selectedEvent && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in" onClick={() => setSelectedEvent(null)}>
+                    <div 
+                        className="bg-white dark:bg-stone-800 rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl relative animate-scale-in"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <button 
+                            onClick={() => setSelectedEvent(null)}
+                            className="absolute top-4 right-4 bg-black/10 hover:bg-black/20 dark:bg-white/10 dark:hover:bg-white/20 p-2 rounded-full transition-colors z-10"
+                        >
+                            <X size={20} className="text-stone-800 dark:text-white" />
+                        </button>
+                        
+                        <div className="w-full h-48 md:h-64 bg-stone-100 dark:bg-stone-700 flex items-center justify-center bg-contain bg-center bg-no-repeat relative" style={{ backgroundImage: `url(${selectedEvent.image})` }}>
+                            {/* Logo ou image principale */}
+                        </div>
+
+                        <div className="p-6 md:p-8">
+                            <div className="flex flex-wrap items-center gap-4 mb-4">
+                                <span className="px-3 py-1 bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400 rounded-full text-xs font-bold uppercase tracking-wider">
+                                    {selectedEvent.tag}
+                                </span>
+                                <div className="flex items-center gap-1 text-red-600 dark:text-red-400 font-bold text-sm">
+                                    <Calendar size={16} />
+                                    {selectedEvent.date}
+                                </div>
+                            </div>
+                            
+                            <h2 className="text-2xl md:text-3xl font-bold font-serif text-emerald-900 dark:text-yellow-400 mb-6">
+                                {selectedEvent.title}
+                            </h2>
+
+                            <div className="prose prose-stone dark:prose-invert max-w-none mb-8">
+                                {selectedEvent.description.split('\n').map((para, i) => (
+                                    <p key={i} className="mb-4 text-stone-600 dark:text-stone-300 leading-relaxed text-sm md:text-base">
+                                        {para}
+                                    </p>
+                                ))}
+                            </div>
+
+                            {/* Galerie */}
+                            {selectedEvent.gallery && selectedEvent.gallery.length > 0 && (
+                                <div className="mt-8">
+                                    <h3 className="text-lg font-bold text-stone-800 dark:text-stone-200 mb-4 border-b border-stone-200 dark:border-stone-700 pb-2">
+                                        Galerie de l'événement
+                                    </h3>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        {selectedEvent.gallery.map((img, i) => (
+                                            <div key={i} className="rounded-xl overflow-hidden aspect-video bg-stone-100 dark:bg-stone-700">
+                                                <img src={img} alt={`Galerie ${i+1}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
