@@ -1,9 +1,14 @@
 // ============================================================
 //  Edge Function : newsletter-confirm-send
 // ============================================================
-//  Déclenchée par le frontend APRÈS un INSERT réussi dans
-//  newsletter_subscribers. Récupère le token via l'email,
-//  génère un lien de confirmation, et envoie l'email via Resend.
+//  Appelée en server-to-server par `newsletter-subscribe` après un
+//  INSERT réussi dans newsletter_subscribers. Récupère le token via
+//  l'email, génère un lien de confirmation, et envoie l'email via Resend.
+//
+//  Déployée avec verify_jwt=false : le JWT anon publique n'ajoutait
+//  aucune sécurité. À la place, on exige un X-Internal-Secret que seul
+//  un autre code serveur (ayant service_role) peut récupérer depuis
+//  app_settings.internal_call_secret. Sans ce header, 403.
 //
 //  Secrets à configurer dans Supabase :
 //    - SUPABASE_URL           (auto)
@@ -11,9 +16,6 @@
 //    - RESEND_API_KEY         (à créer manuellement)
 //    - PUBLIC_SITE_URL        (ex: https://site-aem-aem2.vercel.app)
 //    - FROM_EMAIL             (ex: newsletter@aem-nice-paca.fr — doit être un domaine vérifié Resend)
-//
-//  Appelée par le client avec Authorization: Bearer <anon-key>.
-//  Le corps JSON contient { email, locale }.
 // ============================================================
 
 // @ts-ignore — Deno env (pas dispo en TS local)
@@ -23,7 +25,7 @@ import { serve } from 'https://deno.land/std@0.220.0/http/server.ts';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, content-type',
+  'Access-Control-Allow-Headers': 'authorization, content-type, x-internal-secret',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 
@@ -95,11 +97,6 @@ serve(async (req) => {
   }
 
   try {
-    const { email, locale = 'fr' } = await req.json();
-    if (!email || typeof email !== 'string') {
-      return new Response(JSON.stringify({ error: 'email required' }), { status: 400, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' } });
-    }
-
     // @ts-ignore
     const SUPABASE_URL = Deno.env.get('SUPABASE_URL');
     // @ts-ignore
@@ -115,8 +112,23 @@ serve(async (req) => {
       return new Response(JSON.stringify({ error: 'Server not configured' }), { status: 500, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' } });
     }
 
-    // Lookup du token (service-role bypass la RLS)
+    // Shared-secret check : seuls les appelants qui ont accès à
+    // app_settings.internal_call_secret (i.e. une autre Edge Function
+    // avec service_role) peuvent déclencher l'envoi d'email.
     const db = createClient(SUPABASE_URL, SERVICE_ROLE);
+    const { data: expectedSecret } = await db.rpc('get_app_setting', { p_key: 'internal_call_secret' });
+    const providedSecret = req.headers.get('x-internal-secret') || '';
+    if (!expectedSecret || providedSecret !== expectedSecret) {
+      console.warn('[confirm-send] missing or invalid x-internal-secret');
+      return new Response(JSON.stringify({ error: 'forbidden' }), { status: 403, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' } });
+    }
+
+    const { email, locale = 'fr' } = await req.json();
+    if (!email || typeof email !== 'string') {
+      return new Response(JSON.stringify({ error: 'email required' }), { status: 400, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' } });
+    }
+
+    // Lookup du token (service-role bypass la RLS)
     const { data, error } = await db
       .from('newsletter_subscribers')
       .select('confirmation_token, confirmed')
@@ -154,7 +166,18 @@ serve(async (req) => {
     if (!resendRes.ok) {
       const errTxt = await resendRes.text();
       console.error('[confirm-send] Resend error', resendRes.status, errTxt);
-      return new Response(JSON.stringify({ error: 'Email send failed' }), { status: 502, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' } });
+      // Surface the Resend error so ops can diagnose domain / API key issues.
+      // The body is short JSON like {"statusCode":403,"name":"validation_error","message":"..."}
+      // No PII: just Resend's own error code + message.
+      return new Response(
+        JSON.stringify({
+          error: 'Email send failed',
+          resend_status: resendRes.status,
+          resend_body: errTxt.slice(0, 500),
+          from_used: FROM_EMAIL,
+        }),
+        { status: 502, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' } },
+      );
     }
 
     return new Response(JSON.stringify({ ok: true }), { headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' } });

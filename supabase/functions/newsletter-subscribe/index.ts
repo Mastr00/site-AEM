@@ -82,8 +82,6 @@ serve(async (req) => {
     const SUPABASE_URL = Deno.env.get('SUPABASE_URL');
     // @ts-ignore
     const SERVICE_ROLE = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-    // @ts-ignore
-    const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY');
 
     if (!SUPABASE_URL || !SERVICE_ROLE) return json({ error: 'server_misconfigured' }, 500);
 
@@ -141,15 +139,20 @@ serve(async (req) => {
       return json({ error: 'insert_failed' }, 500);
     }
 
-    // Fire-and-forget : déclenche l'email de confirmation via newsletter-confirm-send
+    // Fire-and-forget : déclenche l'email de confirmation via newsletter-confirm-send.
+    // L'endpoint cible tourne en verify_jwt=false + shared secret, donc on envoie
+    // le secret dans X-Internal-Secret (lu depuis app_settings).
     try {
+      const { data: internalSecret } = await db.rpc('get_app_setting', {
+        p_key: 'internal_call_secret',
+      });
       const confirmUrl = `${SUPABASE_URL}/functions/v1/newsletter-confirm-send`;
-      const authHeader = ANON_KEY
-        ? `Bearer ${ANON_KEY}`
-        : (req.headers.get('authorization') || '');
       fetch(confirmUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: authHeader },
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Internal-Secret': String(internalSecret || ''),
+        },
         body: JSON.stringify({ email: rawEmail, locale }),
       }).catch((err) => console.warn('[newsletter-subscribe] confirm-send trigger failed', err));
     } catch (e) {
