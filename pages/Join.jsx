@@ -176,6 +176,14 @@ export default function Join({ navigate }) {
     }
 
     setStatus('submitting');
+
+    // Appel de l'Edge Function `membership-submit` (proxy anti-spam).
+    // Depuis la migration 006, la table `membership_applications` n'accepte
+    // plus d'INSERT public — tout passe par cette fonction qui valide,
+    // rate-limite par IP hashée, et insert via service_role.
+    // On passe aussi `elapsed_ms` + `website` (leurre) pour la défense serveur :
+    // même si quelqu'un appelle l'endpoint directement avec curl, le honeypot
+    // et le timer serveur bloquent.
     const payload = {
       first_name: form.first_name.trim(),
       last_name: form.last_name.trim(),
@@ -190,24 +198,34 @@ export default function Join({ navigate }) {
       referral_source: form.referral_source || null,
       consent_privacy: form.consent_privacy,
       consent_newsletter: form.consent_newsletter,
-      user_agent:
-        typeof navigator !== 'undefined' ? navigator.userAgent.slice(0, 500) : null,
       locale: language,
+      // Défenses serveur
+      website: decoyValue,
+      elapsed_ms: elapsed,
     };
 
-    const { error } = await supabase
-      .from('membership_applications')
-      .insert(payload);
+    const { data, error } = await supabase.functions.invoke('membership-submit', {
+      body: payload,
+    });
 
     if (error) {
-      console.error('[Join] insert error:', error);
+      console.error('[Join] edge function error:', error);
       haptic('error');
       setStatus('error');
-    } else {
-      celebrate({ count: 180, duration: 3500 }); // plus long pour l'adhésion — gros événement
-      setStatus('success');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
+
+    if (data?.error) {
+      // Rate limit / validation serveur → traite comme erreur classique
+      console.warn('[Join] submission rejected:', data.error);
+      haptic('error');
+      setStatus('error');
+      return;
+    }
+
+    celebrate({ count: 180, duration: 3500 }); // plus long pour l'adhésion — gros événement
+    setStatus('success');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   // ---------- Écran "bot détecté" (humour) ----------

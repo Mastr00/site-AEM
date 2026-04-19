@@ -24,37 +24,47 @@ export default function Newsletter() {
     setStatus('sending');
     setErrorMsg('');
 
-    // 1) Insère en base (confirmed=false par défaut depuis la migration 005)
-    const { error } = await supabase
-      .from('newsletter_subscribers')
-      .insert({ email: clean, source: 'footer', locale: language });
+    // Appel de l'Edge Function `newsletter-subscribe` (proxy anti-spam).
+    // Depuis la migration 006, l'INSERT direct avec la clé anon est refusé :
+    // tout passe par cette fonction qui applique rate limit + validation +
+    // chaînage sur `newsletter-confirm-send`.
+    const { data, error } = await supabase.functions.invoke('newsletter-subscribe', {
+      body: { email: clean, source: 'footer', locale: language },
+    });
 
+    // Erreur réseau / fonction down
     if (error) {
-      // Unique constraint violation → déjà abonné
-      if (error.code === '23505') {
-        haptic('select');
-        setStatus('already');
-        setEmail('');
-        setTimeout(() => setStatus('idle'), 5000);
-        return;
-      }
-      console.error('[Newsletter] insert error:', error);
+      console.error('[Newsletter] edge function error:', error);
       haptic('error');
       setStatus('error');
-      setErrorMsg(error.message || t('footer.newsletterError'));
+      setErrorMsg(t('footer.newsletterError'));
       return;
     }
 
-    // 2) Déclenche l'envoi de l'email de confirmation (fire-and-forget)
-    // Si l'Edge Function n'est pas encore déployée, on affiche quand même
-    // pending_confirm — l'admin recevra l'inscription côté DB.
-    supabase.functions
-      .invoke('newsletter-confirm-send', { body: { email: clean, locale: language } })
-      .catch((err) => {
-        console.warn('[Newsletter] confirm email trigger failed:', err);
-        // Pas bloquant pour l'utilisateur — la ligne est en base, l'admin peut récupérer.
-      });
+    // Erreur métier (rate limit, email invalide, etc.)
+    if (data?.error) {
+      haptic('error');
+      setStatus('error');
+      if (data.error === 'rate_limit_exceeded') {
+        setErrorMsg(t('footer.newsletterError'));
+      } else if (data.error === 'invalid_email') {
+        setErrorMsg(t('footer.newsletterInvalidEmail'));
+      } else {
+        setErrorMsg(t('footer.newsletterError'));
+      }
+      return;
+    }
 
+    // Déjà inscrit
+    if (data?.already) {
+      haptic('select');
+      setStatus('already');
+      setEmail('');
+      setTimeout(() => setStatus('idle'), 5000);
+      return;
+    }
+
+    // Succès → l'Edge Function a déjà déclenché l'email de confirmation
     haptic('success');
     setStatus('pending_confirm');
     setEmail('');
