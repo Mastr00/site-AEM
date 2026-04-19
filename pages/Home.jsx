@@ -60,11 +60,12 @@ export default function Home({ navigate }) {
           <div className="relative hidden md:block h-[500px] animate-scale-in" style={{ animationDelay: '0.3s' }}>
             <div className="absolute inset-0 bg-gradient-to-tr from-emerald-900 to-emerald-700 rounded-2xl rotate-3 opacity-10"></div>
 
-            <div className="absolute inset-0 bg-stone-200 dark:bg-stone-800 rounded-2xl -rotate-3 border border-stone-300 dark:border-stone-700 flex items-center justify-center overflow-hidden">
-              <div className="text-center p-8 opacity-40">
-                <Users size={64} className="mx-auto mb-4 text-emerald-900" />
-                <p className="font-serif italic text-stone-600 dark:text-stone-300">{t('hero.imagePlaceholder')}</p>
-              </div>
+            <div className="absolute inset-0 bg-stone-200 dark:bg-stone-800 rounded-2xl -rotate-3 border border-stone-300 dark:border-stone-700 flex items-center justify-center overflow-hidden shadow-xl">
+              <img 
+                src="/hero-group.jpg" 
+                alt="AEM Nice-PACA Bureau" 
+                className="w-full h-full object-cover"
+              />
             </div>
 
             <div className="absolute bottom-10 -left-10 bg-white dark:bg-stone-800 p-4 rounded-xl shadow-xl border-l-4 border-red-600 animate-float">
