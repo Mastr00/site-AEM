@@ -21,7 +21,7 @@ export default function Footer({ navigate }) {
               />
               <SocialButton
                 icon={<Facebook size={20} />}
-                href="https://www.facebook.com/groups/1956101437930658/"
+                href="https://www.facebook.com/groups/amepaca"
                 label="Groupe Facebook AEM Nice-PACA"
               />
               <SocialButton
