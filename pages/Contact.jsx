@@ -104,7 +104,7 @@ export default function Contact() {
             {/* Social Proof Box */}
             <div className="gradient-moroccan text-white p-8 rounded-2xl relative overflow-hidden shadow-xl animate-glow-pulse">
               <div className="relative z-10">
-                <h3 className="text-xl font-serif font-bold mb-2">{t('contact.socialTitle')}</h3>
+                <h3 className="text-xl font-serif font-bold mb-2 text-dore">{t('contact.socialTitle')}</h3>
                 <p className="text-white/90 text-sm mb-6">{t('contact.socialDesc')}</p>
                 <a href="https://instagram.com/aem_nice_paca" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-yellow-300 font-bold hover:text-yellow-200 transition-colors animated-underline">
                   @aem_nice_paca <ArrowRight size={16} />
