@@ -106,7 +106,7 @@ function EmptyState({ t }) {
                         {t('events.emptyDesc')}
                     </p>
                     <a
-                        href="https://instagram.com/aem_nice_paca"
+                        href="https://www.instagram.com/aem_paca?igsh=MXN1cXJxNHRoajNqaQ=="
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 px-6 py-3 bg-white text-emerald-900 rounded-full font-bold shadow-lg hover:bg-yellow-400 transition-colors press"

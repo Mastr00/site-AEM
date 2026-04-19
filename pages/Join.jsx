@@ -273,7 +273,7 @@ export default function Join({ navigate }) {
                 {t('join.successCta')}
               </button>
               <a
-                href="https://instagram.com/aem_nice_paca"
+                href="https://www.instagram.com/aem_paca?igsh=MXN1cXJxNHRoajNqaQ=="
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-8 py-4 bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-200 rounded-lg font-semibold hover:border-yellow-600 transition-all flex items-center justify-center gap-2 press"

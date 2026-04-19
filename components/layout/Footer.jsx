@@ -16,8 +16,8 @@ export default function Footer({ navigate }) {
             <div className="flex gap-4">
               <SocialButton
                 icon={<Instagram size={20} />}
-                href="https://instagram.com/aem_nice_paca"
-                label="Instagram @aem_nice_paca"
+                href="https://www.instagram.com/aem_paca?igsh=MXN1cXJxNHRoajNqaQ=="
+                label="Instagram @aem_paca"
               />
               <SocialButton
                 icon={<Facebook size={20} />}

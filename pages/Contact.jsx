@@ -106,8 +106,8 @@ export default function Contact() {
               <div className="relative z-10">
                 <h3 className="text-xl font-serif font-bold mb-2 text-dore">{t('contact.socialTitle')}</h3>
                 <p className="text-white/90 text-sm mb-6">{t('contact.socialDesc')}</p>
-                <a href="https://instagram.com/aem_nice_paca" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-yellow-300 font-bold hover:text-yellow-200 transition-colors animated-underline">
-                  @aem_nice_paca <ArrowRight size={16} />
+                <a href="https://www.instagram.com/aem_paca?igsh=MXN1cXJxNHRoajNqaQ==" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-yellow-300 font-bold hover:text-yellow-200 transition-colors animated-underline">
+                  @aem_paca <ArrowRight size={16} />
                 </a>
               </div>
               <div className="absolute -right-5 -bottom-5 text-white/20 rotate-12">
