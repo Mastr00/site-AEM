@@ -171,6 +171,11 @@ const functions = [
   'newsletter-confirm',
 ];
 
+// membership-submit et newsletter-subscribe sont des endpoints publics
+// (pas de JWT valide depuis le front avec la publishable key) — leurs
+// défenses sont dans le code. Les autres gardent verify_jwt=true.
+const PUBLIC_FNS = new Set(['membership-submit', 'newsletter-subscribe']);
+
 for (const fn of functions) {
   const fnPath = join(ROOT, 'supabase', 'functions', fn);
   if (!existsSync(fnPath)) {
@@ -178,12 +183,14 @@ for (const fn of functions) {
     continue;
   }
   info(`Deploying ${fn}…`);
-  const depRes = run('npx', ['supabase', 'functions', 'deploy', fn]);
+  const args = ['supabase', 'functions', 'deploy', fn];
+  if (PUBLIC_FNS.has(fn)) args.push('--no-verify-jwt');
+  const depRes = run('npx', args);
   if (depRes.status !== 0) {
     err(`Échec du deploy de ${fn}`);
     process.exit(3);
   }
-  ok(`${fn} déployée`);
+  ok(`${fn} déployée${PUBLIC_FNS.has(fn) ? ' (verify_jwt=false)' : ''}`);
 }
 
 // --- 8. Done -------------------------------------------------------

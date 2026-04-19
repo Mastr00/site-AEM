@@ -6,6 +6,10 @@
 //  n'accepte plus d'INSERT public → seul cet endpoint (via
 //  service_role) peut écrire.
 //
+//  Déployée avec verify_jwt=false : la publishable key envoyée par
+//  supabase-js n'est pas un JWT, donc verify_jwt ne peut rien valider.
+//  Les défenses ci-dessous (dans le code) suffisent.
+//
 //  Défenses appliquées ici :
 //    1. CORS
 //    2. Honeypot serveur (champ `website` rempli → 200 OK silencieux)

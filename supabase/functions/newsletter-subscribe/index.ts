@@ -11,6 +11,11 @@
 //    3. INSERT (confirmed=false, token généré par default)
 //    4. Chaine sur `newsletter-confirm-send` pour envoyer l'email
 //
+//  Déployée avec verify_jwt=false : la publishable key envoyée par
+//  supabase-js n'est pas un JWT, donc verify_jwt ne peut rien valider.
+//  Les défenses (honeypot, rate-limit IP, validation, kill-switch) sont
+//  dans le code et suffisent à protéger l'endpoint public.
+//
 //  Secrets (optionnels — fallback app_settings si absents) :
 //    - SUPABASE_URL (auto)
 //    - SUPABASE_SERVICE_ROLE_KEY (auto)
