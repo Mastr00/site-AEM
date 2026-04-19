@@ -17,12 +17,12 @@ export default function Events() {
             date: '14 Février', 
             title: 'Partenariat Stratégique : Rencontre avec Attijariwafa bank', 
             location: 'Agence Attijariwafa bank, Nice', 
-            image: '/event-attijari-logo.jpg', 
+            image: '/event-attijari-logo.png', 
             imageColor: 'bg-white',
             tag: 'Partenariat', 
             category: 'social',
             description: "Un moment convivial et prometteur marquant le début de notre collaboration !\n\nLors d'un brunch généreusement offert par notre nouveau partenaire Attijariwafa bank, nous avons été conviés par M. Saïd Hassissi, directeur de l'agence de Nice.\n\nCet événement a également été l'occasion pour notre présidente, Hinda Dakoune, de participer à une réunion d'échange prestigieuse avec M. Karim Kasri (DGA en charge du Pôle Banque de Détail Europe) et M. Khalil Mahmoudy (Directeur Réseau France Sud).\n\nNous remercions chaleureusement toute l'équipe d'Attijariwafa bank pour leur accueil et leur confiance envers les étudiants marocains de la région.",
-            gallery: ['/event-attijari-1.jpg', '/event-attijari-2.jpg']
+            gallery: ['/event-attijari-1.jpeg', '/event-attijari-2.jpeg']
         }
     ];
 
