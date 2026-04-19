@@ -6,6 +6,7 @@ import { ThemeProvider } from './src/contexts/ThemeContext';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import BottomNav from './components/layout/BottomNav';
+import BackToTop from './components/ui/BackToTop';
 import Home from './pages/Home';
 import About from './pages/About';
 import Events from './pages/Events';
@@ -14,6 +15,7 @@ import Legal from './pages/Legal';
 import Join from './pages/Join';
 import Admin from './pages/Admin';
 import NotFound from './pages/NotFound';
+import NewsletterConfirm from './pages/NewsletterConfirm';
 
 // --- URL <-> page mapping ---
 const PATH_TO_PAGE = {
@@ -24,6 +26,7 @@ const PATH_TO_PAGE = {
   '/legal': 'legal',
   '/join': 'join',
   '/admin': 'admin',
+  '/newsletter/confirm': 'newsletter-confirm',
 };
 const PAGE_TO_PATH = Object.fromEntries(
   Object.entries(PATH_TO_PAGE).map(([path, page]) => [page, path])
@@ -74,11 +77,13 @@ export default function App() {
             {currentPage === 'legal' && <Legal />}
             {currentPage === 'join' && <Join navigate={navigate} />}
             {currentPage === 'admin' && <Admin navigate={navigate} />}
+            {currentPage === 'newsletter-confirm' && <NewsletterConfirm navigate={navigate} />}
             {currentPage === 'notfound' && <NotFound navigate={navigate} />}
           </main>
 
           {!isAdmin && <Footer navigate={navigate} />}
           {!isAdmin && <BottomNav currentPage={currentPage} navigate={navigate} />}
+          {!isAdmin && <BackToTop />}
           <Analytics />
           <SpeedInsights />
         </div>

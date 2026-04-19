@@ -130,6 +130,7 @@
         "newsletterDesc": "Get event announcements and news.",
         "newsletterSend": "Send",
         "newsletterSuccess": "Subscription confirmed. Thank you!",
+        "newsletterPendingConfirm": "Almost there! Check your inbox (and spam folder) to confirm your subscription via the link we just sent.",
         "newsletterAlready": "You're already subscribed. See you soon!",
         "newsletterInvalidEmail": "Invalid email",
         "newsletterError": "Subscription failed. Please try again later.",

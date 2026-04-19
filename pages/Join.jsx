@@ -17,6 +17,7 @@ import {
 import { useLanguage } from '../src/contexts/LanguageContext';
 import { useScrollReveal } from '../src/hooks/useScrollReveal';
 import { supabase } from '../src/lib/supabase';
+import { haptic, celebrate } from '../src/lib/feedback';
 import ZelligeDivider from '../components/ui/ZelligeDivider';
 
 const STEP_COUNT = 3;
@@ -137,10 +138,18 @@ export default function Join({ navigate }) {
   };
 
   const handleNext = () => {
-    if (validateStep(step)) setStep((s) => Math.min(s + 1, STEP_COUNT));
+    if (validateStep(step)) {
+      haptic('tap');
+      setStep((s) => Math.min(s + 1, STEP_COUNT));
+    } else {
+      haptic('error');
+    }
   };
 
-  const handleBack = () => setStep((s) => Math.max(s - 1, 1));
+  const handleBack = () => {
+    haptic('tap');
+    setStep((s) => Math.max(s - 1, 1));
+  };
 
   const handleSubmit = async (e) => {
     e?.preventDefault?.();
@@ -192,8 +201,10 @@ export default function Join({ navigate }) {
 
     if (error) {
       console.error('[Join] insert error:', error);
+      haptic('error');
       setStatus('error');
     } else {
+      celebrate({ count: 180, duration: 3500 }); // plus long pour l'adhésion — gros événement
       setStatus('success');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }

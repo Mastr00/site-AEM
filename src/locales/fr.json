@@ -130,6 +130,7 @@
         "newsletterDesc": "Recevez nos annonces d'événements et actualités.",
         "newsletterSend": "Envoyer",
         "newsletterSuccess": "Inscription confirmée. Merci !",
+        "newsletterPendingConfirm": "Presque ! Consulte ta boîte mail (et les spams) pour confirmer ton inscription via le lien que nous venons d'envoyer.",
         "newsletterAlready": "Tu es déjà inscrit(e). À bientôt !",
         "newsletterInvalidEmail": "Email invalide",
         "newsletterError": "Erreur d'inscription. Réessaie plus tard.",

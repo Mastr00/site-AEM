@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, Instagram, ArrowRight, Send, CheckCircle, XCircle } from 'lucide-react';
 import { useLanguage } from '../src/contexts/LanguageContext';
+import { haptic, celebrate } from '../src/lib/feedback';
 
 /**
  * Contact form endpoint (Formspree).
@@ -55,11 +56,13 @@ export default function Contact() {
         }),
       });
       if (!res.ok) throw new Error('Formspree responded with ' + res.status);
+      celebrate(); // haptic success + confetti 🎉
       setStatus('success');
       setFormData({ firstName: '', lastName: '', email: '', message: '' });
       setTimeout(() => setStatus('idle'), 5000);
     } catch (err) {
       console.error('[Contact] Formspree error:', err);
+      haptic('error');
       setStatus('error');
       setTimeout(() => setStatus('idle'), 5000);
     }

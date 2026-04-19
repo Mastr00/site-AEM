@@ -1,9 +1,10 @@
 User-agent: *
 Allow: /
 Disallow: /admin
+Disallow: /newsletter/confirm
 
 # Sitemap
-Sitemap: https://aem-nice-paca.vercel.app/sitemap.xml
+Sitemap: https://site-aem-aem2.vercel.app/sitemap.xml
 
 # Block AI scrapers that don't respect copyright (optional — remove lines if you prefer to allow them)
 User-agent: GPTBot

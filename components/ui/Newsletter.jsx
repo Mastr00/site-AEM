@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
-import { Mail, Send, ChevronDown, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { Mail, Send, ChevronDown, CheckCircle, AlertCircle, Loader2, Inbox } from 'lucide-react';
 import { useLanguage } from '../../src/contexts/LanguageContext';
 import { supabase } from '../../src/lib/supabase';
+import { haptic } from '../../src/lib/feedback';
 
 export default function Newsletter() {
   const { t, language } = useLanguage();
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | already | error
+  // idle | sending | pending_confirm | already | error
+  // pending_confirm = inscrit en base, email de confirmation envoyé
+  const [status, setStatus] = useState('idle');
   const [errorMsg, setErrorMsg] = useState('');
 
   const handleSubmit = async (e) => {
@@ -21,27 +24,41 @@ export default function Newsletter() {
     setStatus('sending');
     setErrorMsg('');
 
+    // 1) Insère en base (confirmed=false par défaut depuis la migration 005)
     const { error } = await supabase
       .from('newsletter_subscribers')
       .insert({ email: clean, source: 'footer', locale: language });
 
     if (error) {
-      // Unique constraint violation → already subscribed (still a "nice" outcome)
+      // Unique constraint violation → déjà abonné
       if (error.code === '23505') {
+        haptic('select');
         setStatus('already');
         setEmail('');
-        setTimeout(() => setStatus('idle'), 4000);
+        setTimeout(() => setStatus('idle'), 5000);
         return;
       }
       console.error('[Newsletter] insert error:', error);
+      haptic('error');
       setStatus('error');
       setErrorMsg(error.message || t('footer.newsletterError'));
       return;
     }
 
-    setStatus('sent');
+    // 2) Déclenche l'envoi de l'email de confirmation (fire-and-forget)
+    // Si l'Edge Function n'est pas encore déployée, on affiche quand même
+    // pending_confirm — l'admin recevra l'inscription côté DB.
+    supabase.functions
+      .invoke('newsletter-confirm-send', { body: { email: clean, locale: language } })
+      .catch((err) => {
+        console.warn('[Newsletter] confirm email trigger failed:', err);
+        // Pas bloquant pour l'utilisateur — la ligne est en base, l'admin peut récupérer.
+      });
+
+    haptic('success');
+    setStatus('pending_confirm');
     setEmail('');
-    setTimeout(() => setStatus('idle'), 4000);
+    setTimeout(() => setStatus('idle'), 8000); // message un peu plus long à lire
   };
 
   return (
@@ -56,10 +73,10 @@ export default function Newsletter() {
       <div className="mt-4 animate-fade-in">
         <p className="text-xs text-stone-500 mb-3">{t('footer.newsletterDesc')}</p>
 
-        {status === 'sent' && (
-          <div className="flex items-center gap-2 text-xs text-emerald-400 bg-emerald-900/30 px-3 py-2 rounded-lg">
-            <CheckCircle size={14} />
-            {t('footer.newsletterSuccess')}
+        {status === 'pending_confirm' && (
+          <div className="flex items-start gap-2 text-xs text-emerald-300 bg-emerald-900/30 border border-emerald-800/50 px-3 py-2.5 rounded-lg">
+            <Inbox size={14} className="mt-0.5 flex-shrink-0" />
+            <span>{t('footer.newsletterPendingConfirm')}</span>
           </div>
         )}
 
@@ -70,7 +87,7 @@ export default function Newsletter() {
           </div>
         )}
 
-        {status !== 'sent' && status !== 'already' && (
+        {status !== 'pending_confirm' && status !== 'already' && (
           <>
             <form onSubmit={handleSubmit} className="flex gap-2">
               <input

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="AEM Nice-PACA">
+  <rect width="180" height="180" rx="40" fill="#064e3b"/>
+  <g transform="translate(90 90)" fill="none" stroke="#dc2626" stroke-width="3" opacity="0.45">
+    <polygon points="0,-62 18.26,-19.16 62,-19.16 26.14,7.33 39.84,50.76 0,24.80 -39.84,50.76 -26.14,7.33 -62,-19.16 -18.26,-19.16"/>
+  </g>
+  <text x="90" y="118" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-weight="800" font-size="68" fill="#fbbf24"
+        letter-spacing="-1.5">AEM</text>
+</svg>
