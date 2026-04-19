@@ -33,6 +33,7 @@ export default function Events() {
     const hasRealEvents = true;
 
     return (
+        <>
         <div className="pt-10 min-h-screen animate-fade-in bg-stone-50 dark:bg-stone-900">
             <div className="container mx-auto px-4 py-12">
                 <div className="text-center mb-12">
@@ -88,6 +89,7 @@ export default function Events() {
                     <EmptyState t={t} />
                 )}
             </div>
+        </div>
 
             {/* Modal for Event Details */}
             {selectedEvent && (
@@ -149,7 +151,7 @@ export default function Events() {
                     </div>
                 </div>
             )}
-        </div>
+        </>
     );
 }
 
