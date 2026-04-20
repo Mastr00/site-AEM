@@ -13,6 +13,18 @@ export default function Events() {
 
     const allEvents = [
         { 
+            id: 2,
+            date: '17 Janvier', 
+            title: 'Jumelage Historique : Partenariat entre Nice et Dakhla', 
+            location: 'Mairie de Nice', 
+            image: '/event-dakhla-1.jpg', 
+            imageColor: 'bg-stone-100',
+            tag: 'Institutionnel', 
+            category: 'culturel',
+            description: "Une journée marquante pour l'amitié maroco-française !\n\nLe samedi 17 janvier, M. Christian Estrosi, Maire de Nice, et M. Erragheb Hormatollah, Président du Conseil de la ville de Dakhla, ont officiellement signé une lettre d’intention liant les deux villes vers un jumelage d'exception.\n\nCet accord solennel souligne l’ambition commune d’approfondir le partenariat stratégique entre Nice et Dakhla et de renforcer les liens culturels, universitaires et économiques. \n\nCette cérémonie de signature prestigieuse s’est déroulée en présence de Son Excellence M. Mohamed El Hamouli, Consul Général du Royaume du Maroc à Marseille, honorant de sa présence ce bel engagement bilatéral.",
+            gallery: ['/event-dakhla-2.jpg', '/event-dakhla-3.jpeg', '/event-dakhla-4.jpeg']
+        },
+        { 
             id: 1,
             date: '14 Février', 
             title: 'Partenariat Stratégique : Rencontre avec Attijariwafa bank', 
