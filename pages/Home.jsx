@@ -62,7 +62,7 @@ export default function Home({ navigate }) {
 
             <div className="absolute inset-0 bg-stone-200 dark:bg-stone-800 rounded-2xl -rotate-3 border border-stone-300 dark:border-stone-700 flex items-center justify-center overflow-hidden shadow-xl">
               <img 
-                src="/hero-group.jpg" 
+                src="/hero-group.jpeg" 
                 alt="AEM Nice-PACA Bureau" 
                 className="w-full h-full object-cover"
               />
