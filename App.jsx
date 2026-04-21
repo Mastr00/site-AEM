@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { LanguageProvider } from './src/contexts/LanguageContext';
@@ -13,9 +13,21 @@ import Events from './pages/Events';
 import Contact from './pages/Contact';
 import Legal from './pages/Legal';
 import Join from './pages/Join';
-import Admin from './pages/Admin';
 import NotFound from './pages/NotFound';
 import NewsletterConfirm from './pages/NewsletterConfirm';
+
+// Admin dashboard : lazy-loaded. Ce bundle (realtime Supabase, charts, modals,
+// bulk actions, notes history, print CSS) pèse ~250 KB et ne sert qu'aux admins.
+// Inutile de le faire télécharger aux visiteurs qui n'iront jamais sur /admin.
+const Admin = lazy(() => import('./pages/Admin'));
+
+// Fallback sobre pendant le chunk download (quelques centaines de ms sur 4G).
+// Pas de texte "Loading" qui flashe — juste un spinner discret aux couleurs AEM.
+const AdminLoading = () => (
+  <div className="min-h-screen flex items-center justify-center bg-stone-50 dark:bg-stone-900">
+    <div className="w-10 h-10 border-4 border-emerald-900 border-t-yellow-400 rounded-full animate-spin" />
+  </div>
+);
 
 // --- URL <-> page mapping ---
 const PATH_TO_PAGE = {
@@ -76,7 +88,11 @@ export default function App() {
             {currentPage === 'contact' && <Contact />}
             {currentPage === 'legal' && <Legal />}
             {currentPage === 'join' && <Join navigate={navigate} />}
-            {currentPage === 'admin' && <Admin navigate={navigate} />}
+            {currentPage === 'admin' && (
+              <Suspense fallback={<AdminLoading />}>
+                <Admin navigate={navigate} />
+              </Suspense>
+            )}
             {currentPage === 'newsletter-confirm' && <NewsletterConfirm navigate={navigate} />}
             {currentPage === 'notfound' && <NotFound navigate={navigate} />}
           </main>

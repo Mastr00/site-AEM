@@ -15,6 +15,9 @@
     <meta name="msapplication-TileColor" content="#064e3b" />
     <meta name="application-name" content="AEM Nice-PACA" />
     <meta name="apple-mobile-web-app-title" content="AEM Nice-PACA" />
+    <!-- PWA : le standard moderne + la version Apple historique. Chrome prévient que
+         `apple-mobile-web-app-capable` est déprécié sans le couple `mobile-web-app-capable`. -->
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
@@ -31,23 +34,23 @@
     <meta name="ICBM" content="43.7102, 7.2620" />
 
     <!-- Canonical & alternates -->
-    <link rel="canonical" href="https://site-aem-aem2.vercel.app/" />
-    <link rel="alternate" hreflang="fr" href="https://site-aem-aem2.vercel.app/" />
-    <link rel="alternate" hreflang="en" href="https://site-aem-aem2.vercel.app/?lang=en" />
-    <link rel="alternate" hreflang="ar" href="https://site-aem-aem2.vercel.app/?lang=ar" />
-    <link rel="alternate" hreflang="x-default" href="https://site-aem-aem2.vercel.app/" />
+    <link rel="canonical" href="https://aemnicepaca.com/" />
+    <link rel="alternate" hreflang="fr" href="https://aemnicepaca.com/" />
+    <link rel="alternate" hreflang="en" href="https://aemnicepaca.com/?lang=en" />
+    <link rel="alternate" hreflang="ar" href="https://aemnicepaca.com/?lang=ar" />
+    <link rel="alternate" hreflang="x-default" href="https://aemnicepaca.com/" />
 
     <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AEM Nice-PACA" />
     <meta property="og:title" content="AEM Nice-PACA — Association des Étudiants Marocains de Nice" />
     <meta property="og:description" content="Accompagnement, intégration et événements culturels pour les étudiants marocains sur la Côte d'Azur." />
-    <meta property="og:image" content="https://site-aem-aem2.vercel.app/og-image.png" />
+    <meta property="og:image" content="https://aemnicepaca.com/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="AEM Nice-PACA — Association des Étudiants Marocains de Nice et Côte d'Azur" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:url" content="https://site-aem-aem2.vercel.app/" />
+    <meta property="og:url" content="https://aemnicepaca.com/" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="ar_MA" />
@@ -56,7 +59,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="AEM Nice-PACA — Association des Étudiants Marocains" />
     <meta name="twitter:description" content="L'association de référence des étudiants marocains de Nice et région PACA." />
-    <meta name="twitter:image" content="https://site-aem-aem2.vercel.app/og-image.png" />
+    <meta name="twitter:image" content="https://aemnicepaca.com/og-image.png" />
 
     <!-- PWA manifest -->
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -73,9 +76,9 @@
       "@type": "NGO",
       "name": "Association des Étudiants Marocains Nice-PACA",
       "alternateName": ["AEM Nice-PACA", "AEM Nice"],
-      "url": "https://site-aem-aem2.vercel.app/",
-      "logo": "https://site-aem-aem2.vercel.app/logo.jpeg",
-      "image": "https://site-aem-aem2.vercel.app/og-image.png",
+      "url": "https://aemnicepaca.com/",
+      "logo": "https://aemnicepaca.com/logo.jpeg",
+      "image": "https://aemnicepaca.com/og-image.png",
       "description": "Association étudiante loi 1901 fédérant les étudiants marocains de la région Provence-Alpes-Côte d'Azur.",
       "foundingDate": "2026-01-26",
       "legalName": "ASSOCIATION DES ETUDIANTS MAROCAINS NICE - PACA",
@@ -115,7 +118,7 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "AEM Nice-PACA",
-      "url": "https://site-aem-aem2.vercel.app/",
+      "url": "https://aemnicepaca.com/",
       "inLanguage": ["fr-FR", "en-US", "ar-MA"],
       "publisher": {
         "@type": "NGO",

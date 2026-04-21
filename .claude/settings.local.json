@@ -41,7 +41,11 @@
       "Bash(node -e ' *)",
       "Bash(curl -sS -X POST https://rgexrfokgfcvvdodjjdd.supabase.co/functions/v1/newsletter-confirm-send -H 'Content-Type: application/json' -H 'X-Internal-Secret: 46a78209aaf7ccac71ab01264a3c36dee5a058e2263c983e4f51df15c56ec467' -d '{\"email\":\"e2e-test-1776608525@example.com\",\"locale\":\"fr\"}' -w '\\\\nHTTP %{http_code}\\\\n')",
       "Bash(curl -sS -X POST https://rgexrfokgfcvvdodjjdd.supabase.co/functions/v1/newsletter-confirm-send -H 'Content-Type: application/json' -d '{\"email\":\"e2e-test-1776608525@example.com\",\"locale\":\"fr\"}' -w '\\\\nHTTP %{http_code}\\\\n')",
-      "Bash(xargs grep *)"
+      "Bash(xargs grep *)",
+      "PowerShell(Resolve-DnsName aemnicepaca.com -Type A -Server 8.8.8.8 -ErrorAction SilentlyContinue)",
+      "PowerShell(Resolve-DnsName www.aemnicepaca.com -Type CNAME -Server 8.8.8.8 -ErrorAction SilentlyContinue)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"https://aemnicepaca.com\" -Method Head -MaximumRedirection 0 -ErrorAction Stop -TimeoutSec 10; Write-Output \"HTTPS aemnicepaca.com : $\\($r.StatusCode\\) $\\($r.StatusDescription\\)\"; Write-Output \"Server: $\\($r.Headers.server\\)\" } catch { Write-Output \"ERREUR: $\\($_.Exception.Message\\)\"; if \\($_.Exception.Response\\) { Write-Output \"Status: $\\([int]$_.Exception.Response.StatusCode\\)\" } })",
+      "PowerShell($ProgressPreference='SilentlyContinue'; try { $r = Invoke-WebRequest -Uri \"https://aemnicepaca.com\" -Method Head -MaximumRedirection 0 -UseBasicParsing -TimeoutSec 10 -ErrorAction Stop; Write-Output \"HTTPS OK : $\\($r.StatusCode\\)\"; Write-Output \"Server: $\\($r.Headers.server\\)\"; Write-Output \"Location: $\\($r.Headers.Location\\)\" } catch { Write-Output \"Err: $\\($_.Exception.Message\\)\" })"
     ]
   }
 }

@@ -4,6 +4,11 @@
 //  Appelée par la page /newsletter/confirm?token=<uuid>.
 //  Cherche le token dans la table, met confirmed=true et
 //  confirmed_at=now(). Répond { ok: true, email } ou une erreur.
+//
+//  Déployée avec verify_jwt=false : la sécurité repose entièrement
+//  sur le token UUID (36 caractères aléatoires, inguessable). Le JWT
+//  par-dessus n'ajoutait rien de plus, et il cassait avec les nouvelles
+//  clés publiables Supabase (format sb_publishable_*, pas un JWT).
 // ============================================================
 
 // @ts-ignore
@@ -11,9 +16,11 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 // @ts-ignore
 import { serve } from 'https://deno.land/std@0.220.0/http/server.ts';
 
+// CORS : on autorise les headers que le SDK Supabase envoie automatiquement
+// (x-client-info, apikey) sinon le preflight OPTIONS échoue côté browser.
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, content-type',
+  'Access-Control-Allow-Headers': 'authorization, content-type, x-client-info, apikey',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 

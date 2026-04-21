@@ -14,8 +14,8 @@
 //    - SUPABASE_URL           (auto)
 //    - SUPABASE_SERVICE_ROLE_KEY (auto)
 //    - RESEND_API_KEY         (à créer manuellement)
-//    - PUBLIC_SITE_URL        (ex: https://site-aem-aem2.vercel.app)
-//    - FROM_EMAIL             (ex: newsletter@aem-nice-paca.fr — doit être un domaine vérifié Resend)
+//    - PUBLIC_SITE_URL        (ex: https://aemnicepaca.com)
+//    - FROM_EMAIL             (ex: newsletter@aemnicepaca.com — doit être un domaine vérifié Resend)
 // ============================================================
 
 // @ts-ignore — Deno env (pas dispo en TS local)
@@ -104,7 +104,7 @@ serve(async (req) => {
     // @ts-ignore
     const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
     // @ts-ignore
-    const SITE_URL = Deno.env.get('PUBLIC_SITE_URL') || 'https://site-aem-aem2.vercel.app';
+    const SITE_URL = Deno.env.get('PUBLIC_SITE_URL') || 'https://aemnicepaca.com';
     // @ts-ignore
     const FROM_EMAIL = Deno.env.get('FROM_EMAIL') || 'AEM Nice-PACA <onboarding@resend.dev>';
 

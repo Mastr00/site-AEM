@@ -4,7 +4,7 @@ Disallow: /admin
 Disallow: /newsletter/confirm
 
 # Sitemap
-Sitemap: https://site-aem-aem2.vercel.app/sitemap.xml
+Sitemap: https://aemnicepaca.com/sitemap.xml
 
 # Block AI scrapers that don't respect copyright (optional — remove lines if you prefer to allow them)
 User-agent: GPTBot

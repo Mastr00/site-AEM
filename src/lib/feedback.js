@@ -26,14 +26,33 @@ const HAPTIC_PATTERNS = {
   error: [40, 30, 40, 30, 40], // erreur (vibration staccato)
 };
 
+// Chrome bloque navigator.vibrate() tant que l'utilisateur n'a pas interagi
+// avec la page (user activation requirement) — sinon il crache un warning
+// "Blocked call to navigator.vibrate because user hasn't tapped...". On gate
+// donc les vibrations derrière un flag qui passe à true au premier click/touch.
+let userHasInteracted = false;
+if (typeof window !== 'undefined') {
+  const markInteracted = () => {
+    userHasInteracted = true;
+    window.removeEventListener('pointerdown', markInteracted);
+    window.removeEventListener('keydown', markInteracted);
+    window.removeEventListener('touchstart', markInteracted);
+  };
+  window.addEventListener('pointerdown', markInteracted, { once: true, passive: true });
+  window.addEventListener('keydown', markInteracted, { once: true, passive: true });
+  window.addEventListener('touchstart', markInteracted, { once: true, passive: true });
+}
+
 /**
  * Déclenche une vibration mobile. Noop si le navigateur ne supporte pas,
- * si l'utilisateur préfère les animations réduites, ou si on est en SSR.
+ * si l'utilisateur préfère les animations réduites, si on est en SSR, ou
+ * si l'utilisateur n'a pas encore interagi avec la page (Chrome l'exige).
  */
 export function haptic(type = 'tap') {
   if (typeof navigator === 'undefined') return;
   if (!('vibrate' in navigator)) return;
   if (prefersReducedMotion()) return;
+  if (!userHasInteracted) return;
   const pattern = HAPTIC_PATTERNS[type] ?? type;
   try {
     navigator.vibrate(pattern);
