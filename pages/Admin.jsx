@@ -40,6 +40,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { supabase, ADMIN_EMAILS, isAdminEmail } from '../src/lib/supabase';
+import EventsView from '../components/admin/EventsView';
 
 /* ===========================================================
  * Static UI copy (admin-only — single user, hardcoded FR)
@@ -660,6 +661,12 @@ function Dashboard({ session, navigate }) {
               badge={subs.filter((s) => !s.confirmed).length}
               badgeColor="bg-yellow-500"
             />
+            <ViewTab
+              active={view === 'events'}
+              onClick={() => setView('events')}
+              icon={Calendar}
+              label="Événements"
+            />
           </nav>
         </div>
       </header>
@@ -688,6 +695,9 @@ function Dashboard({ session, navigate }) {
             onDelete={deleteSub}
             onBulkDelete={bulkDeleteSubs}
           />
+        )}
+        {view === 'events' && (
+          <EventsView adminEmail={adminEmail} pushToast={pushToast} />
         )}
       </div>
 
