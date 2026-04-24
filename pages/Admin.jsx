@@ -38,9 +38,11 @@ import {
   Inbox,
   ExternalLink,
   RefreshCw,
+  Send,
 } from 'lucide-react';
 import { supabase, ADMIN_EMAILS, isAdminEmail } from '../src/lib/supabase';
 import EventsView from '../components/admin/EventsView';
+import CampaignsView from '../components/admin/CampaignsView';
 
 /* ===========================================================
  * Static UI copy (admin-only — single user, hardcoded FR)
@@ -667,6 +669,12 @@ function Dashboard({ session, navigate }) {
               icon={Calendar}
               label="Événements"
             />
+            <ViewTab
+              active={view === 'campaigns'}
+              onClick={() => setView('campaigns')}
+              icon={Send}
+              label="Campagnes"
+            />
           </nav>
         </div>
       </header>
@@ -698,6 +706,9 @@ function Dashboard({ session, navigate }) {
         )}
         {view === 'events' && (
           <EventsView adminEmail={adminEmail} pushToast={pushToast} />
+        )}
+        {view === 'campaigns' && (
+          <CampaignsView adminEmail={adminEmail} pushToast={pushToast} />
         )}
       </div>
 

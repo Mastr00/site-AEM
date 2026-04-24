@@ -15,6 +15,7 @@ import Legal from './pages/Legal';
 import Join from './pages/Join';
 import NotFound from './pages/NotFound';
 import NewsletterConfirm from './pages/NewsletterConfirm';
+import NewsletterUnsubscribe from './pages/NewsletterUnsubscribe';
 
 // Admin dashboard : lazy-loaded. Ce bundle (realtime Supabase, charts, modals,
 // bulk actions, notes history, print CSS) pèse ~250 KB et ne sert qu'aux admins.
@@ -39,6 +40,7 @@ const PATH_TO_PAGE = {
   '/join': 'join',
   '/admin': 'admin',
   '/newsletter/confirm': 'newsletter-confirm',
+  '/newsletter/unsubscribe': 'newsletter-unsubscribe',
 };
 const PAGE_TO_PATH = Object.fromEntries(
   Object.entries(PATH_TO_PAGE).map(([path, page]) => [page, path])
@@ -94,6 +96,7 @@ export default function App() {
               </Suspense>
             )}
             {currentPage === 'newsletter-confirm' && <NewsletterConfirm navigate={navigate} />}
+            {currentPage === 'newsletter-unsubscribe' && <NewsletterUnsubscribe navigate={navigate} />}
             {currentPage === 'notfound' && <NotFound navigate={navigate} />}
           </main>
 
