@@ -54,6 +54,111 @@ const clearBan = () => {
   try { window.localStorage.removeItem(BAN_KEY); } catch {}
 };
 
+/* ------------------------------------------------------------------
+   Validation helpers — email + téléphone.
+   --------------------------------------------------------------
+   Note sur l'email : on ne peut pas *vraiment* vérifier qu'une adresse
+   existe sans envoyer un message (et même les MX checks sont peu fiables
+   côté client). On fait donc trois filtres qui attrapent ~95 % des fautes
+   de frappe et des bots :
+     1) Regex RFC-simplifiée mais stricte (TLD 2+ lettres, pas de .. ou de
+        caractères interdits).
+     2) Blocklist de domaines jetables (mailinator, yopmail, tempmail…) —
+        ces adresses expirent en quelques heures, aucun intérêt pour nous.
+     3) Détection des fautes de frappe sur les 10 domaines les plus
+        courants (gmial.com → gmail.com, yaho.fr → yahoo.fr, etc.) avec
+        suggestion visible pour l'utilisateur.
+   --------------------------------------------------------------
+   Téléphone : on accepte "+" puis 10 à 12 chiffres au total (indicatif
+   1-3 chiffres + 9 chiffres pour le numéro local — format international
+   standard E.164 légèrement restreint au cas d'usage FR/MA). Les espaces
+   et séparateurs sont tolérés à la saisie puis strippés pour la validation.
+-------------------------------------------------------------------- */
+const EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+const DISPOSABLE_DOMAINS = new Set([
+  'mailinator.com', 'yopmail.com', 'yopmail.fr', 'tempmail.com', 'temp-mail.org',
+  'guerrillamail.com', 'guerrillamail.net', 'trashmail.com', 'trashmail.net',
+  '10minutemail.com', '10minutemail.net', 'throwawaymail.com', 'getnada.com',
+  'fakeinbox.com', 'sharklasers.com', 'emailondeck.com', 'maildrop.cc',
+  'dispostable.com', 'mailnesia.com', 'mytemp.email', 'tmpmail.org',
+  'mohmal.com', 'spambox.us', 'inboxbear.com',
+]);
+
+const COMMON_DOMAINS = [
+  'gmail.com', 'googlemail.com', 'yahoo.com', 'yahoo.fr', 'hotmail.com',
+  'hotmail.fr', 'outlook.com', 'outlook.fr', 'live.com', 'live.fr',
+  'icloud.com', 'protonmail.com', 'proton.me', 'orange.fr', 'wanadoo.fr',
+  'free.fr', 'laposte.net', 'sfr.fr', 'bbox.fr', 'neuf.fr',
+  'univ-cotedazur.fr', 'etu.univ-cotedazur.fr', 'skema.edu', 'edhec.com',
+];
+
+// Distance de Levenshtein — version rapide pour strings courts (<30 chars).
+function levenshtein(a, b) {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  const matrix = Array.from({ length: b.length + 1 }, (_, i) => [i]);
+  for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+  for (let i = 1; i <= b.length; i++) {
+    for (let j = 1; j <= a.length; j++) {
+      matrix[i][j] = b[i - 1] === a[j - 1]
+        ? matrix[i - 1][j - 1]
+        : Math.min(matrix[i - 1][j - 1] + 1, matrix[i][j - 1] + 1, matrix[i - 1][j] + 1);
+    }
+  }
+  return matrix[b.length][a.length];
+}
+
+// Retourne le domaine corrigé si une faute de frappe évidente est détectée
+// (distance 1 ou 2 avec un domaine courant), sinon null.
+function suggestEmail(email) {
+  const at = email.lastIndexOf('@');
+  if (at < 1) return null;
+  const local = email.slice(0, at);
+  const domain = email.slice(at + 1).toLowerCase();
+  if (!domain || COMMON_DOMAINS.includes(domain)) return null;
+  let best = null;
+  let bestDist = Infinity;
+  for (const d of COMMON_DOMAINS) {
+    // Seuil : distance max = 2 (on évite les faux positifs sur des domaines
+    // exotiques mais légitimes type "mondomaine.fr")
+    const dist = levenshtein(domain, d);
+    if (dist < bestDist && dist > 0 && dist <= 2) {
+      // Exige que la longueur soit proche (évite "a.fr" → "gmail.com")
+      if (Math.abs(domain.length - d.length) <= 2) {
+        bestDist = dist;
+        best = d;
+      }
+    }
+  }
+  return best ? `${local}@${best}` : null;
+}
+
+// null si valide, sinon une clé d'erreur ('email' | 'emailDisposable' | { key:'emailTypo', suggestion })
+function validateEmail(email) {
+  const v = email.trim().toLowerCase();
+  if (!EMAIL_RE.test(v)) return { key: 'email' };
+  // Pas de .. consécutifs
+  if (v.includes('..')) return { key: 'email' };
+  const domain = v.split('@')[1];
+  if (DISPOSABLE_DOMAINS.has(domain)) return { key: 'emailDisposable' };
+  const suggestion = suggestEmail(v);
+  if (suggestion) return { key: 'emailTypo', suggestion };
+  return null;
+}
+
+// null si valide (ou vide, car champ optionnel), sinon 'phoneInvalid'
+function validatePhone(phone) {
+  const raw = phone.trim();
+  if (!raw) return null; // optionnel
+  // Strip spaces, dashes, dots, parentheses — on garde juste + et chiffres
+  const cleaned = raw.replace(/[\s.\-()]/g, '');
+  // Format E.164 restreint : "+" + 10 à 12 chiffres (indicatif 1-3 + local 9)
+  if (!/^\+\d{10,12}$/.test(cleaned)) return 'phoneInvalid';
+  return null;
+}
+
 const INITIAL_FORM = {
   first_name: '',
   last_name: '',
@@ -111,9 +216,20 @@ export default function Join({ navigate }) {
     if (currentStep === 1) {
       if (!form.first_name.trim()) e.first_name = t('join.errors.required');
       if (!form.last_name.trim()) e.last_name = t('join.errors.required');
-      if (!form.email.trim()) e.email = t('join.errors.required');
-      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-        e.email = t('join.errors.email');
+      if (!form.email.trim()) {
+        e.email = t('join.errors.required');
+      } else {
+        const emailErr = validateEmail(form.email);
+        if (emailErr) {
+          if (emailErr.key === 'emailTypo') {
+            e.email = t('join.errors.emailTypo').replace('{suggestion}', emailErr.suggestion);
+          } else {
+            e.email = t(`join.errors.${emailErr.key}`);
+          }
+        }
+      }
+      const phoneErr = validatePhone(form.phone);
+      if (phoneErr) e.phone = t(`join.errors.${phoneErr}`);
     }
     if (currentStep === 2) {
       if (!form.institution.trim()) e.institution = t('join.errors.required');
@@ -559,11 +675,12 @@ function Step1({ form, update, errors, t }) {
           type="tel"
           inputMode="tel"
           autoComplete="tel"
-          placeholder="+33 6 __ __ __ __"
+          placeholder="+33 6 12 34 56 78"
           value={form.phone}
           onChange={(e) => update('phone', e.target.value)}
-          className={`${inputBase} border-stone-300 dark:border-stone-600`}
+          className={`${inputBase} ${errors.phone ? 'border-red-500' : 'border-stone-300 dark:border-stone-600'}`}
         />
+        <FieldError error={errors.phone} />
       </div>
     </div>
   );

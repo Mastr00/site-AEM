@@ -215,7 +215,7 @@ export default function CampaignsView({ adminEmail, pushToast }) {
   const invokeSend = async (campaignId, mode) => {
     // mode = 'test' | 'send'
     const { data, error } = await supabase.functions.invoke('newsletter-send', {
-      body: { campaign_id: campaignId, mode },
+      body: { campaignId, mode },
     });
     if (error) {
       // Récupérer le vrai message d'erreur si possible

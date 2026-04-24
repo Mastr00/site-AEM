@@ -283,14 +283,14 @@ function AdminEventCard({ event, onEdit, onTogglePublished, onDelete }) {
           </button>
           <button
             onClick={onTogglePublished}
-            title={event.published ? 'Dépublier' : 'Publier'}
-            className={`inline-flex items-center justify-center p-2 rounded-lg transition-colors press ${
+            title={event.published ? 'Masquer du public' : 'Rendre visible au public'}
+            className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold transition-colors press ${
               event.published
                 ? 'bg-yellow-100 text-yellow-800 hover:bg-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-300'
                 : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300'
             }`}
           >
-            {event.published ? <EyeOff size={16} /> : <Eye size={16} />}
+            {event.published ? <><EyeOff size={14} /> Masquer</> : <><Eye size={14} /> Publier</>}
           </button>
           <button
             onClick={onDelete}

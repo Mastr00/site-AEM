@@ -228,6 +228,9 @@
         "errors": {
             "required": "Ce champ est obligatoire",
             "email": "Adresse email invalide",
+            "emailTypo": "Vouliez-vous dire {suggestion} ?",
+            "emailDisposable": "Les emails jetables ne sont pas acceptés",
+            "phoneInvalid": "Format attendu : indicatif + 9 chiffres (ex : +33 6 12 34 56 78)",
             "motivationTooShort": "Minimum 10 caractères",
             "consentRequired": "Vous devez accepter la politique de confidentialité",
             "arrivalYearInvalid": "Année invalide (entre 2000 et {year})"

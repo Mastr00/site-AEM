@@ -228,6 +228,9 @@
         "errors": {
             "required": "هذا الحقل مطلوب",
             "email": "عنوان بريد إلكتروني غير صالح",
+            "emailTypo": "هل تقصد {suggestion}؟",
+            "emailDisposable": "عناوين البريد المؤقتة غير مقبولة",
+            "phoneInvalid": "الصيغة المطلوبة: مفتاح الدولة + 9 أرقام (مثال: +33 6 12 34 56 78)",
             "motivationTooShort": "10 أحرف على الأقل",
             "consentRequired": "يجب أن توافق على سياسة الخصوصية",
             "arrivalYearInvalid": "سنة غير صالحة (بين 2000 و {year})"
