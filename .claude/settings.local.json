@@ -46,7 +46,8 @@
       "PowerShell(Resolve-DnsName www.aemnicepaca.com -Type CNAME -Server 8.8.8.8 -ErrorAction SilentlyContinue)",
       "PowerShell(try { $r = Invoke-WebRequest -Uri \"https://aemnicepaca.com\" -Method Head -MaximumRedirection 0 -ErrorAction Stop -TimeoutSec 10; Write-Output \"HTTPS aemnicepaca.com : $\\($r.StatusCode\\) $\\($r.StatusDescription\\)\"; Write-Output \"Server: $\\($r.Headers.server\\)\" } catch { Write-Output \"ERREUR: $\\($_.Exception.Message\\)\"; if \\($_.Exception.Response\\) { Write-Output \"Status: $\\([int]$_.Exception.Response.StatusCode\\)\" } })",
       "PowerShell($ProgressPreference='SilentlyContinue'; try { $r = Invoke-WebRequest -Uri \"https://aemnicepaca.com\" -Method Head -MaximumRedirection 0 -UseBasicParsing -TimeoutSec 10 -ErrorAction Stop; Write-Output \"HTTPS OK : $\\($r.StatusCode\\)\"; Write-Output \"Server: $\\($r.Headers.server\\)\"; Write-Output \"Location: $\\($r.Headers.Location\\)\" } catch { Write-Output \"Err: $\\($_.Exception.Message\\)\" })",
-      "Bash(node -e \"const fs=require\\('fs'\\); const c=fs.readFileSync\\('C:/Users/mehdi/site/site-AEM/supabase/functions/newsletter-send/index.ts','utf8'\\); fs.writeFileSync\\('C:/Users/mehdi/site/site-AEM/.tmp_deploy.json', JSON.stringify\\([{name:'index.ts',content:c}]\\)\\);\")"
+      "Bash(node -e \"const fs=require\\('fs'\\); const c=fs.readFileSync\\('C:/Users/mehdi/site/site-AEM/supabase/functions/newsletter-send/index.ts','utf8'\\); fs.writeFileSync\\('C:/Users/mehdi/site/site-AEM/.tmp_deploy.json', JSON.stringify\\([{name:'index.ts',content:c}]\\)\\);\")",
+      "Bash(npm ls *)"
     ]
   }
 }
