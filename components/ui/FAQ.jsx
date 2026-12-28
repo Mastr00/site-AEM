@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChevronDown, HelpCircle } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { useLanguage } from '../../src/contexts/LanguageContext';
 
 export default function FAQ() {
@@ -15,9 +15,8 @@ export default function FAQ() {
 
   return (
     <details className="group mt-16 mb-8">
-      <summary className="cursor-pointer flex items-center justify-between gap-3 py-4 px-5 rounded-xl bg-stone-100 dark:bg-stone-800 border border-stone-200 dark:border-stone-700 hover:border-yellow-600/40 transition-colors list-none [&::-webkit-details-marker]:hidden">
+      <summary className="cursor-pointer flex items-center justify-between gap-3 py-4 px-5 rounded-lg bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 hover:border-yellow-600/40 transition-colors list-none [&::-webkit-details-marker]:hidden">
         <div className="flex items-center gap-3">
-          <HelpCircle size={20} className="text-yellow-600" />
           <span className="font-semibold text-stone-700 dark:text-stone-200 text-sm">{t('faq.title')}</span>
         </div>
         <ChevronDown size={18} className="text-stone-500 transition-transform group-open:rotate-180" />

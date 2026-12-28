@@ -1,58 +1,28 @@
 import React, { useEffect, useState } from 'react';
-import { Instagram, Calendar, BadgeCheck, X, Loader2, AlertTriangle } from 'lucide-react';
+import PageHeader from '../components/ui/PageHeader';
 import EventCard from '../components/ui/EventCard';
-import ZelligeDivider from '../components/ui/ZelligeDivider';
+import { Khatam, StarIcon } from '../components/ui/GeoIcons';
 import { useLanguage } from '../src/contexts/LanguageContext';
-import { useScrollReveal } from '../src/hooks/useScrollReveal';
 import { supabase } from '../src/lib/supabase';
+import { isUpcoming } from '../src/lib/events';
 
 /**
- * Page Events — dynamique.
- *
- * Fetch depuis Supabase (`events` where published=true) au mount.
- * Filtres client-side sur la catégorie. Modal de détail au clic.
- * RLS garantit qu'on ne reçoit QUE les events publiés.
+ * Liste des événements publiés (la RLS n'en renvoie pas d'autres),
+ * séparés en « à venir » et « passés ». Chaque carte mène à /events/<slug>.
  */
-
-// Mapping DB → Tailwind classes : image_bg est stocké en enum court
-// (white/stone/emerald) pour rester compact, on l'étend côté client.
-const IMAGE_BG_MAP = {
-  white: 'bg-white',
-  stone: 'bg-stone-100',
-  emerald: 'bg-emerald-50',
-};
-
-/** Normalise une row DB en props attendues par EventCard / modal */
-function toView(row) {
-  return {
-    id: row.id,
-    date: row.date_label,
-    title: row.title,
-    location: row.location || '',
-    image: row.cover_image || '',
-    imageColor: IMAGE_BG_MAP[row.image_bg] || 'bg-stone-100',
-    tag: row.tag || '',
-    category: row.category,
-    description: row.description,
-    gallery: Array.isArray(row.gallery) ? row.gallery : [],
-  };
-}
-
-export default function Events() {
+export default function Events({ navigate }) {
   const { t } = useLanguage();
   const [filter, setFilter] = useState('tous');
-  const [selectedEvent, setSelectedEvent] = useState(null);
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  useScrollReveal();
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
       const { data, error: err } = await supabase
         .from('events')
-        .select('id,title,description,date_label,event_date,location,tag,category,cover_image,image_bg,gallery')
+        .select('*')
         .eq('published', true)
         .order('event_date', { ascending: false, nullsFirst: false })
         .order('created_at', { ascending: false });
@@ -61,157 +31,80 @@ export default function Events() {
         console.error('[events] fetch failed', err);
         setError(err.message || 'load_failed');
       } else {
-        setEvents((data || []).map(toView));
+        setEvents(data || []);
       }
       setLoading(false);
     })();
     return () => { cancelled = true; };
   }, []);
 
-  const filteredEvents = filter === 'tous'
-    ? events
-    : events.filter((event) => event.category === filter);
-
-  const hasRealEvents = !loading && !error && events.length > 0;
+  const shown = filter === 'tous' ? events : events.filter((e) => e.category === filter);
+  const upcoming = shown.filter(isUpcoming).reverse(); // le plus proche d'abord
+  const past = shown.filter((e) => !isUpcoming(e));
 
   return (
-    <>
-      <div className="pt-10 min-h-screen animate-fade-in bg-stone-50 dark:bg-stone-900">
-        <div className="container mx-auto px-4 py-12">
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-600/10 border border-yellow-600/30 text-yellow-700 dark:text-yellow-400 text-xs font-bold uppercase tracking-widest mb-4 reveal">
-              <BadgeCheck size={14} />
-              <span>{t('events.programTag')}</span>
+    <div className="pt-10 min-h-screen animate-fade-in">
+      <div className="container mx-auto px-4 md:px-8 py-12">
+        <PageHeader title={t('events.title')} subtitle={t('events.subtitle')} />
+
+        {loading ? (
+          <LoadingState />
+        ) : error ? (
+          <ErrorState t={t} onRetry={() => window.location.reload()} />
+        ) : events.length === 0 ? (
+          <EmptyState t={t} />
+        ) : (
+          <>
+            <div className="flex flex-wrap gap-3 mb-10">
+              {[
+                { label: t('events.filters.all'), value: 'tous' },
+                { label: t('events.filters.social'), value: 'social' },
+                { label: t('events.filters.cultural'), value: 'culturel' },
+                { label: t('events.filters.academic'), value: 'academique' },
+              ].map((item) => (
+                <button
+                  key={item.value}
+                  onClick={() => setFilter(item.value)}
+                  className={`px-5 py-2 rounded-md font-medium transition-colors ${filter === item.value
+                    ? 'bg-emerald-900 text-white border border-emerald-900'
+                    : 'bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-stone-700 hover:border-emerald-900'
+                    }`}
+                >
+                  {item.label}
+                </button>
+              ))}
             </div>
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-emerald-900 dark:text-yellow-400 mt-2 mb-4 reveal">{t('events.title')}</h1>
-            <p className="text-lg text-stone-600 dark:text-stone-300 max-w-2xl mx-auto reveal reveal-delay-1">
-              {t('events.subtitle')}
-            </p>
-          </div>
 
-          {loading ? (
-            <LoadingState />
-          ) : error ? (
-            <ErrorState onRetry={() => window.location.reload()} />
-          ) : hasRealEvents ? (
-            <>
-              {/* Filter Buttons */}
-              <div className="flex flex-wrap justify-center gap-3 mb-12 reveal">
-                {[
-                  { label: t('events.filters.all'), value: 'tous' },
-                  { label: t('events.filters.social'), value: 'social' },
-                  { label: t('events.filters.cultural'), value: 'culturel' },
-                  { label: t('events.filters.academic'), value: 'academique' },
-                ].map((item) => (
-                  <button
-                    key={item.value}
-                    onClick={() => setFilter(item.value)}
-                    className={`px-6 py-2 rounded-full font-semibold transition-all duration-300 transform hover:-translate-y-0.5 press ${filter === item.value
-                      ? 'bg-emerald-900 text-white shadow-lg'
-                      : 'bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-stone-700 hover:border-emerald-300'
-                      }`}
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </div>
+            <h2 className="text-2xl font-serif font-bold text-emerald-900 mb-6">{t('events.upcoming')}</h2>
+            {upcoming.length > 0 ? (
+              <EventGrid events={upcoming} navigate={navigate} />
+            ) : (
+              <p className="text-stone-600 dark:text-stone-300">{t('events.noUpcoming')}</p>
+            )}
 
-              {/* Si le filtre exclut tout */}
-              {filteredEvents.length === 0 ? (
-                <p className="text-center text-stone-500 dark:text-stone-400 py-12">
-                  Aucun événement dans cette catégorie pour l'instant.
-                </p>
-              ) : (
-                <>
-                  {/* Events — desktop grid + mobile swipe */}
-                  <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-children">
-                    {filteredEvents.map((event) => (
-                      <EventCard key={event.id} {...event} onClick={() => setSelectedEvent(event)} />
-                    ))}
-                  </div>
-                  <div className="md:hidden swipe-track flex gap-4 overflow-x-auto px-1 -mx-1 pb-6 snap-x">
-                    {filteredEvents.map((event) => (
-                      <div key={event.id} className="w-[85%] max-w-sm flex-shrink-0">
-                        <EventCard {...event} onClick={() => setSelectedEvent(event)} />
-                      </div>
-                    ))}
-                  </div>
-                  <p className="md:hidden text-center text-xs text-stone-500 dark:text-stone-400 italic">← Glissez pour voir plus →</p>
-                </>
-              )}
-            </>
-          ) : (
-            <EmptyState t={t} />
-          )}
-        </div>
+            {past.length > 0 && (
+              <section className="mt-14 pt-10 border-t border-stone-300 dark:border-stone-700">
+                <h2 className="text-2xl font-serif font-bold text-emerald-900 mb-6">{t('events.past')}</h2>
+                <EventGrid events={past} navigate={navigate} />
+              </section>
+            )}
+          </>
+        )}
       </div>
+    </div>
+  );
+}
 
-      {/* Modal for Event Details */}
-      {selectedEvent && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in" onClick={() => setSelectedEvent(null)}>
-          <div
-            className="bg-white dark:bg-stone-800 rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl relative animate-scale-in"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setSelectedEvent(null)}
-              className="absolute top-4 right-4 bg-black/10 hover:bg-black/20 dark:bg-white/10 dark:hover:bg-white/20 p-2 rounded-full transition-colors z-10"
-            >
-              <X size={20} className="text-stone-800 dark:text-white" />
-            </button>
-
-            <div
-              className={`w-full h-48 md:h-64 ${selectedEvent.imageColor || 'bg-stone-100 dark:bg-stone-700'} flex items-center justify-center bg-contain bg-center bg-no-repeat relative`}
-              style={selectedEvent.image ? { backgroundImage: `url(${selectedEvent.image})` } : {}}
-            >
-              {/* Logo ou image principale */}
-            </div>
-
-            <div className="p-6 md:p-8">
-              <div className="flex flex-wrap items-center gap-4 mb-4">
-                {selectedEvent.tag && (
-                  <span className="px-3 py-1 bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400 rounded-full text-xs font-bold uppercase tracking-wider">
-                    {selectedEvent.tag}
-                  </span>
-                )}
-                <div className="flex items-center gap-1 text-red-600 dark:text-red-400 font-bold text-sm">
-                  <Calendar size={16} />
-                  {selectedEvent.date}
-                </div>
-              </div>
-
-              <h2 className="text-2xl md:text-3xl font-bold font-serif text-emerald-900 dark:text-yellow-400 mb-6">
-                {selectedEvent.title}
-              </h2>
-
-              <div className="prose prose-stone dark:prose-invert max-w-none mb-8">
-                {selectedEvent.description.split('\n').map((para, i) => (
-                  <p key={i} className="mb-4 text-stone-600 dark:text-stone-300 leading-relaxed text-sm md:text-base">
-                    {para}
-                  </p>
-                ))}
-              </div>
-
-              {/* Galerie */}
-              {selectedEvent.gallery && selectedEvent.gallery.length > 0 && (
-                <div className="mt-8">
-                  <h3 className="text-lg font-bold text-stone-800 dark:text-stone-200 mb-4 border-b border-stone-200 dark:border-stone-700 pb-2">
-                    Galerie de l'événement
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {selectedEvent.gallery.map((img, i) => (
-                      <div key={i} className="rounded-xl overflow-hidden aspect-video bg-stone-100 dark:bg-stone-700">
-                        <img src={img} alt={`Galerie ${i + 1}`} className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" loading="lazy" />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
+/** Grille sur ordinateur, défilement horizontal sur téléphone. */
+function EventGrid({ events, navigate }) {
+  return (
+    <div className="swipe-track flex gap-4 overflow-x-auto px-1 -mx-1 pb-6 snap-x md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8 md:overflow-visible md:p-0 md:m-0">
+      {events.map((event) => (
+        <div key={event.id} className="w-[85%] max-w-sm flex-shrink-0 md:w-auto md:max-w-none">
+          <EventCard event={event} navigate={navigate} />
         </div>
-      )}
-    </>
+      ))}
+    </div>
   );
 }
 
@@ -226,7 +119,7 @@ function LoadingState() {
       {[0, 1, 2].map((i) => (
         <div
           key={i}
-          className="bg-white dark:bg-stone-800 rounded-2xl overflow-hidden border border-stone-100 dark:border-stone-700 animate-pulse"
+          className="bg-white dark:bg-stone-800 rounded-lg overflow-hidden border border-stone-200 dark:border-stone-700 animate-pulse"
         >
           <div className="h-48 bg-stone-100 dark:bg-stone-700" />
           <div className="p-6 space-y-3">
@@ -240,23 +133,21 @@ function LoadingState() {
   );
 }
 
-function ErrorState({ onRetry }) {
+export function ErrorState({ t, onRetry }) {
   return (
     <div className="max-w-md mx-auto text-center py-12">
-      <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-red-100 dark:bg-red-900/30 text-red-600 mb-4">
-        <AlertTriangle size={28} />
-      </div>
+      <Khatam size={40} className="mx-auto mb-5 text-red-700" />
       <h3 className="text-lg font-bold text-stone-800 dark:text-stone-100 mb-2">
-        Impossible de charger les événements
+        {t('events.errorTitle')}
       </h3>
       <p className="text-stone-600 dark:text-stone-300 mb-5 text-sm">
-        Vérifie ta connexion puis réessaie.
+        {t('events.errorDesc')}
       </p>
       <button
         onClick={onRetry}
-        className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-900 text-white rounded-full font-semibold hover:bg-emerald-800 transition-colors press"
+        className="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-900 text-white rounded-md font-semibold hover:bg-emerald-800 transition-colors press"
       >
-        Réessayer
+        {t('events.retry')}
       </button>
     </div>
   );
@@ -264,21 +155,11 @@ function ErrorState({ onRetry }) {
 
 function EmptyState({ t }) {
   return (
-    <div className="max-w-2xl mx-auto reveal">
-      <ZelligeDivider />
-      <div className="relative rounded-3xl overflow-hidden p-10 md:p-14 text-center bg-gradient-to-br from-emerald-900 via-emerald-800 to-red-900 shadow-2xl">
-        <div
-          className="absolute inset-0 opacity-15 pointer-events-none"
-          style={{
-            backgroundImage:
-              'radial-gradient(circle at 20% 20%, #fbbf24 2px, transparent 2px), radial-gradient(circle at 80% 80%, #fbbf24 2px, transparent 2px)',
-            backgroundSize: '50px 50px',
-          }}
-        ></div>
+    <div className="max-w-2xl mx-auto">
+      <div className="relative overflow-hidden p-10 md:p-14 text-center bg-emerald-900">
+        <div className="absolute inset-0 zellige text-dore opacity-10" />
         <div className="relative">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-yellow-500/20 border border-yellow-500/40 mb-6 animate-float">
-            <Calendar size={36} className="text-yellow-400" />
-          </div>
+          <StarIcon size={56} className="mx-auto mb-6 text-white" />
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-white mb-4">
             {t('events.emptyTitle')}
           </h2>
@@ -289,14 +170,12 @@ function EmptyState({ t }) {
             href="https://www.instagram.com/aem_paca?igsh=MXN1cXJxNHRoajNqaQ=="
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-white text-emerald-900 rounded-full font-bold shadow-lg hover:bg-yellow-400 transition-colors press"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-dore text-emerald-950 rounded-md font-semibold hover:bg-yellow-400 transition-colors"
           >
-            <Instagram size={20} />
             {t('events.emptyCta')}
           </a>
         </div>
       </div>
-      <ZelligeDivider />
     </div>
   );
 }

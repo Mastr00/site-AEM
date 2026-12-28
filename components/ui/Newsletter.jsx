@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Mail, Send, ChevronDown, CheckCircle, AlertCircle, Loader2, Inbox } from 'lucide-react';
 import { useLanguage } from '../../src/contexts/LanguageContext';
 import { supabase } from '../../src/lib/supabase';
+import PrivacyNote from './PrivacyNote';
 import { haptic } from '../../src/lib/feedback';
 
 export default function Newsletter() {
@@ -118,6 +119,7 @@ export default function Newsletter() {
                 {status === 'sending' ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
               </button>
             </form>
+            <PrivacyNote text={t('footer.newsletterPrivacy')} className="mt-3 text-stone-400" />
             {status === 'error' && errorMsg && (
               <div className="mt-2 flex items-start gap-1.5 text-xs text-red-400">
                 <AlertCircle size={12} className="mt-0.5 flex-shrink-0" />

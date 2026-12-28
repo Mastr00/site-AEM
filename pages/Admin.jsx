@@ -9,20 +9,14 @@ import {
   LogOut,
   Search,
   ChevronDown,
-  ChevronUp,
   CheckCircle2,
   XCircle,
   Archive,
   AlertCircle,
   Download,
-  ShieldCheck,
   Save,
-  UserX,
   ArrowLeft,
   Trash2,
-  LayoutDashboard,
-  Users,
-  Newspaper,
   Bell,
   X,
   Filter,
@@ -31,27 +25,27 @@ import {
   CheckSquare,
   Square,
   Clock,
-  TrendingUp,
-  PieChart,
-  BarChart3,
-  Sparkles,
-  Inbox,
-  ExternalLink,
   RefreshCw,
-  Send,
-  FileText,
 } from 'lucide-react';
-import { supabase, ADMIN_EMAILS, isAdminEmail } from '../src/lib/supabase';
+import Logo from '../components/ui/Logo';
+import { Khatam } from '../components/ui/GeoIcons';
+import { supabase } from '../src/lib/supabase';
+import { inputCls, loadAdminAccount, logAdminEvent, primaryBtn } from '../src/lib/admin';
+import { downloadCsv } from '../src/lib/download';
 import EventsView from '../components/admin/EventsView';
 import CampaignsView from '../components/admin/CampaignsView';
 import InvoicesView from '../components/admin/InvoicesView';
+import MembersView from '../components/admin/MembersView';
+import MessagesView from '../components/admin/MessagesView';
+import TeamView from '../components/admin/TeamView';
+import JournalView from '../components/admin/JournalView';
 
 /* ===========================================================
  * Static UI copy (admin-only — single user, hardcoded FR)
  * =========================================================== */
 const STATUS = {
   pending:   { label: 'À traiter',   color: 'bg-yellow-100 text-yellow-900 border-yellow-300',  dot: 'bg-yellow-500',  ring: 'ring-yellow-300' },
-  contacted: { label: 'Contacté',    color: 'bg-blue-100 text-blue-900 border-blue-300',        dot: 'bg-blue-500',    ring: 'ring-blue-300' },
+  contacted: { label: 'Contacté',    color: 'bg-white text-emerald-900 border-emerald-700',        dot: 'bg-emerald-700',    ring: 'ring-emerald-300' },
   accepted:  { label: 'Accepté',     color: 'bg-emerald-100 text-emerald-900 border-emerald-300', dot: 'bg-emerald-500', ring: 'ring-emerald-300' },
   rejected:  { label: 'Refusé',      color: 'bg-red-100 text-red-900 border-red-300',           dot: 'bg-red-500',     ring: 'ring-red-300' },
   archived:  { label: 'Archivé',     color: 'bg-stone-100 text-stone-700 border-stone-300',     dot: 'bg-stone-400',   ring: 'ring-stone-300' },
@@ -71,16 +65,13 @@ const SOURCE_LABELS = {
 
 // Couleurs par catégorie pour les graphiques
 const CHART_COLORS = {
-  pending: '#eab308',
-  contacted: '#3b82f6',
-  accepted: '#10b981',
-  rejected: '#ef4444',
+  pending: '#D4AF37',
+  contacted: '#6b9080',
+  accepted: '#064e3b',
+  rejected: '#b91c1c',
   archived: '#a8a29e',
-  l1: '#fbbf24', l2: '#f59e0b', l3: '#d97706',
-  m1: '#10b981', m2: '#059669', phd: '#7c3aed', other: '#94a3b8',
-  instagram: '#e1306c', word: '#fbbf24', friend: '#10b981',
-  university: '#3b82f6', search: '#8b5cf6',
 };
+const CHART_DEFAULT = '#064e3b';
 
 /* ===========================================================
  * Notes : helpers pour le format JSON horodaté
@@ -199,10 +190,104 @@ export default function Admin({ navigate }) {
 
   if (checking) return <FullScreen><Loader2 size={32} className="animate-spin text-emerald-600" /></FullScreen>;
   if (!session) return <LoginScreen navigate={navigate} />;
-  if (!isAdminEmail(session.user.email))
-    return <UnauthorizedScreen email={session.user.email} navigate={navigate} />;
+  return <AccountGate key={session.user.email} session={session} navigate={navigate} />;
+}
 
-  return <Dashboard session={session} navigate={navigate} />;
+/* ===========================================================
+ * Compte admin, puis motif de la visite
+ * =========================================================== */
+const VISIT_HOURS = 12;
+const REASONS = ['Candidatures', 'Membres et cotisations', 'Messages', 'Événements', 'Newsletter', 'Factures'];
+
+const visitIsOpen = (email) => {
+  try {
+    const visit = JSON.parse(localStorage.getItem('admin_visit'));
+    return visit?.email === email && Date.now() - visit.ts < VISIT_HOURS * 3600000;
+  } catch {
+    return false;
+  }
+};
+
+function AccountGate({ session, navigate }) {
+  const email = session.user.email;
+  const [me, setMe] = useState(undefined); // undefined = chargement, null = pas de compte
+  const [failed, setFailed] = useState(false);
+  const [visiting, setVisiting] = useState(() => visitIsOpen(email));
+
+  useEffect(() => {
+    let cancelled = false;
+    loadAdminAccount(email)
+      .then((account) => { if (!cancelled) setMe(account); })
+      .catch((err) => { console.error('[admin] compte', err); if (!cancelled) setFailed(true); });
+    return () => { cancelled = true; };
+  }, [email]);
+
+  if (failed) {
+    return (
+      <FullScreen>
+        <div className="text-center">
+          <p className="mb-4 text-stone-700 dark:text-stone-200">Impossible de vérifier ton compte. Vérifie ta connexion.</p>
+          <button onClick={() => window.location.reload()} className={primaryBtn}>Réessayer</button>
+        </div>
+      </FullScreen>
+    );
+  }
+  if (me === undefined) return <FullScreen><Loader2 size={32} className="animate-spin text-emerald-600" /></FullScreen>;
+  if (!me) return <UnauthorizedScreen email={email} navigate={navigate} />;
+  if (me.ready && !visiting) return <ReasonScreen me={me} onDone={() => setVisiting(true)} />;
+  return <Dashboard me={me} navigate={navigate} />;
+}
+
+function ReasonScreen({ me, onDone }) {
+  const [picked, setPicked] = useState([]);
+  const [other, setOther] = useState('');
+  const [state, setState] = useState('idle');
+  const reason = [...picked, other.trim()].filter(Boolean).join(', ');
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setState('sending');
+    const { error } = await logAdminEvent('login', reason);
+    if (error) { console.error('[admin] journal', error); setState('error'); return; }
+    localStorage.setItem('admin_visit', JSON.stringify({ email: me.email, ts: Date.now() }));
+    onDone();
+  };
+
+  return (
+    <FullScreen>
+      <form onSubmit={submit} className="w-full max-w-md bg-white dark:bg-stone-800 rounded-lg border border-stone-200 dark:border-stone-700 p-8">
+        <h1 className="text-2xl font-serif font-bold text-emerald-900 dark:text-yellow-400 mb-1">Bonjour {me.full_name}</h1>
+        <p className="text-stone-600 dark:text-stone-300 mb-5">Que viens-tu faire aujourd'hui ?</p>
+        <div className="flex flex-wrap gap-2 mb-5">
+          {REASONS.map((r) => {
+            const on = picked.includes(r);
+            return (
+              <button
+                key={r}
+                type="button"
+                aria-pressed={on}
+                onClick={() => setPicked(on ? picked.filter((x) => x !== r) : [...picked, r])}
+                className={`px-3.5 py-2 rounded-lg text-sm font-semibold border transition-colors ${on
+                  ? 'bg-emerald-900 text-white border-emerald-900'
+                  : 'border-stone-300 dark:border-stone-600 text-stone-700 dark:text-stone-200 hover:border-emerald-900'}`}
+              >
+                {r}
+              </button>
+            );
+          })}
+        </div>
+        <label className="block text-sm font-semibold text-stone-700 dark:text-stone-200 mb-5">
+          Autre chose ou précision
+          <input value={other} maxLength={150} onChange={(e) => setOther(e.target.value)} className={`${inputCls} mt-1.5 font-normal`} />
+        </label>
+        {state === 'error' && <p role="alert" className="text-sm text-red-700 dark:text-red-300 mb-4">L'enregistrement n'a pas fonctionné. Réessaie.</p>}
+        <button type="submit" disabled={!reason || state === 'sending'} className={`${primaryBtn} w-full`}>Entrer</button>
+        <p className="text-xs text-stone-500 dark:text-stone-400 mt-4 leading-relaxed">
+          Tes connexions, ce motif et tes actions sont enregistrés pendant 12 mois. Tu vois les tiens, les responsables voient ceux de toute l'équipe.
+        </p>
+      </form>
+    </FullScreen>
+  );
 }
 
 /* ===========================================================
@@ -224,7 +309,10 @@ function LoginScreen({ navigate }) {
     });
     if (error) {
       setStatus('error');
-      setError(error.message || 'Erreur inconnue');
+      // La base refuse la création de compte aux adresses absentes de l'équipe (migration 019)
+      setError(/saving new user|signups not allowed/i.test(error.message)
+        ? "Cette adresse n'a pas d'accès. Demande à un responsable de l'ajouter dans Équipe."
+        : error.message || 'Erreur inconnue');
     } else {
       setStatus('sent');
     }
@@ -241,23 +329,19 @@ function LoginScreen({ navigate }) {
           Retour à l'accueil
         </button>
 
-        <div className="bg-white dark:bg-stone-800 rounded-2xl shadow-xl border border-stone-200 dark:border-stone-700 p-8 md:p-10">
-          <div className="flex items-center justify-center w-16 h-16 rounded-2xl bg-emerald-900 text-yellow-400 mb-6 mx-auto shadow-lg">
-            <ShieldCheck size={32} />
-          </div>
+        <div className="bg-white dark:bg-stone-800 rounded-lg border border-stone-200 dark:border-stone-700 p-8 md:p-10">
+          <Logo className="h-20 mx-auto mb-6" />
 
           <h1 className="text-2xl md:text-3xl font-serif font-bold text-center text-emerald-900 dark:text-yellow-400 mb-2">
             Espace Admin
           </h1>
           <p className="text-center text-sm text-stone-500 dark:text-stone-400 mb-8">
-            AEM Nice-PACA · Gestion des candidatures
+            AEM Nice-PACA
           </p>
 
           {status === 'sent' ? (
             <div className="text-center space-y-4">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 mx-auto">
-                <Mail size={32} />
-              </div>
+              <Khatam size={40} className="mx-auto text-dore" />
               <div>
                 <p className="font-bold text-stone-800 dark:text-stone-100 text-lg">Lien envoyé !</p>
                 <p className="text-sm text-stone-600 dark:text-stone-300 mt-2">
@@ -281,7 +365,7 @@ function LoginScreen({ navigate }) {
                   inputMode="email"
                   autoComplete="email"
                   required
-                  placeholder="aem.nice.contact@gmail.com"
+                  placeholder="prenom.nom@exemple.fr"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full px-4 py-3 rounded-lg border border-stone-300 dark:border-stone-600 bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-emerald-600"
@@ -298,7 +382,7 @@ function LoginScreen({ navigate }) {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-emerald-900 hover:bg-emerald-800 text-white font-semibold rounded-lg shadow-lg transition-all disabled:opacity-60 press"
+                className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-emerald-900 hover:bg-emerald-800 text-white font-semibold rounded-md transition-colors disabled:opacity-60"
               >
                 {status === 'sending' ? (
                   <>
@@ -306,10 +390,7 @@ function LoginScreen({ navigate }) {
                     Envoi...
                   </>
                 ) : (
-                  <>
-                    <Mail size={18} />
-                    Recevoir le lien de connexion
-                  </>
+                  'Recevoir le lien de connexion'
                 )}
               </button>
 
@@ -331,15 +412,13 @@ function UnauthorizedScreen({ email, navigate }) {
   return (
     <FullScreen>
       <div className="w-full max-w-md text-center">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-red-100 dark:bg-red-900/30 text-red-600 mb-6 shadow-lg">
-          <UserX size={32} />
-        </div>
+        <Khatam size={48} className="mx-auto mb-6 text-red-700" />
         <h1 className="text-2xl font-serif font-bold text-red-900 dark:text-red-400 mb-2">
           Accès refusé
         </h1>
         <p className="text-sm text-stone-600 dark:text-stone-300 mb-6">
           L'adresse <strong>{email}</strong> n'est pas autorisée à accéder à l'espace admin.<br />
-          Contacte le président si tu penses que c'est une erreur.
+          Contacte la présidente si tu penses que c'est une erreur.
         </p>
         <div className="flex gap-3 justify-center">
           <button
@@ -363,8 +442,16 @@ function UnauthorizedScreen({ email, navigate }) {
 /* ===========================================================
  * Dashboard — orchestrator (3 vues : stats, candidatures, newsletter)
  * =========================================================== */
-function Dashboard({ session, navigate }) {
-  const [view, setView] = useState(() => localStorage.getItem('admin_view') || 'stats');
+function Dashboard({ me, navigate }) {
+  const [view, setView] = useState(() => {
+    const saved = localStorage.getItem('admin_view') || 'stats';
+    const allowed = !(!me.ready && ['members', 'messages', 'team', 'journal'].includes(saved))
+      && !(me.role !== 'owner' && saved === 'team');
+    return allowed ? saved : 'stats';
+  });
+  const [campaignDraft, setCampaignDraft] = useState(null); // annonce préparée depuis un événement
+  const [openMessages, setOpenMessages] = useState(0);
+  const [messagesKey, setMessagesKey] = useState(0);
   const [apps, setApps] = useState([]);
   const [subs, setSubs] = useState([]);
   const [loadingApps, setLoadingApps] = useState(true);
@@ -381,7 +468,7 @@ function Dashboard({ session, navigate }) {
 
   const lastSeenRef = useRef(localStorage.getItem('admin_last_seen') || new Date().toISOString());
 
-  const adminEmail = session.user.email;
+  const adminEmail = me.email;
 
   // Persiste la vue active
   useEffect(() => {
@@ -477,6 +564,29 @@ function Dashboard({ session, navigate }) {
     return () => { supabase.removeChannel(channel); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  /* ----- Messages de contact ----- */
+  const countOpenMessages = async () => {
+    const { count } = await supabase
+      .from('contact_messages').select('*', { count: 'exact', head: true }).is('handled_at', null);
+    setOpenMessages(count || 0);
+  };
+  useEffect(() => {
+    if (!me.ready) return undefined;
+    countOpenMessages();
+    const channel = supabase
+      .channel('admin-messages')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'contact_messages' }, (payload) => {
+        countOpenMessages();
+        setMessagesKey((k) => k + 1);
+        if (payload.eventType === 'INSERT') {
+          pushToast({ kind: 'app', text: `Nouveau message : ${payload.new.first_name} ${payload.new.last_name}`, onClick: () => setView('messages') });
+        }
+      })
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [me.ready]);
 
   /* ----- Toast helpers ----- */
   const pushToast = (toast) => {
@@ -588,21 +698,19 @@ function Dashboard({ session, navigate }) {
 
   /* ----- Render ----- */
   return (
-    <div className="min-h-screen bg-stone-50 dark:bg-stone-900">
+    <div className="min-h-screen bg-creme dark:bg-stone-900">
       {/* ======= Top bar ======= */}
-      <header className="sticky top-0 z-30 bg-white dark:bg-stone-800 border-b border-stone-200 dark:border-stone-700 shadow-sm admin-print-hide">
+      <header className="sticky top-0 z-30 bg-white dark:bg-stone-800 border-b border-stone-200 dark:border-stone-700 admin-print-hide">
         <div className="container mx-auto px-4 py-3">
           <div className="flex items-center justify-between gap-4 flex-wrap">
             {/* Logo + tabs */}
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-xl bg-emerald-900 text-yellow-400 flex items-center justify-center shadow flex-shrink-0">
-                <ShieldCheck size={20} />
-              </div>
+              <Logo className="h-10 w-auto flex-shrink-0" />
               <div className="min-w-0">
                 <h1 className="font-serif font-bold text-lg text-emerald-900 dark:text-yellow-400 leading-tight">
-                  Admin AEM
+                  Administration
                 </h1>
-                <p className="text-xs text-stone-500 dark:text-stone-400 hidden sm:block truncate">{adminEmail}</p>
+                <p className="text-xs text-stone-500 dark:text-stone-400 hidden sm:block truncate">{me.full_name}</p>
               </div>
             </div>
 
@@ -633,8 +741,13 @@ function Dashboard({ session, navigate }) {
                 <span className="hidden md:inline">Site</span>
               </button>
               <button
-                onClick={async () => { await supabase.auth.signOut(); navigate('home'); }}
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 text-sm font-semibold hover:bg-red-200 dark:hover:bg-red-900/50 transition-all press"
+                onClick={async () => {
+                  if (me.ready) await logAdminEvent('logout');
+                  localStorage.removeItem('admin_visit');
+                  await supabase.auth.signOut();
+                  navigate('home');
+                }}
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-stone-100 dark:bg-stone-700 text-red-700 dark:text-red-300 text-sm font-semibold hover:bg-stone-200 transition-all press"
               >
                 <LogOut size={16} />
                 <span className="hidden md:inline">Quitter</span>
@@ -647,42 +760,39 @@ function Dashboard({ session, navigate }) {
             <ViewTab
               active={view === 'stats'}
               onClick={() => setView('stats')}
-              icon={LayoutDashboard}
               label="Tableau de bord"
             />
             <ViewTab
               active={view === 'applications'}
               onClick={() => setView('applications')}
-              icon={Users}
               label="Candidatures"
               badge={apps.filter((a) => a.status === 'pending').length}
             />
+            {me.ready && <ViewTab active={view === 'members'} onClick={() => setView('members')} label="Membres" />}
+            {me.ready && <ViewTab active={view === 'messages'} onClick={() => setView('messages')} label="Messages" badge={openMessages} />}
             <ViewTab
               active={view === 'newsletter'}
               onClick={() => setView('newsletter')}
-              icon={Newspaper}
               label="Newsletter"
               badge={subs.filter((s) => !s.confirmed).length}
-              badgeColor="bg-yellow-500"
             />
             <ViewTab
               active={view === 'events'}
               onClick={() => setView('events')}
-              icon={Calendar}
               label="Événements"
             />
             <ViewTab
               active={view === 'campaigns'}
               onClick={() => setView('campaigns')}
-              icon={Send}
               label="Campagnes"
             />
             <ViewTab
               active={view === 'invoices'}
               onClick={() => setView('invoices')}
-              icon={FileText}
               label="Factures"
             />
+            {me.ready && me.role === 'owner' && <ViewTab active={view === 'team'} onClick={() => setView('team')} label="Équipe" />}
+            {me.ready && <ViewTab active={view === 'journal'} onClick={() => setView('journal')} label={me.role === 'owner' ? 'Journal' : 'Mon activité'} />}
           </nav>
         </div>
       </header>
@@ -713,14 +823,28 @@ function Dashboard({ session, navigate }) {
           />
         )}
         {view === 'events' && (
-          <EventsView adminEmail={adminEmail} pushToast={pushToast} />
+          <EventsView
+            adminEmail={adminEmail}
+            pushToast={pushToast}
+            ready={me.ready}
+            onAnnounce={(draft) => { setCampaignDraft(draft); setView('campaigns'); }}
+          />
         )}
         {view === 'campaigns' && (
-          <CampaignsView adminEmail={adminEmail} pushToast={pushToast} />
+          <CampaignsView
+            adminEmail={adminEmail}
+            pushToast={pushToast}
+            initialDraft={campaignDraft}
+            onDraftOpened={() => setCampaignDraft(null)}
+          />
         )}
         {view === 'invoices' && (
           <InvoicesView adminEmail={adminEmail} pushToast={pushToast} />
         )}
+        {view === 'members' && <MembersView pushToast={pushToast} />}
+        {view === 'messages' && <MessagesView pushToast={pushToast} refreshKey={messagesKey} onChanged={countOpenMessages} />}
+        {view === 'team' && <TeamView me={me} pushToast={pushToast} />}
+        {view === 'journal' && <JournalView me={me} pushToast={pushToast} />}
       </div>
 
       {/* ======= Toasts ======= */}
@@ -749,65 +873,58 @@ function StatsView({ apps, subs, loading, onJump }) {
       {/* Hero KPIs */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
         <KpiCard
-          icon={Users}
           label="Candidatures"
           value={stats.totalApps}
           sub={`${stats.appsThisWeek} cette semaine`}
-          color="emerald"
           onClick={() => onJump('applications')}
         />
         <KpiCard
-          icon={Inbox}
           label="À traiter"
           value={stats.byStatus.pending || 0}
-          sub={stats.byStatus.pending > 0 ? 'Urgent' : 'Tout est à jour 🎉'}
+          sub={stats.byStatus.pending > 0 ? 'En attente de réponse' : 'Tout est à jour'}
           color="yellow"
           onClick={() => onJump('applications')}
         />
         <KpiCard
-          icon={CheckCircle2}
           label="Taux d'acceptation"
           value={stats.acceptanceRate != null ? `${stats.acceptanceRate}%` : '—'}
           sub={`${stats.byStatus.accepted || 0} acceptés / ${(stats.byStatus.accepted || 0) + (stats.byStatus.rejected || 0)} traités`}
-          color="blue"
         />
         <KpiCard
-          icon={Newspaper}
           label="Abonnés newsletter"
           value={stats.subsConfirmed}
           sub={`+ ${stats.subsPending} en attente`}
-          color="purple"
           onClick={() => onJump('newsletter')}
         />
       </div>
 
       {/* Graphiques */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
-        <ChartCard icon={BarChart3} title="Candidatures par semaine" sub="8 dernières semaines">
+        <ChartCard title="Candidatures par semaine" sub="8 dernières semaines">
           <TimeBars data={stats.appsByWeek} />
         </ChartCard>
 
-        <ChartCard icon={PieChart} title="Répartition par statut">
-          <DistList data={stats.statusDist} labelMap={(k) => STATUS[k]?.label || k} colorMap={(k) => CHART_COLORS[k] || '#94a3b8'} />
+        <ChartCard title="Répartition par statut">
+          <DistList data={stats.statusDist} labelMap={(k) => STATUS[k]?.label || k} colorMap={(k) => CHART_COLORS[k] || CHART_DEFAULT} />
         </ChartCard>
 
-        <ChartCard icon={TrendingUp} title="Sources de découverte" sub="comment ils nous trouvent">
-          <DistList data={stats.sourceDist} labelMap={(k) => REFERRAL_LABELS[k] || k} colorMap={(k) => CHART_COLORS[k] || '#94a3b8'} />
+        <ChartCard title="Sources de découverte" sub="comment ils nous trouvent">
+          <DistList data={stats.sourceDist} labelMap={(k) => REFERRAL_LABELS[k] || k} colorMap={(k) => CHART_COLORS[k] || CHART_DEFAULT} />
         </ChartCard>
 
-        <ChartCard icon={GraduationCap} title="Niveaux d'études">
-          <DistList data={stats.levelDist} labelMap={(k) => LEVEL_LABELS[k] || k} colorMap={(k) => CHART_COLORS[k] || '#94a3b8'} />
+        <ChartCard title="Niveaux d'études">
+          <DistList data={stats.levelDist} labelMap={(k) => LEVEL_LABELS[k] || k} colorMap={(k) => CHART_COLORS[k] || CHART_DEFAULT} />
         </ChartCard>
       </div>
 
       {/* Top villes */}
       {stats.topCities.length > 0 && (
-        <ChartCard icon={MapPin} title="Top villes" sub="d'où viennent nos candidats">
+        <ChartCard title="Top villes" sub="d'où viennent nos candidats">
           <div className="flex flex-wrap gap-2">
             {stats.topCities.map(([city, n]) => (
-              <span key={city} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-stone-100 dark:bg-stone-700 text-sm">
+              <span key={city} className="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-stone-100 dark:bg-stone-700 text-sm">
                 <span className="font-semibold text-stone-700 dark:text-stone-200">{city}</span>
-                <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-emerald-900 text-yellow-200">{n}</span>
+                <span className="text-xs text-stone-500 dark:text-stone-400">{n}</span>
               </span>
             ))}
           </div>
@@ -815,8 +932,7 @@ function StatsView({ apps, subs, loading, onJump }) {
       )}
 
       {/* Récap textuel */}
-      <div className="bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-xl p-4 md:p-5 flex gap-3">
-        <Sparkles className="text-emerald-700 dark:text-yellow-400 flex-shrink-0" size={20} />
+      <div className="border-t border-stone-200 dark:border-stone-700 pt-5">
         <div className="text-sm text-stone-700 dark:text-stone-200">
           <p className="font-bold mb-1">Récap</p>
           <p>
@@ -824,7 +940,7 @@ function StatsView({ apps, subs, loading, onJump }) {
             {stats.appsThisWeek > 0 && <> dont <strong>{stats.appsThisWeek}</strong> cette semaine</>}.
             {' '}{stats.byStatus.pending > 0
               ? <>Il reste <strong>{stats.byStatus.pending}</strong> à traiter en priorité.</>
-              : <>Aucune candidature en attente, beau boulot ✨</>
+              : <>Aucune candidature en attente.</>
             }
             {' '}Newsletter : <strong>{stats.subsConfirmed}</strong> abonné{stats.subsConfirmed > 1 ? 's' : ''} confirmé{stats.subsConfirmed > 1 ? 's' : ''}
             {stats.subsPending > 0 && <>, <strong>{stats.subsPending}</strong> en attente de confirmation</>}.
@@ -894,39 +1010,26 @@ function computeStats(apps, subs) {
 }
 
 /* ======= Stats UI bricks ======= */
-function KpiCard({ icon: Icon, label, value, sub, color = 'emerald', onClick }) {
-  const palette = {
-    emerald: 'from-emerald-600 to-emerald-800 text-yellow-100',
-    yellow:  'from-yellow-500 to-yellow-700 text-emerald-900',
-    blue:    'from-blue-600 to-blue-800 text-white',
-    purple:  'from-purple-600 to-purple-800 text-white',
-    red:     'from-red-600 to-red-800 text-white',
-  }[color] || 'from-stone-600 to-stone-800 text-white';
-
+function KpiCard({ label, value, sub, onClick }) {
   const Wrap = onClick ? 'button' : 'div';
   return (
     <Wrap
       onClick={onClick}
-      className={`text-left bg-gradient-to-br ${palette} rounded-2xl p-4 md:p-5 shadow-md hover:shadow-lg transition-all ${onClick ? 'press cursor-pointer' : ''}`}
+      className={`text-left bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-lg p-4 md:p-5 transition-colors ${onClick ? 'cursor-pointer hover:border-emerald-700 dark:hover:border-yellow-400' : ''}`}
     >
-      <div className="flex items-center justify-between mb-2">
-        <Icon size={20} className="opacity-80" />
-        {onClick && <ExternalLink size={14} className="opacity-50" />}
-      </div>
-      <div className="text-2xl md:text-3xl font-bold leading-none">{value}</div>
-      <div className="text-xs font-semibold opacity-80 mt-1">{label}</div>
-      {sub && <div className="text-xs opacity-70 mt-1">{sub}</div>}
+      <div className="text-sm text-stone-600 dark:text-stone-300">{label}</div>
+      <div className="text-3xl md:text-4xl font-serif font-bold leading-none mt-2 text-emerald-900 dark:text-yellow-400">{value}</div>
+      {sub && <div className="text-xs text-stone-500 dark:text-stone-400 mt-2">{sub}</div>}
     </Wrap>
   );
 }
 
-function ChartCard({ icon: Icon, title, sub, children }) {
+function ChartCard({ title, sub, children }) {
   return (
-    <div className="bg-white dark:bg-stone-800 rounded-xl border border-stone-200 dark:border-stone-700 p-4 md:p-5 shadow-sm">
+    <div className="bg-white dark:bg-stone-800 rounded-lg border border-stone-200 dark:border-stone-700 p-4 md:p-5">
       <div className="flex items-center gap-2 mb-4">
-        <Icon size={18} className="text-emerald-700 dark:text-yellow-400" />
         <div>
-          <h3 className="font-bold text-stone-800 dark:text-stone-100">{title}</h3>
+          <h3 className="font-serif text-lg font-bold text-stone-800 dark:text-stone-100">{title}</h3>
           {sub && <p className="text-xs text-stone-500 dark:text-stone-400">{sub}</p>}
         </div>
       </div>
@@ -943,13 +1046,15 @@ function TimeBars({ data }) {
   return (
     <div className="flex items-end gap-2 h-40">
       {data.map((d, i) => (
-        <div key={i} className="flex-1 flex flex-col items-center gap-1 min-w-0">
-          <div className="text-xs font-bold text-stone-700 dark:text-stone-200">{d.value || ''}</div>
-          <div
-            className="w-full rounded-t-md bg-gradient-to-t from-emerald-700 to-emerald-500 transition-all min-h-[4px]"
-            style={{ height: `${(d.value / max) * 100}%` }}
-            title={`Semaine du ${d.label} : ${d.value}`}
-          />
+        <div key={i} className="flex-1 h-full flex flex-col items-center gap-1 min-w-0">
+          <div className="flex-1 w-full flex flex-col justify-end items-center gap-1 min-h-0">
+            <div className="text-xs font-bold text-stone-700 dark:text-stone-200">{d.value || ''}</div>
+            <div
+              className="w-full bg-emerald-900 dark:bg-emerald-600 min-h-[2px]"
+              style={{ height: `${(d.value / max) * 82}%` }}
+              title={`Semaine du ${d.label} : ${d.value}`}
+            />
+          </div>
           <div className="text-[10px] text-stone-500 truncate w-full text-center">{d.label}</div>
         </div>
       ))}
@@ -974,9 +1079,9 @@ function DistList({ data, labelMap, colorMap }) {
                 <strong className="text-stone-700 dark:text-stone-200">{count}</strong> · {pct}%
               </span>
             </div>
-            <div className="h-2 rounded-full bg-stone-100 dark:bg-stone-700 overflow-hidden">
+            <div className="h-1.5 bg-stone-100 dark:bg-stone-700">
               <div
-                className="h-full rounded-full transition-all"
+                className="h-full"
                 style={{ width: `${pct}%`, backgroundColor: colorMap(key) }}
               />
             </div>
@@ -1108,16 +1213,8 @@ function ApplicationsView({ apps, loading, error, onUpdate, onBulkUpdate, onDele
       // Notes : on aplatit le JSON en texte multi-lignes
       parseNotes(a.notes).map((n) => `[${n.ts ? formatDateShort(n.ts) : '?'}] ${n.text}`).join(' | '),
     ]);
-    const csv = [headers, ...csvRows]
-      .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
-      .join('\n');
-    const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `aem-candidatures-${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadCsv('candidatures', headers, csvRows);
+    logAdminEvent('export', `Candidatures (${rows.length})`);
   };
 
   /* ----- Add note (depuis le détail) ----- */
@@ -1139,7 +1236,7 @@ function ApplicationsView({ apps, loading, error, onUpdate, onBulkUpdate, onDele
 
   if (error) {
     return (
-      <div className="p-6 rounded-xl bg-red-50 border border-red-200 text-red-700 flex gap-3 items-start">
+      <div className="p-6 rounded-lg bg-red-50 border border-red-200 text-red-700 flex gap-3 items-start">
         <AlertCircle className="flex-shrink-0" />
         <div>
           <p className="font-bold">Impossible de charger les candidatures</p>
@@ -1155,7 +1252,7 @@ function ApplicationsView({ apps, loading, error, onUpdate, onBulkUpdate, onDele
       <div className="flex flex-wrap gap-2 mb-4">
         <FilterTab label="Tous"      count={counts.all}       active={filters.status === 'all'}       onClick={() => setFilters((f) => ({ ...f, status: 'all' }))} />
         <FilterTab label="À traiter" count={counts.pending}   active={filters.status === 'pending'}   onClick={() => setFilters((f) => ({ ...f, status: 'pending' }))}   dot="bg-yellow-500" />
-        <FilterTab label="Contactés" count={counts.contacted} active={filters.status === 'contacted'} onClick={() => setFilters((f) => ({ ...f, status: 'contacted' }))} dot="bg-blue-500" />
+        <FilterTab label="Contactés" count={counts.contacted} active={filters.status === 'contacted'} onClick={() => setFilters((f) => ({ ...f, status: 'contacted' }))} dot="bg-emerald-700" />
         <FilterTab label="Acceptés"  count={counts.accepted}  active={filters.status === 'accepted'}  onClick={() => setFilters((f) => ({ ...f, status: 'accepted' }))}  dot="bg-emerald-500" />
         <FilterTab label="Refusés"   count={counts.rejected}  active={filters.status === 'rejected'}  onClick={() => setFilters((f) => ({ ...f, status: 'rejected' }))}  dot="bg-red-500" />
         <FilterTab label="Archivés"  count={counts.archived}  active={filters.status === 'archived'}  onClick={() => setFilters((f) => ({ ...f, status: 'archived' }))}  dot="bg-stone-400" />
@@ -1177,7 +1274,7 @@ function ApplicationsView({ apps, loading, error, onUpdate, onBulkUpdate, onDele
           onClick={() => setShowAdvanced((s) => !s)}
           className={`inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg font-semibold text-sm transition-all press ${
             showAdvanced || activeFiltersCount > 0
-              ? 'bg-emerald-900 text-white shadow'
+              ? 'bg-emerald-900 text-white'
               : 'bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-200 border border-stone-300 dark:border-stone-600'
           }`}
         >
@@ -1282,11 +1379,11 @@ function AdvancedFilters({ filters, setFilters, onReset, activeCount }) {
   };
 
   return (
-    <div className="mb-4 p-4 md:p-5 rounded-xl bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 shadow-sm">
+    <div className="mb-4 p-4 md:p-5 rounded-lg bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {/* Niveaux */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2">
+          <label className="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-2">
             Niveau d'études
           </label>
           <div className="flex flex-wrap gap-1.5">
@@ -1304,7 +1401,7 @@ function AdvancedFilters({ filters, setFilters, onReset, activeCount }) {
 
         {/* Sources */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2">
+          <label className="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-2">
             Source de découverte
           </label>
           <div className="flex flex-wrap gap-1.5">
@@ -1322,7 +1419,7 @@ function AdvancedFilters({ filters, setFilters, onReset, activeCount }) {
 
         {/* Newsletter */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2">
+          <label className="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-2">
             Consent newsletter
           </label>
           <div className="flex gap-1.5">
@@ -1334,7 +1431,7 @@ function AdvancedFilters({ filters, setFilters, onReset, activeCount }) {
 
         {/* Ville */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2">
+          <label className="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-2">
             Ville (contient)
           </label>
           <input
@@ -1348,7 +1445,7 @@ function AdvancedFilters({ filters, setFilters, onReset, activeCount }) {
 
         {/* Date from */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2">
+          <label className="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-2">
             Du
           </label>
           <input
@@ -1361,7 +1458,7 @@ function AdvancedFilters({ filters, setFilters, onReset, activeCount }) {
 
         {/* Date to */}
         <div>
-          <label className="block text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2">
+          <label className="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-2">
             Au
           </label>
           <input
@@ -1392,9 +1489,9 @@ function Chip({ active, onClick, children }) {
   return (
     <button
       onClick={onClick}
-      className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-all press ${
+      className={`px-2.5 py-1 rounded text-xs font-semibold transition-all press ${
         active
-          ? 'bg-emerald-900 text-white shadow'
+          ? 'bg-emerald-900 text-white'
           : 'bg-stone-100 dark:bg-stone-700 text-stone-700 dark:text-stone-200 hover:bg-stone-200'
       }`}
     >
@@ -1407,7 +1504,7 @@ function Chip({ active, onClick, children }) {
 function BulkActionsBar({ count, onClear, onStatusChange, onExport, onDelete }) {
   return (
     <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 admin-print-hide">
-      <div className="flex items-center gap-2 bg-stone-900 text-white rounded-2xl shadow-2xl px-3 py-2 border border-stone-700">
+      <div className="flex items-center gap-2 bg-stone-900 text-white rounded-lg shadow-lg px-3 py-2 border border-stone-700">
         <span className="px-3 py-1 rounded-lg bg-emerald-900 text-yellow-200 text-sm font-bold">
           {count} sélectionnée{count > 1 ? 's' : ''}
         </span>
@@ -1451,7 +1548,7 @@ function BulkBtn({ icon: Icon, label, onClick, color }) {
   const colors = {
     emerald: 'hover:bg-emerald-700',
     red: 'hover:bg-red-700',
-    blue: 'hover:bg-blue-700',
+    blue: 'hover:bg-stone-700',
     stone: 'hover:bg-stone-700',
   };
   return (
@@ -1476,7 +1573,7 @@ function ApplicationCard({ app, selected, onToggleSelect, onUpdate, onDelete, on
 
   return (
     <div
-      className={`bg-white dark:bg-stone-800 rounded-xl border shadow-sm overflow-hidden transition-all hover:shadow-md ${
+      className={`flex flex-col bg-white dark:bg-stone-800 rounded-lg border overflow-hidden transition-all ${
         selected ? 'ring-2 ring-emerald-600 border-emerald-300' : 'border-stone-200 dark:border-stone-700'
       }`}
     >
@@ -1485,7 +1582,7 @@ function ApplicationCard({ app, selected, onToggleSelect, onUpdate, onDelete, on
         <div className="flex items-start justify-between gap-3 mb-2">
           <button
             onClick={(e) => { e.stopPropagation(); onToggleSelect(); }}
-            className="flex-shrink-0 mt-1 text-emerald-700 dark:text-yellow-400 hover:scale-110 transition-transform"
+            className="flex-shrink-0 mt-1 text-emerald-700 dark:text-yellow-400 "
             title={selected ? 'Désélectionner' : 'Sélectionner'}
           >
             {selected ? <CheckSquare size={18} /> : <Square size={18} className="text-stone-400" />}
@@ -1499,7 +1596,7 @@ function ApplicationCard({ app, selected, onToggleSelect, onUpdate, onDelete, on
             </h3>
             <p className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">{date}</p>
           </button>
-          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border flex-shrink-0 ${status.color}`}>
+          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-bold border flex-shrink-0 ${status.color}`}>
             <span className={`w-1.5 h-1.5 rounded-full ${status.dot}`}></span>
             {status.label}
           </span>
@@ -1520,7 +1617,7 @@ function ApplicationCard({ app, selected, onToggleSelect, onUpdate, onDelete, on
       </div>
 
       {/* Body cliquable */}
-      <button onClick={onOpen} className="w-full text-left p-4 md:p-5 space-y-2 text-sm hover:bg-stone-50 dark:hover:bg-stone-900/30 transition-colors">
+      <button onClick={onOpen} className="flex-1 flex flex-col justify-start w-full text-left p-4 md:p-5 space-y-2 text-sm hover:bg-stone-50 dark:hover:bg-stone-900/30 transition-colors">
         <InfoRow icon={GraduationCap} label="Parcours">
           <div className="truncate">{app.institution}</div>
           <div className="text-xs text-stone-500 dark:text-stone-400 mt-0.5">
@@ -1597,9 +1694,9 @@ function ApplicationDetailModal({ app, onClose, onUpdate, onAddNote, onDelete, o
   };
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center p-2 md:p-6 bg-black/60 backdrop-blur-sm admin-print-hide" onClick={onClose}>
+    <div className="fixed inset-0 z-40 flex items-center justify-center p-2 md:p-6 bg-black/60 admin-print-hide" onClick={onClose}>
       <div
-        className="bg-white dark:bg-stone-800 rounded-2xl shadow-2xl border border-stone-200 dark:border-stone-700 w-full max-w-3xl max-h-[95vh] overflow-hidden flex flex-col"
+        className="bg-white dark:bg-stone-800 rounded-lg shadow-lg border border-stone-200 dark:border-stone-700 w-full max-w-3xl max-h-[95vh] overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -1609,7 +1706,7 @@ function ApplicationDetailModal({ app, onClose, onUpdate, onAddNote, onDelete, o
               <h2 className="text-xl md:text-2xl font-bold text-stone-800 dark:text-stone-100 truncate">
                 {app.first_name} {app.last_name}
               </h2>
-              <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${status.color}`}>
+              <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-bold border ${status.color}`}>
                 <span className={`w-1.5 h-1.5 rounded-full ${status.dot}`}></span>
                 {status.label}
               </span>
@@ -1667,7 +1764,7 @@ function ApplicationDetailModal({ app, onClose, onUpdate, onAddNote, onDelete, o
             <Section title="Contexte">
               {app.city && <DetailRow label="Ville" value={app.city} />}
               {app.referral_source && <DetailRow label="Comment nous a-t-il/elle connus ?" value={REFERRAL_LABELS[app.referral_source] || app.referral_source} />}
-              <DetailRow label="Newsletter" value={app.consent_newsletter ? '✅ Inscrit' : '— Non'} />
+              <DetailRow label="Newsletter" value={app.consent_newsletter ? 'Inscrit' : 'Non'} />
               <DetailRow label="Locale" value={app.locale || 'fr'} />
             </Section>
           )}
@@ -1831,7 +1928,7 @@ function PrintRow({ k, v }) {
 function Section({ title, icon: Icon, children }) {
   return (
     <section>
-      <h3 className="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2 flex items-center gap-1.5">
+      <h3 className="text-xs font-bold text-stone-500 dark:text-stone-400 mb-2 flex items-center gap-1.5">
         {Icon && <Icon size={12} />}
         {title}
       </h3>
@@ -1921,16 +2018,8 @@ function NewsletterView({ subs, loading, onDelete, onBulkDelete }) {
       SOURCE_LABELS[s.source] || s.source || '',
       s.locale || '',
     ]);
-    const csv = [headers, ...csvRows]
-      .map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
-      .join('\n');
-    const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `aem-newsletter-${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+    downloadCsv('newsletter', headers, csvRows);
+    logAdminEvent('export', `Abonnés newsletter (${rows.length})`);
   };
 
   if (loading) {
@@ -1946,9 +2035,9 @@ function NewsletterView({ subs, loading, onDelete, onBulkDelete }) {
     <>
       {/* Stats bar */}
       <div className="grid grid-cols-3 gap-3 md:gap-4 mb-4">
-        <KpiCard icon={Newspaper} label="Total"     value={counts.all}       color="purple" />
-        <KpiCard icon={CheckCircle2} label="Confirmés" value={counts.confirmed} color="emerald" />
-        <KpiCard icon={Clock}       label="En attente" value={counts.pending}   color="yellow" />
+        <KpiCard label="Total" value={counts.all} />
+        <KpiCard label="Confirmés" value={counts.confirmed} />
+        <KpiCard label="En attente" value={counts.pending} />
       </div>
 
       {/* Filter tabs */}
@@ -2020,9 +2109,7 @@ function NewsletterView({ subs, loading, onDelete, onBulkDelete }) {
       {/* Liste */}
       {filtered.length === 0 ? (
         <div className="text-center py-16 text-stone-500 dark:text-stone-400">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-stone-100 dark:bg-stone-800 mb-4">
-            <Newspaper size={24} />
-          </div>
+          <Khatam className="w-8 h-8 mx-auto mb-4 text-dore" />
           <p className="font-bold text-lg text-stone-700 dark:text-stone-200">
             {subs.length === 0 ? 'Aucun abonné pour le moment' : 'Aucun résultat'}
           </p>
@@ -2033,7 +2120,7 @@ function NewsletterView({ subs, loading, onDelete, onBulkDelete }) {
           </p>
         </div>
       ) : (
-        <div className="bg-white dark:bg-stone-800 rounded-xl border border-stone-200 dark:border-stone-700 overflow-hidden">
+        <div className="bg-white dark:bg-stone-800 rounded-lg border border-stone-200 dark:border-stone-700 overflow-hidden">
           <div className="divide-y divide-stone-100 dark:divide-stone-700">
             {filtered.map((sub) => (
               <SubscriberRow
@@ -2051,7 +2138,7 @@ function NewsletterView({ subs, loading, onDelete, onBulkDelete }) {
       {/* Bulk bar */}
       {selected.size > 0 && (
         <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 admin-print-hide">
-          <div className="flex items-center gap-2 bg-stone-900 text-white rounded-2xl shadow-2xl px-3 py-2 border border-stone-700">
+          <div className="flex items-center gap-2 bg-stone-900 text-white rounded-lg shadow-lg px-3 py-2 border border-stone-700">
             <span className="px-3 py-1 rounded-lg bg-emerald-900 text-yellow-200 text-sm font-bold">
               {selected.size} sélectionné{selected.size > 1 ? 's' : ''}
             </span>
@@ -2087,11 +2174,11 @@ function SubscriberRow({ sub, selected, onToggleSelect, onDelete }) {
             {sub.email}
           </a>
           {sub.confirmed ? (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border border-emerald-300 bg-emerald-100 text-emerald-900">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold border border-emerald-300 bg-emerald-100 text-emerald-900">
               <CheckCircle2 size={10} /> Confirmé
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border border-yellow-300 bg-yellow-100 text-yellow-900">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold border border-yellow-300 bg-yellow-100 text-yellow-900">
               <Clock size={10} /> En attente
             </span>
           )}
@@ -2140,14 +2227,14 @@ function NotificationBell({ count, open, onToggle, onClose, newApps, newSubs, on
       >
         <Bell size={18} />
         {count > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center animate-pulse">
+          <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center">
             {count > 9 ? '9+' : count}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-80 max-h-[70vh] bg-white dark:bg-stone-800 rounded-xl border border-stone-200 dark:border-stone-700 shadow-2xl overflow-hidden flex flex-col z-40">
+        <div className="absolute right-0 mt-2 w-80 max-h-[70vh] bg-white dark:bg-stone-800 rounded-lg border border-stone-200 dark:border-stone-700 shadow-lg overflow-hidden flex flex-col z-40">
           <div className="px-4 py-3 border-b border-stone-200 dark:border-stone-700 flex items-center justify-between">
             <h3 className="font-bold text-stone-800 dark:text-stone-100">Notifications</h3>
             {count > 0 && (
@@ -2174,9 +2261,6 @@ function NotificationBell({ count, open, onToggle, onClose, newApps, newSubs, on
                     onClick={() => onJump('applications')}
                     className="w-full text-left px-4 py-3 hover:bg-stone-50 dark:hover:bg-stone-900/50 border-b border-stone-100 dark:border-stone-700 flex gap-2"
                   >
-                    <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-yellow-400 flex items-center justify-center flex-shrink-0">
-                      <Users size={14} />
-                    </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-semibold text-stone-800 dark:text-stone-100 truncate">{n.label}</p>
                       <p className="text-xs text-stone-500 dark:text-stone-400">Nouvelle candidature · {formatDateShort(n.ts)}</p>
@@ -2189,9 +2273,6 @@ function NotificationBell({ count, open, onToggle, onClose, newApps, newSubs, on
                     onClick={() => onJump('newsletter')}
                     className="w-full text-left px-4 py-3 hover:bg-stone-50 dark:hover:bg-stone-900/50 border-b border-stone-100 dark:border-stone-700 flex gap-2"
                   >
-                    <div className="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 flex items-center justify-center flex-shrink-0">
-                      <Newspaper size={14} />
-                    </div>
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-semibold text-stone-800 dark:text-stone-100 truncate">{n.label}</p>
                       <p className="text-xs text-stone-500 dark:text-stone-400">Nouvel abonné · {formatDateShort(n.ts)}</p>
@@ -2217,11 +2298,11 @@ function ToastContainer({ toasts, onDismiss }) {
         <button
           key={t.id}
           onClick={() => { t.onClick?.(); onDismiss(t.id); }}
-          className={`block w-full text-left px-4 py-3 rounded-xl shadow-lg border animate-[slideIn_0.2s_ease-out] ${
+          className={`block w-full text-left px-4 py-3 rounded-lg shadow-lg border animate-[slideIn_0.2s_ease-out] ${
             t.kind === 'error'   ? 'bg-red-600 text-white border-red-700' :
             t.kind === 'success' ? 'bg-emerald-600 text-white border-emerald-700' :
             t.kind === 'app'     ? 'bg-emerald-700 text-white border-emerald-800' :
-            t.kind === 'sub'     ? 'bg-purple-600 text-white border-purple-700' :
+            t.kind === 'sub'     ? 'bg-emerald-700 text-white border-emerald-800' :
                                    'bg-stone-800 text-white border-stone-700'
           }`}
         >
@@ -2240,13 +2321,14 @@ function ToastContainer({ toasts, onDismiss }) {
  * =========================================================== */
 function FullScreen({ children }) {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-stone-100 dark:bg-stone-900 p-4">
+    <div className="relative isolate min-h-screen flex items-center justify-center p-4">
+      <div className="absolute inset-0 -z-10 zellige-fond text-dore" aria-hidden="true" />
       {children}
     </div>
   );
 }
 
-function ViewTab({ active, onClick, icon: Icon, label, badge, badgeColor = 'bg-emerald-600' }) {
+function ViewTab({ active, onClick, label, badge }) {
   return (
     <button
       onClick={onClick}
@@ -2256,10 +2338,9 @@ function ViewTab({ active, onClick, icon: Icon, label, badge, badgeColor = 'bg-e
           : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200'
       }`}
     >
-      <Icon size={16} />
       {label}
       {badge > 0 && (
-        <span className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold text-white ${badgeColor}`}>
+        <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-900 text-white">
           {badge}
         </span>
       )}
@@ -2271,9 +2352,9 @@ function FilterTab({ label, count, active, onClick, dot }) {
   return (
     <button
       onClick={onClick}
-      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold transition-all press ${
+      className={`inline-flex items-center gap-2 px-4 py-2 rounded text-sm font-semibold transition-all press ${
         active
-          ? 'bg-emerald-900 text-white shadow-lg'
+          ? 'bg-emerald-900 text-white'
           : 'bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-stone-700 hover:border-emerald-300'
       }`}
     >
@@ -2291,7 +2372,7 @@ function InfoRow({ icon: Icon, label, children }) {
     <div className="flex gap-2">
       <Icon size={14} className="flex-shrink-0 mt-1 text-stone-400" />
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+        <p className="text-xs font-bold text-stone-500 dark:text-stone-400">
           {label}
         </p>
         <div className="text-stone-700 dark:text-stone-200">{children}</div>
@@ -2302,9 +2383,9 @@ function InfoRow({ icon: Icon, label, children }) {
 
 function ActionBtn({ onClick, color, icon: Icon, disabled, children }) {
   const colors = {
-    emerald: 'bg-emerald-600 hover:bg-emerald-700 text-white',
-    red: 'bg-red-600 hover:bg-red-700 text-white',
-    blue: 'bg-blue-600 hover:bg-blue-700 text-white',
+    emerald: 'bg-emerald-900 hover:bg-emerald-800 text-white',
+    red: 'bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-600 hover:border-red-700 text-red-700 dark:text-red-300',
+    blue: 'bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-600 hover:border-emerald-700 text-stone-700 dark:text-stone-200',
     stone: 'bg-stone-200 hover:bg-stone-300 text-stone-700 dark:bg-stone-700 dark:hover:bg-stone-600 dark:text-stone-200',
   };
   return (
@@ -2324,7 +2405,7 @@ function EmptyState({ filter, total, hasFilters }) {
     all: total === 0
       ? { t: 'Aucune candidature pour le moment', s: 'Les nouvelles candidatures apparaîtront ici.' }
       : { t: 'Aucun résultat', s: 'Essaye d\'ajuster les filtres ou la recherche.' },
-    pending: { t: 'Rien à traiter 🎉', s: 'Toutes les candidatures ont été traitées. Bon boulot !' },
+    pending: { t: 'Rien à traiter', s: 'Toutes les candidatures ont été traitées.' },
     contacted: { t: 'Aucun candidat en cours', s: 'Personne n\'est actuellement en attente de réponse.' },
     accepted: { t: 'Aucun candidat accepté', s: 'Les candidats acceptés apparaîtront ici.' },
     rejected: { t: 'Aucun candidat refusé', s: 'Les candidats refusés apparaîtront ici.' },
@@ -2336,9 +2417,7 @@ function EmptyState({ filter, total, hasFilters }) {
   }
   return (
     <div className="text-center py-16 text-stone-500 dark:text-stone-400">
-      <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-stone-100 dark:bg-stone-800 mb-4">
-        <Mail size={24} />
-      </div>
+      <Khatam className="w-8 h-8 mx-auto mb-4 text-dore" />
       <p className="font-bold text-lg text-stone-700 dark:text-stone-200">{msg.t}</p>
       <p className="text-sm mt-1">{msg.s}</p>
     </div>

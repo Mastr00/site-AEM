@@ -1,6 +1,7 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
+import { filterAudience } from './src/lib/privacy';
 import { LanguageProvider } from './src/contexts/LanguageContext';
 import { ThemeProvider } from './src/contexts/ThemeContext';
 import Navbar from './components/layout/Navbar';
@@ -10,6 +11,8 @@ import BackToTop from './components/ui/BackToTop';
 import Home from './pages/Home';
 import About from './pages/About';
 import Events from './pages/Events';
+import EventDetail from './pages/EventDetail';
+import Arrival from './pages/Arrival';
 import Contact from './pages/Contact';
 import Legal from './pages/Legal';
 import Join from './pages/Join';
@@ -35,6 +38,7 @@ const PATH_TO_PAGE = {
   '/': 'home',
   '/about': 'about',
   '/events': 'events',
+  '/arriver-a-nice': 'arrival',
   '/contact': 'contact',
   '/legal': 'legal',
   '/join': 'join',
@@ -50,6 +54,7 @@ const pathToPage = (pathname) => {
   const clean = pathname.replace(/\/+$/, '') || '/';
   // Unknown path → 'notfound' so the 404 page shows instead of silently
   // redirecting to home (confuses users and breaks analytics).
+  if (/^\/events\/[^/]+$/.test(clean)) return 'event';
   return PATH_TO_PAGE[clean] || 'notfound';
 };
 
@@ -58,19 +63,26 @@ export default function App() {
     typeof window !== 'undefined' ? pathToPage(window.location.pathname) : 'home'
   );
 
+  // Dernier segment de /events/<slug>, vide sur les autres pages
+  const [eventSlug, setEventSlug] = useState(() => window.location.pathname.split('/')[2] || '');
+
   // Keep state in sync with back/forward browser buttons
   useEffect(() => {
-    const onPopState = () => setCurrentPage(pathToPage(window.location.pathname));
+    const onPopState = () => {
+      setCurrentPage(pathToPage(window.location.pathname));
+      setEventSlug(window.location.pathname.split('/')[2] || '');
+    };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const navigate = (page) => {
-    const path = PAGE_TO_PATH[page] || '/';
+  const navigate = (page, slug = '') => {
+    const path = page === 'event' ? `/events/${slug}` : PAGE_TO_PATH[page] || '/';
     if (window.location.pathname !== path) {
       window.history.pushState({}, '', path);
     }
     setCurrentPage(page);
+    setEventSlug(slug);
     window.scrollTo(0, 0);
   };
 
@@ -80,13 +92,16 @@ export default function App() {
   return (
     <ThemeProvider>
       <LanguageProvider>
-        <div className="min-h-screen bg-stone-50 dark:bg-stone-900 text-stone-800 dark:text-stone-100 font-sans selection:bg-emerald-900 selection:text-white has-bottom-nav">
+        <div className="relative isolate min-h-screen bg-creme dark:bg-stone-900 text-stone-800 dark:text-stone-100 font-sans selection:bg-emerald-900 selection:text-white has-bottom-nav">
+          {!isAdmin && <div className="absolute inset-0 -z-10 zellige-fond text-dore" aria-hidden="true" />}
           {!isAdmin && <Navbar currentPage={currentPage} navigate={navigate} />}
 
-          <main className={isAdmin ? '' : 'pt-20'}>
+          <main className={isAdmin ? '' : 'pt-16 md:pt-20'}>
             {currentPage === 'home' && <Home navigate={navigate} />}
             {currentPage === 'about' && <About />}
-            {currentPage === 'events' && <Events />}
+            {currentPage === 'events' && <Events navigate={navigate} />}
+            {currentPage === 'event' && <EventDetail key={eventSlug} slug={eventSlug} navigate={navigate} />}
+            {currentPage === 'arrival' && <Arrival />}
             {currentPage === 'contact' && <Contact />}
             {currentPage === 'legal' && <Legal />}
             {currentPage === 'join' && <Join navigate={navigate} />}
@@ -103,8 +118,8 @@ export default function App() {
           {!isAdmin && <Footer navigate={navigate} />}
           {!isAdmin && <BottomNav currentPage={currentPage} navigate={navigate} />}
           {!isAdmin && <BackToTop />}
-          <Analytics />
-          <SpeedInsights />
+          <Analytics beforeSend={filterAudience} />
+          <SpeedInsights beforeSend={filterAudience} />
         </div>
       </LanguageProvider>
     </ThemeProvider>

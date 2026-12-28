@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, ArrowLeft, Compass } from 'lucide-react';
+import { StarIcon } from '../components/ui/GeoIcons';
 import { useLanguage } from '../src/contexts/LanguageContext';
 
 /**
@@ -12,12 +12,11 @@ export default function NotFound({ navigate }) {
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-16 animate-fade-in">
       <div className="max-w-lg w-full text-center">
-        {/* Big "404" with Moroccan gradient */}
-        <div className="relative inline-block mb-8">
-          <div className="text-[9rem] md:text-[12rem] leading-none font-serif font-bold gradient-text-maroc select-none">
-            404
-          </div>
-          <div className="absolute -top-4 -right-4 w-12 h-12 rounded-full bg-yellow-500/20 blur-2xl"></div>
+        {/* 404, le zéro est une étoile de zellige */}
+        <div role="img" aria-label="404" dir="ltr" className="flex items-center justify-center gap-3 mb-8 text-[8rem] md:text-[10rem] leading-none font-serif font-bold text-emerald-900 select-none">
+          <span>4</span>
+          <StarIcon size={104} />
+          <span>4</span>
         </div>
 
         <h1 className="text-3xl md:text-4xl font-serif font-bold text-emerald-900 dark:text-yellow-400 mb-3">
@@ -30,16 +29,14 @@ export default function NotFound({ navigate }) {
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <button
             onClick={() => navigate('home')}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-emerald-900 hover:bg-emerald-800 text-white rounded-lg font-semibold shadow-lg transition-all press"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-emerald-900 hover:bg-emerald-800 text-white rounded-lg font-semibold transition-colors"
           >
-            <Home size={18} />
             {t('notFound.home')}
           </button>
           <button
             onClick={() => window.history.length > 1 ? window.history.back() : navigate('home')}
             className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-200 rounded-lg font-semibold hover:border-yellow-600 transition-all press"
           >
-            <ArrowLeft size={18} />
             {t('notFound.back')}
           </button>
         </div>
@@ -47,7 +44,6 @@ export default function NotFound({ navigate }) {
         {/* Suggestions */}
         <div className="mt-12 pt-8 border-t border-stone-200 dark:border-stone-700">
           <p className="text-sm text-stone-500 dark:text-stone-400 mb-4 flex items-center justify-center gap-2">
-            <Compass size={16} />
             {t('notFound.suggestions')}
           </p>
           <div className="flex flex-wrap gap-2 justify-center">
@@ -66,7 +62,7 @@ function SuggestionChip({ onClick, label }) {
   return (
     <button
       onClick={onClick}
-      className="px-4 py-2 rounded-full text-sm font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200 border border-stone-200 dark:border-stone-700 hover:bg-emerald-900 hover:text-white hover:border-emerald-900 transition-all press"
+      className="px-2 py-1 text-emerald-900 underline underline-offset-4 decoration-dore hover:text-red-700"
     >
       {label}
     </button>

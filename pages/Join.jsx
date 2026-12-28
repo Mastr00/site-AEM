@@ -1,24 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
-import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  AlertCircle,
-  Loader2,
-  User,
-  GraduationCap,
-  Heart,
-  Instagram,
-  ShieldAlert,
-  Skull,
-  Wifi,
-  Cpu,
-} from 'lucide-react';
+import PrivacyNote from '../components/ui/PrivacyNote';
+import { AlertCircle, Loader2, Instagram, ShieldAlert, Skull, Wifi, Cpu } from 'lucide-react';
 import { useLanguage } from '../src/contexts/LanguageContext';
-import { useScrollReveal } from '../src/hooks/useScrollReveal';
 import { supabase } from '../src/lib/supabase';
-import { haptic, celebrate } from '../src/lib/feedback';
-import ZelligeDivider from '../components/ui/ZelligeDivider';
+import { haptic } from '../src/lib/feedback';
+import PageHeader from '../components/ui/PageHeader';
+import { Khatam, StarIcon } from '../components/ui/GeoIcons';
 
 const STEP_COUNT = 3;
 
@@ -177,7 +164,6 @@ const INITIAL_FORM = {
 
 export default function Join({ navigate }) {
   const { t, language } = useLanguage();
-  useScrollReveal();
 
   const [step, setStep] = useState(1);
   const [form, setForm] = useState(INITIAL_FORM);
@@ -339,7 +325,7 @@ export default function Join({ navigate }) {
       return;
     }
 
-    celebrate({ count: 180, duration: 3500 }); // plus long pour l'adhésion — gros événement
+    haptic('success');
     setStatus('success');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -372,9 +358,7 @@ export default function Join({ navigate }) {
       <div className="pt-10 min-h-screen animate-fade-in">
         <div className="container mx-auto px-4 py-20">
           <div className="max-w-xl mx-auto text-center">
-            <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-emerald-100 dark:bg-emerald-900/30 border-4 border-emerald-500 mb-8 animate-scale-in">
-              <CheckCircle2 size={56} className="text-emerald-600 dark:text-emerald-400" />
-            </div>
+            <StarIcon size={88} className="mx-auto mb-8 text-emerald-900" />
             <h1 className="text-4xl md:text-5xl font-serif font-bold text-emerald-900 dark:text-yellow-400 mb-4">
               {t('join.successTitle')}
             </h1>
@@ -384,7 +368,7 @@ export default function Join({ navigate }) {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <button
                 onClick={() => navigate('home')}
-                className="px-8 py-4 bg-emerald-900 text-white rounded-lg font-semibold hover:bg-emerald-800 transition-all shadow-xl press"
+                className="px-8 py-4 bg-emerald-900 text-white rounded-lg font-semibold hover:bg-emerald-800 transition-colors"
               >
                 {t('join.successCta')}
               </button>
@@ -394,7 +378,6 @@ export default function Join({ navigate }) {
                 rel="noopener noreferrer"
                 className="px-8 py-4 bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 text-stone-700 dark:text-stone-200 rounded-lg font-semibold hover:border-yellow-600 transition-all flex items-center justify-center gap-2 press"
               >
-                <Instagram size={18} />
                 Instagram
               </a>
             </div>
@@ -407,25 +390,18 @@ export default function Join({ navigate }) {
   // ---------- Form ----------
   return (
     <div className="pt-10 min-h-screen animate-fade-in">
-      <div className="container mx-auto px-4 py-12">
-        <div className="max-w-2xl mx-auto">
+      <div className="container mx-auto px-4 md:px-8 py-12">
+        <div className="grid lg:grid-cols-[1fr_1.5fr] gap-x-16 items-start">
           {/* Header */}
-          <div className="text-center mb-10">
-            <h1 className="text-4xl md:text-5xl font-serif font-bold text-emerald-900 dark:text-yellow-400 mb-3 reveal">
-              {t('join.title')}
-            </h1>
-            <p className="text-stone-600 dark:text-stone-300 reveal reveal-delay-1">
-              {t('join.subtitle')}
-            </p>
+          <div>
+            <PageHeader title={t('join.title')} subtitle={t('join.subtitle')} />
+            <StepProgress step={step} t={t} />
           </div>
-
-          {/* Progress */}
-          <StepProgress step={step} t={t} />
 
           {/* Form card */}
           <form
             onSubmit={handleSubmit}
-            className="bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-2xl shadow-lg p-6 md:p-10"
+            className="bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-lg p-6 md:p-10"
             noValidate
           >
             {/* Champ leurre : hors écran + tabindex -1 + aria-hidden. Les humains
@@ -481,7 +457,6 @@ export default function Join({ navigate }) {
                   disabled={status === 'submitting'}
                   className="flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-stone-300 dark:border-stone-600 text-stone-700 dark:text-stone-200 font-semibold hover:bg-stone-50 dark:hover:bg-stone-700 transition-all disabled:opacity-50 press"
                 >
-                  <ArrowLeft size={18} />
                   {t('join.back')}
                 </button>
               ) : (
@@ -492,16 +467,15 @@ export default function Join({ navigate }) {
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="flex items-center justify-center gap-2 px-8 py-3 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-white font-semibold shadow-lg shadow-emerald-900/20 transition-all press"
+                  className="flex items-center justify-center gap-2 px-8 py-3 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-white font-semibold transition-all press"
                 >
                   {t('join.next')}
-                  <ArrowRight size={18} />
                 </button>
               ) : (
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="flex items-center justify-center gap-2 px-8 py-3 rounded-lg bg-red-700 hover:bg-red-800 text-white font-semibold shadow-lg shadow-red-700/20 transition-all disabled:opacity-60 disabled:cursor-not-allowed press"
+                  className="flex items-center justify-center gap-2 px-8 py-3 rounded-lg bg-red-700 hover:bg-red-800 text-white font-semibold transition-all disabled:opacity-60 disabled:cursor-not-allowed press"
                 >
                   {status === 'submitting' ? (
                     <>
@@ -511,77 +485,34 @@ export default function Join({ navigate }) {
                   ) : (
                     <>
                       {t('join.submit')}
-                      <ArrowRight size={18} />
                     </>
                   )}
                 </button>
               )}
             </div>
           </form>
-
-          <ZelligeDivider />
         </div>
       </div>
     </div>
   );
 }
 
-/* ---------- Progress bar ---------- */
+/* ---------- Étapes ---------- */
 function StepProgress({ step, t }) {
-  const steps = [
-    { n: 1, icon: User, label: t('join.step1Title') },
-    { n: 2, icon: GraduationCap, label: t('join.step2Title') },
-    { n: 3, icon: Heart, label: t('join.step3Title') },
-  ];
-
+  const steps = [t('join.step1Title'), t('join.step2Title'), t('join.step3Title')];
   return (
-    <div className="mb-8">
-      <div className="flex items-center justify-between mb-3">
-        {steps.map((s, idx) => {
-          const Icon = s.icon;
-          const isActive = s.n === step;
-          const isDone = s.n < step;
-          return (
-            <React.Fragment key={s.n}>
-              <div className="flex flex-col items-center flex-shrink-0">
-                <div
-                  className={`w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center transition-all duration-300 ${
-                    isActive
-                      ? 'bg-emerald-900 text-white scale-110 shadow-lg ring-4 ring-yellow-500/30'
-                      : isDone
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-stone-200 dark:bg-stone-700 text-stone-500 dark:text-stone-400'
-                  }`}
-                >
-                  {isDone ? <CheckCircle2 size={20} /> : <Icon size={20} />}
-                </div>
-                <span
-                  className={`hidden md:block mt-2 text-xs font-semibold transition-colors ${
-                    isActive
-                      ? 'text-emerald-900 dark:text-yellow-400'
-                      : 'text-stone-500 dark:text-stone-400'
-                  }`}
-                >
-                  {s.label}
-                </span>
-              </div>
-              {idx < steps.length - 1 && (
-                <div className="flex-1 h-1 mx-2 bg-stone-200 dark:bg-stone-700 rounded-full overflow-hidden">
-                  <div
-                    className={`h-full bg-gradient-to-r from-emerald-600 to-yellow-500 transition-all duration-500 ${
-                      s.n < step ? 'w-full' : 'w-0'
-                    }`}
-                  />
-                </div>
-              )}
-            </React.Fragment>
-          );
-        })}
-      </div>
-      <p className="text-center text-xs text-stone-500 dark:text-stone-400 uppercase tracking-widest font-semibold">
-        {t('join.step')} {step} {t('join.of')} {STEP_COUNT}
-      </p>
-    </div>
+    <ol className="mb-10 flex gap-3 lg:block lg:space-y-4" aria-label={`${t('join.step')} ${step} ${t('join.of')} ${STEP_COUNT}`}>
+      {steps.map((label, i) => {
+        const n = i + 1;
+        const reached = n <= step;
+        return (
+          <li key={label} aria-current={n === step ? 'step' : undefined} className="flex-1 flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-4">
+            <Khatam size={20} className={`flex-shrink-0 ${reached ? 'text-dore' : 'text-stone-300 dark:text-stone-600'}`} />
+            <span className={`text-sm lg:text-lg ${n === step ? 'font-semibold text-emerald-900' : 'text-stone-500 dark:text-stone-400'}`}>{label}</span>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -622,7 +553,7 @@ function FieldError({ error }) {
 function Step1({ form, update, errors, t }) {
   return (
     <div className="space-y-5 animate-fade-in">
-      <StepHeader icon={User} title={t('join.step1Title')} />
+      <StepHeader title={t('join.step1Title')} />
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
@@ -692,7 +623,7 @@ function Step2({ form, update, errors, t }) {
   const currentYear = new Date().getFullYear();
   return (
     <div className="space-y-5 animate-fade-in">
-      <StepHeader icon={GraduationCap} title={t('join.step2Title')} />
+      <StepHeader title={t('join.step2Title')} />
 
       <div>
         <Label htmlFor="institution" required>{t('join.institution')}</Label>
@@ -777,7 +708,7 @@ function Step3({ form, update, errors, t }) {
   const referralKeys = ['instagram', 'word', 'friend', 'university', 'search', 'other'];
   return (
     <div className="space-y-5 animate-fade-in">
-      <StepHeader icon={Heart} title={t('join.step3Title')} />
+      <StepHeader title={t('join.step3Title')} />
 
       <div>
         <Label htmlFor="motivation" required>{t('join.motivation')}</Label>
@@ -823,7 +754,7 @@ function Step3({ form, update, errors, t }) {
             type="checkbox"
             checked={form.consent_privacy}
             onChange={(e) => update('consent_privacy', e.target.checked)}
-            className="mt-1 w-5 h-5 rounded border-stone-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+            className="mt-1 w-5 h-5 flex-shrink-0 rounded border-stone-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
           />
           <span className="text-sm text-stone-700 dark:text-stone-200 leading-relaxed">
             {t('join.consentPrivacy')}{' '}
@@ -837,28 +768,21 @@ function Step3({ form, update, errors, t }) {
             type="checkbox"
             checked={form.consent_newsletter}
             onChange={(e) => update('consent_newsletter', e.target.checked)}
-            className="mt-1 w-5 h-5 rounded border-stone-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+            className="mt-1 w-5 h-5 flex-shrink-0 rounded border-stone-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
           />
           <span className="text-sm text-stone-700 dark:text-stone-200 leading-relaxed">
             {t('join.consentNewsletter')}
           </span>
         </label>
+
+        <PrivacyNote text={t('join.privacy')} />
       </div>
     </div>
   );
 }
 
-function StepHeader({ icon: Icon, title }) {
-  return (
-    <div className="flex items-center gap-3 mb-2">
-      <div className="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-900 dark:text-yellow-400 flex items-center justify-center flex-shrink-0">
-        <Icon size={20} />
-      </div>
-      <h2 className="text-xl md:text-2xl font-serif font-bold text-stone-800 dark:text-stone-100">
-        {title}
-      </h2>
-    </div>
-  );
+function StepHeader({ title }) {
+  return <h2 className="text-2xl font-serif font-bold text-emerald-900 mb-2">{title}</h2>;
 }
 
 /* ------------------------------------------------------------------

@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Send,
   Loader2,
   Plus,
   Pencil,
@@ -9,13 +8,11 @@ import {
   AlertCircle,
   CheckCircle2,
   Eye,
-  Clock,
-  Mail,
   Save,
   FlaskConical,
-  Rocket,
-  Users,
+  Send,
 } from 'lucide-react';
+import { Khatam } from '../ui/GeoIcons';
 import { supabase } from '../../src/lib/supabase';
 
 /* ===========================================================
@@ -30,7 +27,7 @@ import { supabase } from '../../src/lib/supabase';
 
 const STATUS_META = {
   draft:   { label: 'Brouillon', cls: 'bg-stone-100 text-stone-700 border-stone-300', dot: 'bg-stone-400', icon: Pencil },
-  sending: { label: 'Envoi...',  cls: 'bg-blue-100 text-blue-800 border-blue-300',    dot: 'bg-blue-500 animate-pulse', icon: Loader2 },
+  sending: { label: 'Envoi...',  cls: 'bg-white text-emerald-900 border-emerald-700',    dot: 'bg-emerald-700', icon: Loader2 },
   sent:    { label: 'Envoyée',   cls: 'bg-emerald-100 text-emerald-800 border-emerald-300', dot: 'bg-emerald-500', icon: CheckCircle2 },
   failed:  { label: 'Échouée',   cls: 'bg-red-100 text-red-800 border-red-300',       dot: 'bg-red-500', icon: AlertCircle },
 };
@@ -121,12 +118,15 @@ function renderMarkdown(src) {
 /* ===========================================================
  *  Main view
  * =========================================================== */
-export default function CampaignsView({ adminEmail, pushToast }) {
+export default function CampaignsView({ adminEmail, pushToast, initialDraft, onDraftOpened }) {
   const [campaigns, setCampaigns] = useState([]);
   const [subscribersCount, setSubscribersCount] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [editing, setEditing] = useState(null); // null | {} | campaign
+  const [editing, setEditing] = useState(() => (initialDraft ? { ...EMPTY_CAMPAIGN, ...initialDraft } : null)); // null | {} | campaign
   const [viewing, setViewing] = useState(null); // lecture seule
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (initialDraft) onDraftOpened?.(); }, []);
 
   /* ---------- Fetch + realtime ---------- */
   const loadCampaigns = async () => {
@@ -297,8 +297,8 @@ export default function CampaignsView({ adminEmail, pushToast }) {
         }
         .camp-input:focus {
           outline: none;
-          border-color: rgb(202 138 4);
-          box-shadow: 0 0 0 3px rgb(234 179 8 / 0.15);
+          border-color: rgb(4 120 87);
+          box-shadow: 0 0 0 3px rgb(4 120 87 / 0.15);
         }
         .dark .camp-input {
           background: rgb(41 37 36);
@@ -309,10 +309,10 @@ export default function CampaignsView({ adminEmail, pushToast }) {
 
       {/* Header stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <StatCard icon={Users}  label="Abonnés confirmés" value={subscribersCount ?? '…'} accent="emerald" />
-        <StatCard icon={Pencil} label="Brouillons"        value={stats.drafts}     accent="stone" />
-        <StatCard icon={Send}   label="Envoyées"          value={stats.sent}       accent="yellow" />
-        <StatCard icon={Mail}   label="Emails délivrés"   value={stats.totalDelivered} accent="blue" />
+        <StatCard label="Abonnés confirmés" value={subscribersCount ?? '…'} />
+        <StatCard label="Brouillons"        value={stats.drafts} />
+        <StatCard label="Envoyées"          value={stats.sent} />
+        <StatCard label="Emails délivrés"   value={stats.totalDelivered} />
       </div>
 
       {/* Actions */}
@@ -322,7 +322,7 @@ export default function CampaignsView({ adminEmail, pushToast }) {
         </h2>
         <button
           onClick={() => setEditing({ ...EMPTY_CAMPAIGN })}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-900 text-white hover:bg-emerald-800 font-semibold shadow-md transition-all press"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-900 text-white hover:bg-emerald-800 font-semibold transition-all press"
         >
           <Plus size={18} />
           Nouvelle campagne
@@ -336,8 +336,8 @@ export default function CampaignsView({ adminEmail, pushToast }) {
           Chargement des campagnes…
         </div>
       ) : campaigns.length === 0 ? (
-        <div className="rounded-2xl border-2 border-dashed border-stone-300 dark:border-stone-700 p-12 text-center">
-          <Mail size={40} className="mx-auto mb-3 text-stone-400" />
+        <div className="rounded-lg border border-dashed border-stone-300 dark:border-stone-700 p-12 text-center">
+          <Khatam className="w-8 h-8 mx-auto mb-4 text-dore" />
           <p className="text-stone-600 dark:text-stone-400 mb-4">
             Aucune campagne pour l'instant.
           </p>
@@ -392,22 +392,11 @@ export default function CampaignsView({ adminEmail, pushToast }) {
 /* ===========================================================
  *  Sub-components
  * =========================================================== */
-function StatCard({ icon: Icon, label, value, accent }) {
-  const accents = {
-    emerald: 'text-emerald-700 bg-emerald-50 dark:bg-emerald-900/20 dark:text-emerald-300',
-    yellow:  'text-yellow-700 bg-yellow-50 dark:bg-yellow-900/20 dark:text-yellow-300',
-    stone:   'text-stone-700 bg-stone-100 dark:bg-stone-800 dark:text-stone-200',
-    blue:    'text-blue-700 bg-blue-50 dark:bg-blue-900/20 dark:text-blue-300',
-  };
+function StatCard({ label, value }) {
   return (
-    <div className="rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 p-4 flex items-center gap-3">
-      <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${accents[accent]}`}>
-        <Icon size={20} />
-      </div>
-      <div className="min-w-0">
-        <div className="text-xs text-stone-500 dark:text-stone-400 truncate">{label}</div>
-        <div className="text-xl font-bold text-stone-900 dark:text-stone-100">{value}</div>
-      </div>
+    <div className="rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 p-4 min-w-0">
+      <div className="text-sm text-stone-600 dark:text-stone-300 truncate">{label}</div>
+      <div className="text-2xl font-serif font-bold text-emerald-900 dark:text-yellow-400 truncate mt-1">{value}</div>
     </div>
   );
 }
@@ -419,11 +408,11 @@ function CampaignCard({ campaign: c, onEdit, onView, onDelete, onSendTest, onSen
   const isFinal = c.status === 'sent' || c.status === 'failed';
 
   return (
-    <div className="rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 p-4 md:p-5 hover:shadow-md transition-shadow">
+    <div className="rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 p-4 md:p-5">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 mb-1 flex-wrap">
-            <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold rounded-full border ${meta.cls}`}>
+            <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold rounded border ${meta.cls}`}>
               <span className={`w-1.5 h-1.5 rounded-full ${meta.dot}`} />
               {meta.label}
             </span>
@@ -473,7 +462,7 @@ function CampaignCard({ campaign: c, onEdit, onView, onDelete, onSendTest, onSen
         {/* Actions */}
         <div className="flex flex-wrap items-center gap-2">
           {isSending && (
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 text-sm text-blue-700 dark:text-blue-300">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 text-sm text-stone-600 dark:text-stone-300">
               <Loader2 size={16} className="animate-spin" />
               En cours…
             </span>
@@ -499,7 +488,7 @@ function CampaignCard({ campaign: c, onEdit, onView, onDelete, onSendTest, onSen
                 onClick={onSendReal}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-lg bg-emerald-900 text-white hover:bg-emerald-800 font-semibold press"
               >
-                <Rocket size={14} />
+                <Send size={14} />
                 Envoyer
               </button>
             </>
@@ -558,8 +547,8 @@ function CampaignEditor({ campaign, onClose, onSave }) {
   const previewHtml = useMemo(() => renderMarkdown(form.body_markdown), [form.body_markdown]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-sm p-2 md:p-6 overflow-y-auto">
-      <div className="bg-white dark:bg-stone-900 rounded-2xl shadow-2xl w-full max-w-3xl my-4 md:my-8">
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 p-2 md:p-6 overflow-y-auto">
+      <div className="bg-white dark:bg-stone-900 rounded-lg shadow-lg w-full max-w-3xl my-4 md:my-8">
         {/* Header */}
         <div className="flex items-center justify-between p-4 md:p-5 border-b border-stone-200 dark:border-stone-700 sticky top-0 bg-white dark:bg-stone-900 rounded-t-2xl z-10">
           <div>
@@ -641,7 +630,7 @@ function CampaignEditor({ campaign, onClose, onSave }) {
                 Ceci est un aperçu du <strong>corps</strong> de l'email. Le header AEM et le footer de désinscription
                 seront ajoutés automatiquement à l'envoi.
               </div>
-              <div className="rounded-xl border border-stone-200 dark:border-stone-700 bg-white p-6 overflow-auto max-h-[60vh]">
+              <div className="rounded-lg border border-stone-200 dark:border-stone-700 bg-white p-6 overflow-auto max-h-[60vh]">
                 <div className="text-xs text-stone-500 mb-3 pb-3 border-b border-stone-100">
                   <strong className="text-stone-700">Objet :</strong> {form.subject || <em>(vide)</em>}
                   {form.preheader && (
@@ -693,8 +682,8 @@ function CampaignEditor({ campaign, onClose, onSave }) {
 function CampaignViewer({ campaign: c, onClose, onSendTest }) {
   const previewHtml = useMemo(() => renderMarkdown(c.body_markdown), [c.body_markdown]);
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-sm p-2 md:p-6 overflow-y-auto">
-      <div className="bg-white dark:bg-stone-900 rounded-2xl shadow-2xl w-full max-w-3xl my-4 md:my-8">
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 p-2 md:p-6 overflow-y-auto">
+      <div className="bg-white dark:bg-stone-900 rounded-lg shadow-lg w-full max-w-3xl my-4 md:my-8">
         <div className="flex items-center justify-between p-4 md:p-5 border-b border-stone-200 dark:border-stone-700 sticky top-0 bg-white dark:bg-stone-900 rounded-t-2xl z-10">
           <div className="min-w-0">
             <h3 className="text-lg md:text-xl font-serif font-bold text-emerald-900 dark:text-yellow-400 truncate">
@@ -716,7 +705,7 @@ function CampaignViewer({ campaign: c, onClose, onSendTest }) {
         </div>
 
         <div className="p-4 md:p-5 space-y-4">
-          <div className="rounded-xl border border-stone-200 dark:border-stone-700 bg-white p-6 overflow-auto max-h-[60vh]">
+          <div className="rounded-lg border border-stone-200 dark:border-stone-700 bg-white p-6 overflow-auto max-h-[60vh]">
             <div className="text-xs text-stone-500 mb-3 pb-3 border-b border-stone-100">
               {c.preheader && <div><strong className="text-stone-700">Pré-header :</strong> {c.preheader}</div>}
             </div>

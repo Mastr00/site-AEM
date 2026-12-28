@@ -1,17 +1,19 @@
 import React from 'react';
-import { Instagram, Facebook, Mail, FileText } from 'lucide-react';
+import { Instagram, Facebook, Mail } from 'lucide-react';
 import SocialButton from '../ui/SocialButton';
+import Logo from '../ui/Logo';
 import Newsletter from '../ui/Newsletter';
 import { useLanguage } from '../../src/contexts/LanguageContext';
 
 export default function Footer({ navigate }) {
   const { t } = useLanguage();
   return (
-    <footer className="bg-stone-900 text-stone-400 py-12 md:py-16">
-      <div className="container mx-auto px-4">
+    <footer className="bg-stone-900 text-stone-400">
+      <div className="h-12 bg-emerald-900 text-dore"><div className="h-full zellige zellige-band" /></div>
+      <div className="container mx-auto px-4 md:px-8 py-12 md:py-16">
         <div className="grid md:grid-cols-4 gap-10 mb-10 border-b border-stone-800 pb-10">
           <div className="col-span-1 md:col-span-2">
-            <h3 className="text-white font-serif font-bold text-xl mb-4">AEM Nice-PACA</h3>
+            <Logo onDark className="h-16 mb-5" />
             <p className="max-w-sm mb-6 text-sm leading-relaxed">{t('footer.aboutDesc')}</p>
             <div className="flex gap-4">
               <SocialButton
@@ -41,10 +43,11 @@ export default function Footer({ navigate }) {
               <li><button onClick={() => navigate('home')} className="hover:text-yellow-500 transition-colors press">{t('nav.home')}</button></li>
               <li><button onClick={() => navigate('about')} className="hover:text-yellow-500 transition-colors press">{t('nav.about')}</button></li>
               <li><button onClick={() => navigate('events')} className="hover:text-yellow-500 transition-colors press">{t('nav.events')}</button></li>
+              <li><button onClick={() => navigate('arrival')} className="hover:text-yellow-500 transition-colors press">{t('nav.arrival')}</button></li>
               <li><button onClick={() => navigate('contact')} className="hover:text-yellow-500 transition-colors press">{t('nav.contact')}</button></li>
               <li>
                 <button onClick={() => navigate('legal')} className="hover:text-yellow-500 transition-colors inline-flex items-center gap-1 press">
-                  <FileText size={12} /> {t('footer.legalLink')}
+                  {t('footer.legalLink')}
                 </button>
               </li>
             </ul>

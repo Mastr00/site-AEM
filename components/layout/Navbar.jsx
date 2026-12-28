@@ -1,20 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Sun, Moon, ArrowRight } from 'lucide-react';
+import { Menu, X, Sun, Moon } from 'lucide-react';
 import LanguageSelector from '../../src/components/LanguageSelector';
 import { useLanguage } from '../../src/contexts/LanguageContext';
 import { useTheme } from '../../src/contexts/ThemeContext';
+import Logo from '../ui/Logo';
 
 export default function Navbar({ currentPage, navigate }) {
   const { t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = isMenuOpen ? 'hidden' : '';
@@ -26,42 +20,41 @@ export default function Navbar({ currentPage, navigate }) {
     setIsMenuOpen(false);
   };
 
+  const isCurrent = (id) => currentPage === id || (id === 'events' && currentPage === 'event');
+
   const openJoin = () => handleNav('join');
 
   const navItems = [
     { label: t('nav.home'), id: 'home' },
     { label: t('nav.about'), id: 'about' },
     { label: t('nav.events'), id: 'events' },
+    { label: t('nav.arrival'), id: 'arrival' },
     { label: t('nav.contact'), id: 'contact' },
   ];
 
   return (
     <>
-      <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white/90 dark:bg-stone-900/90 backdrop-blur-md shadow-lg py-3' : 'bg-transparent py-5'}`}>
-        <div className="container mx-auto px-4 md:px-8 flex justify-between items-center">
+      <nav className="fixed top-0 w-full z-50 bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-700">
+        <div className="container mx-auto px-4 md:px-8 h-16 md:h-20 flex justify-between items-center">
 
-          <div className="cursor-pointer group" onClick={() => handleNav('home')}>
-            <img
-              src="/logo.jpeg"
-              alt="AEM Logo"
-              className="h-12 md:h-16 lg:h-20 w-auto object-contain border-2 border-dore shadow-md group-hover:scale-105 transition-transform rounded-lg press"
-            />
-          </div>
+          <button onClick={() => handleNav('home')} aria-label={t('nav.home')} className="flex-shrink-0">
+            <Logo className="h-10 md:h-14" />
+          </button>
 
-          <div className="hidden md:flex items-center gap-6 lg:gap-8">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-8 text-stone-700 dark:text-stone-300">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => handleNav(item.id)}
-                className={`relative text-sm font-semibold tracking-wide uppercase transition-colors duration-300 hover:text-red-700 dark:hover:text-yellow-400 ${
-                  currentPage === item.id
+                className={`relative whitespace-nowrap text-base font-medium transition-colors hover:text-red-700 dark:hover:text-yellow-400 ${
+                  isCurrent(item.id)
                     ? 'text-emerald-900 dark:text-yellow-400'
                     : 'text-stone-600 dark:text-stone-300'
                 }`}
               >
                 {item.label}
-                {currentPage === item.id && (
-                  <span className="absolute -bottom-2 left-0 w-full h-0.5 bg-yellow-600 rounded-full animate-pulse" />
+                {isCurrent(item.id) && (
+                  <span className="absolute -bottom-1.5 left-0 w-full h-0.5 bg-dore" />
                 )}
               </button>
             ))}
@@ -72,31 +65,30 @@ export default function Navbar({ currentPage, navigate }) {
             <button
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="relative w-10 h-10 rounded-full flex items-center justify-center bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-yellow-400 hover:scale-110 transition-all press shadow-sm"
+              className="w-10 h-10 flex items-center justify-center hover:text-red-700 dark:hover:text-yellow-400 transition-colors"
             >
-              <Sun size={18} className={`absolute transition-all ${theme === 'dark' ? 'opacity-0 rotate-90 scale-0' : 'opacity-100 rotate-0 scale-100'}`} />
-              <Moon size={18} className={`absolute transition-all ${theme === 'dark' ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-0'}`} />
+              {theme === 'dark' ? <Moon size={18} /> : <Sun size={18} />}
             </button>
 
             <button
               onClick={openJoin}
-              className="bg-red-700 hover:bg-red-800 text-white px-6 py-2 rounded-full font-medium transition-all shadow-lg hover:-translate-y-0.5 press"
+              className="bg-red-700 hover:bg-red-800 text-white px-5 py-2.5 rounded-md font-medium transition-colors"
             >
               {t('nav.join')}
             </button>
           </div>
 
           {/* Mobile buttons */}
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-2">
             <button
               onClick={toggleTheme}
               aria-label="Toggle theme"
-              className="w-10 h-10 rounded-full flex items-center justify-center bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-yellow-400 press"
+              className="w-10 h-10 flex items-center justify-center text-stone-700 dark:text-stone-300"
             >
               {theme === 'dark' ? <Moon size={18} /> : <Sun size={18} />}
             </button>
             <button
-              className="text-emerald-900 dark:text-yellow-400 press w-10 h-10 flex items-center justify-center"
+              className="text-emerald-900 dark:text-stone-300 w-10 h-10 flex items-center justify-center"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-label="Menu"
             >
@@ -108,54 +100,38 @@ export default function Navbar({ currentPage, navigate }) {
 
       {/* Mobile Menu - Fullscreen */}
       {isMenuOpen && (
-        <div className="fixed inset-0 z-40 md:hidden mobile-menu-fullscreen">
-          <div className="absolute inset-0 bg-gradient-to-br from-emerald-900 via-emerald-800 to-red-900"></div>
-          <div
-            className="absolute inset-0 opacity-20 pointer-events-none"
-            style={{
-              backgroundImage:
-                'radial-gradient(circle at 25% 25%, #fbbf24 1.5px, transparent 1.5px), radial-gradient(circle at 75% 75%, #fbbf24 1.5px, transparent 1.5px)',
-              backgroundSize: '40px 40px',
-            }}
-          ></div>
-          <div className="relative flex flex-col h-full items-center justify-center px-6">
-            <img
-              src="/logo.jpeg"
-              alt="AEM Logo"
-              className="h-24 w-auto rounded-2xl border-2 border-yellow-500 shadow-2xl mb-12"
-            />
+        <div className="fixed inset-0 z-40 lg:hidden mobile-menu-fullscreen">
+          <div className="absolute inset-0 bg-emerald-900" />
+          <div className="absolute inset-0 zellige text-dore opacity-10" />
+          <div className="relative flex flex-col h-full items-center justify-center px-6 pt-16">
             <nav className="flex flex-col gap-2 w-full max-w-sm">
-              {navItems.map((item, idx) => (
+              {navItems.map((item) => (
                 <button
                   key={item.id}
                   onClick={() => handleNav(item.id)}
-                  className={`py-4 px-6 text-left font-serif text-2xl font-bold rounded-xl transition-all press ${
-                    currentPage === item.id
-                      ? 'bg-yellow-500 text-emerald-900'
-                      : 'text-white hover:bg-white/10'
+                  className={`py-4 px-6 text-start font-serif text-2xl font-bold border-b border-white/15 transition-colors ${
+                    isCurrent(item.id)
+                      ? 'text-yellow-400'
+                      : 'text-white hover:text-yellow-400'
                   }`}
-                  style={{ animation: `slide-up 0.5s ease-out ${idx * 0.08}s both` }}
                 >
-                  <span className="inline-flex items-center gap-3">
-                    {item.label}
-                    {currentPage === item.id && <ArrowRight size={20} />}
-                  </span>
+                  {item.label}
                 </button>
               ))}
               <button
                 onClick={() => handleNav('legal')}
-                className="mt-4 py-3 px-6 text-left text-sm text-white/70 hover:text-yellow-300 transition-colors"
+                className="mt-4 py-3 px-6 text-start text-sm text-white/70 hover:text-yellow-300 transition-colors"
               >
                 {t('nav.legal')}
               </button>
             </nav>
             <button
               onClick={() => { openJoin(); setIsMenuOpen(false); }}
-              className="mt-10 px-10 py-4 bg-red-600 hover:bg-red-700 text-white rounded-full font-bold shadow-2xl press flex items-center gap-2"
+              className="mt-8 px-10 py-4 bg-red-700 hover:bg-red-800 text-white rounded-md font-bold"
             >
-              {t('nav.join')} <ArrowRight size={20} />
+              {t('nav.join')}
             </button>
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+            <div className="mt-8 text-white">
               <LanguageSelector />
             </div>
           </div>

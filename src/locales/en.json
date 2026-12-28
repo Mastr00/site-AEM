@@ -3,25 +3,26 @@
         "home": "Home",
         "about": "About",
         "events": "Events",
+        "arrival": "New in Nice",
         "contact": "Contact",
         "join": "Join Us",
         "legal": "Legal Notice"
     },
     "notFound": {
         "title": "Page not found",
-        "description": "The page you're looking for doesn't exist or has been moved. No worries — find your way back in one click.",
+        "description": "The page you're looking for doesn't exist or has been moved.",
         "home": "Back to home",
         "back": "Previous page",
         "suggestions": "Maybe you were looking for…"
     },
     "hero": {
-        "badge": "Student Association · Since 2026",
+        "badge": "Student association since 2026",
         "title1": "Moroccan",
         "title2": "Excellence",
         "title3": "on the French Riviera",
-        "description": "Welcome to AEM Nice-PACA. We support, unite and celebrate Moroccan students in the region.",
-        "cta": "Join Us",
-        "learnMore": "Learn More",
+        "description": "AEM Nice-PACA helps Moroccan students settle in Nice and the surrounding region, and runs get-togethers throughout the year.",
+        "cta": "Join us",
+        "learnMore": "Learn more",
         "members": "Members",
         "community": "Community",
         "growing": "A growing community",
@@ -31,48 +32,48 @@
         "discover": "Discover"
     },
     "features": {
-        "title": "Our Pillars",
-        "subtitle": "AEM is committed to facilitating the integration and success of every Moroccan student in Nice.",
+        "title": "What we do",
+        "subtitle": "Three things, for students who have just arrived and for those already here.",
         "support": {
             "title": "Support",
-            "desc": "Help with administrative procedures, advice on finding housing and university registration for newcomers."
+            "desc": "Paperwork, finding a place to live, enrolling at university: we help newcomers find their way."
         },
         "integration": {
             "title": "Integration",
-            "desc": "Meetings, mentoring and outings to create strong bonds from your arrival on the French Riviera."
+            "desc": "Get-togethers, mentoring and outings, so you know people from the day you arrive."
         },
         "culture": {
             "title": "Culture",
-            "desc": "Moroccan cultural events to celebrate our heritage and share our traditions with the Nice community."
+            "desc": "Events around Moroccan culture, shared with people in Nice."
         }
     },
     "cta": {
-        "title": "Ready to Join the Adventure?",
-        "description": "Become a member of the AEM Nice-PACA community and participate in our mission of solidarity and excellence.",
-        "button": "Contact Us"
+        "title": "Want to join us?",
+        "description": "You can sign up online, in three short steps.",
+        "button": "Fill in the form"
     },
     "about": {
-        "title": "Our Story & Mission",
-        "intro1": "Founded on January 26, 2026 by a group of passionate students, the Moroccan Students Association of Nice-PACA was born from a simple desire: to create a home away from home.",
-        "intro2": "Our mission is twofold: to facilitate the integration of Moroccan students into the academic and social fabric of Nice, while highlighting our rich cultural heritage to the local community.",
+        "title": "Our story and what we do",
+        "intro1": "The Moroccan Students Association of Nice-PACA was founded on January 26, 2026 by a group of students, so that people arriving from Morocco don't find themselves alone.",
+        "intro2": "We help Moroccan students find their place at university and in the city, and we share Moroccan culture with people in Nice.",
         "vision": {
-            "title": "Vision",
-            "desc": "To become the reference for student mutual aid in the south of France and a cultural bridge between Morocco and France."
+            "title": "Our goal",
+            "desc": "For every Moroccan student in the region to know who to turn to when they need help."
         },
         "values": {
-            "title": "Values",
-            "desc": "Solidarity, Excellence, Respect and Conviviality are the key words that guide each of our actions."
+            "title": "Our values",
+            "desc": "Solidarity, excellence, respect and conviviality."
         },
-        "timelineTitle": "Our Journey",
+        "timelineTitle": "Since we started",
         "timeline": {
             "item1Year": "Jan 2026",
-            "item1": "Official creation of the association",
+            "item1": "The association is officially created",
             "item2Year": "Feb 2026",
-            "item2": "Launch of the first student support network in Nice",
+            "item2": "First student support network in Nice",
             "item3Year": "Mar 2026",
-            "item3": "First cultural and integration events",
-            "item4Year": "Tomorrow",
-            "item4": "Expansion across the PACA region and university partnerships"
+            "item3": "First cultural and welcome events",
+            "item4Year": "Next",
+            "item4": "Cover the whole PACA region and build partnerships with universities"
         },
         "stats": {
             "members": "Active members",
@@ -82,8 +83,8 @@
         }
     },
     "events": {
-        "title": "Our Events",
-        "subtitle": "Join us for unforgettable experiences throughout the year",
+        "title": "Our events",
+        "subtitle": "Get-togethers, culture and student life.",
         "programTag": "2026 Program",
         "viewDetails": "View details",
         "filters": {
@@ -92,20 +93,51 @@
             "cultural": "Cultural",
             "academic": "Academic"
         },
-        "noEvents": "No events found for this category",
+        "noEvents": "No events in this category yet",
         "emptyTitle": "First events coming soon",
-        "emptyDesc": "The association was just created. Follow us on Instagram to stay updated on upcoming announcements.",
-        "emptyCta": "Follow us on Instagram"
+        "emptyDesc": "The association is brand new. Upcoming dates will be announced on Instagram.",
+        "emptyCta": "Follow us on Instagram",
+        "upcoming": "Upcoming",
+        "past": "Past events",
+        "next": "Next event",
+        "noUpcoming": "No date announced yet.",
+        "errorTitle": "The events could not be loaded",
+        "errorDesc": "Check your connection and try again.",
+        "retry": "Try again",
+        "backToList": "All events",
+        "missingTitle": "Event not found",
+        "missingDesc": "It may have been removed, or the link is incomplete.",
+        "photos": "Photos",
+        "practical": "Practical information",
+        "googleCalendar": "Add to Google Calendar",
+        "otherCalendar": "Other calendar (.ics file)",
+        "directions": "Directions",
+        "share": "Share",
+        "copyLink": "Copy the link",
+        "linkCopied": "Link copied",
+        "join": "I'm coming",
+        "register": {
+            "name": "First and last name",
+            "submit": "I'm coming",
+            "left": "Places left:",
+            "done": "You are on the list. To cancel, write to us from the Contact page.",
+            "full": "This event is full.",
+            "closed": "Registration is closed.",
+            "invalidEmail": "This email address is not valid.",
+            "tooMany": "Too many attempts in a short time. Try again in a few minutes.",
+            "failed": "Your registration did not go through. Please try again later.",
+            "privacy": "Your name and email are used only to organise this event. Only the association's committee can see them. They are deleted 6 months after the event."
+        }
     },
     "contact": {
-        "title": "Contact Us",
-        "subtitle": "Do you have a question? Would you like to become a member or partner? Don't hesitate to send us a message.",
+        "title": "Contact us",
+        "subtitle": "A question, thinking of joining, an idea for a partnership? Write to us.",
         "email": "Email",
         "location": "Registered office",
         "locationAddress": "7 Boulevard Auguste Raynaud",
         "locationCity": "06100 Nice, France",
-        "socialTitle": "Follow our adventures",
-        "socialDesc": "Find all our stories and announcements in real time on Instagram.",
+        "socialTitle": "On Instagram",
+        "socialDesc": "Announcements and event photos.",
         "form": {
             "firstName": "First Name",
             "lastName": "Last Name",
@@ -113,25 +145,26 @@
             "message": "Message",
             "placeholderMessage": "Hello, I would like...",
             "sending": "Sending...",
-            "send": "Send Message",
-            "success": "Message sent successfully! We will respond to you as soon as possible.",
-            "error": "An error occurred. Please try again."
+            "send": "Send message",
+            "success": "Message sent. We'll reply as soon as we can.",
+            "error": "An error occurred. Please try again.",
+            "privacy": "Your message is read by the association's committee and used only to reply to you. It is deleted from our database after 12 months."
         }
     },
     "footer": {
         "about": "About",
-        "aboutDesc": "The Moroccan Students Association of Nice-PACA has been supporting and uniting Moroccan students since January 2026.",
+        "aboutDesc": "The Moroccan students' association of Nice and the PACA region, founded in January 2026.",
         "quickLinks": "Quick Links",
         "followUs": "Follow Us",
         "rights": "All rights reserved.",
         "madeWith": "Made with",
         "by": "by the AEM Nice-PACA team",
         "newsletterTitle": "Newsletter",
-        "newsletterDesc": "Get event announcements and news.",
+        "newsletterDesc": "Upcoming events, by email.",
         "newsletterSend": "Send",
         "newsletterSuccess": "Subscription confirmed. Thank you!",
-        "newsletterPendingConfirm": "Almost there! Check your inbox (and spam folder) to confirm your subscription via the link we just sent.",
-        "newsletterAlready": "You're already subscribed. See you soon!",
+        "newsletterPendingConfirm": "One step left: click the link we just emailed you (check your spam folder too).",
+        "newsletterAlready": "You're already subscribed.",
         "newsletterInvalidEmail": "Invalid email",
         "newsletterError": "Subscription failed. Please try again later.",
         "legalTitle": "Legal Information",
@@ -140,13 +173,13 @@
         "siret": "SIRET",
         "rna": "RNA No.",
         "address": "Registered office",
-        "legalLink": "Legal Notice"
+        "legalLink": "Legal Notice",
+        "newsletterPrivacy": "Your email is used only to send the newsletter. You can unsubscribe at any time."
     },
     "legal": {
-        "title": "Legal Notice",
-        "subtitle": "Legal information in accordance with French law",
+        "title": "Legal notice and privacy",
+        "subtitle": "Who publishes this site, what data it collects and how to exercise your rights.",
         "editorTitle": "Site Publisher",
-        "editorDesc": "This site is published by:",
         "legalForm": "Legal form",
         "legalFormValue": "Non-profit association (French 1901 law, ESS)",
         "declarationDate": "Registration date",
@@ -159,16 +192,118 @@
         "apeLabel": "APE Code",
         "apeValue": "94.99Z — Other voluntary membership organizations",
         "directorTitle": "Publication Director",
-        "directorDesc": "The President of the association, legal representative of AEM Nice-PACA.",
+        "directorDesc": "The president of the association, its legal representative.",
         "hostingTitle": "Hosting",
-        "hostingDesc": "This site is hosted by:",
-        "hostingValue": "Vercel Inc. — 340 S Lemon Ave #4133, Walnut, CA 91789, USA — vercel.com",
-        "dataTitle": "Personal Data (GDPR)",
-        "dataDesc": "In accordance with the General Data Protection Regulation (GDPR) and the French Data Protection Act, you have the right to access, rectify, delete and oppose personal data concerning you. To exercise these rights, contact us at the email address indicated on the Contact page.\n\nData collected via the membership form: first name, last name, email, phone (optional), institution, study level, field, city, arrival year, motivation, referral source, and for anti-fraud technical purposes the browser user-agent and the selected display language. This data is stored with our database provider (Supabase, European Union) and is never sold or shared with third parties for commercial purposes. Data collected via the contact form: name, email and message, forwarded to the association's mailbox via Formspree.",
-        "cookiesTitle": "Cookies",
-        "cookiesDesc": "This site does not use tracking or advertising cookies. Only technical cookies necessary for the proper functioning of the site may be used.",
+        "dataTitle": "Your personal data",
+        "cookiesTitle": "Cookies and statistics",
+        "cookiesDesc": "This site sets no advertising cookies and does not follow you on other sites. It only keeps these settings in your browser:",
         "ipTitle": "Intellectual Property",
-        "ipDesc": "All content on this site (texts, images, logos) is the property of AEM Nice-PACA, unless otherwise stated. Any reproduction, even partial, is prohibited without prior written authorization."
+        "ipDesc": "All content on this site (texts, images, logos) is the property of AEM Nice-PACA, unless otherwise stated. Any reproduction, even partial, is prohibited without prior written authorization.",
+        "phone": "Phone",
+        "moreLink": "More about your data",
+        "hostingDb": "Form data is stored with Supabase, on servers located in Paris.",
+        "dataIntro": "AEM Nice-PACA is the controller of the data collected on this site. It is used only for the purposes below. For any question:",
+        "keptLabel": "Kept for:",
+        "uses": [
+            {
+                "title": "Membership application",
+                "data": "Required: first name, last name, email, institution, study level and motivation. Optional: phone, field of study, city, year of arrival and how you heard about us. The site language and browser type are also recorded.",
+                "why": "To review your application and reply to you, with your consent. Without the required information, we cannot process it.",
+                "kept": "the time needed to review it. If it is rejected or archived, it is deleted 12 months after you sent it."
+            },
+            {
+                "title": "Members",
+                "data": "First name, last name, email, phone, institution, joining date and years for which the fee was paid.",
+                "why": "To manage your membership.",
+                "kept": "the length of your membership, then 3 years after you leave."
+            },
+            {
+                "title": "Contact form",
+                "data": "First name, last name, email, message and site language.",
+                "why": "To reply to you, which is our legitimate interest.",
+                "kept": "12 months in our database. The copy we receive by email is kept for as long as the conversation lasts."
+            },
+            {
+                "title": "Event registration",
+                "data": "Name, email and site language.",
+                "why": "To organise the event you asked to attend.",
+                "kept": "6 months after the event."
+            },
+            {
+                "title": "Newsletter",
+                "data": "Email, site language and sign-up date.",
+                "why": "To send you our news, with your consent. Every email contains an unsubscribe link.",
+                "kept": "until you unsubscribe. An unconfirmed sign-up is deleted after 30 days."
+            },
+            {
+                "title": "Spam protection",
+                "data": "A fingerprint of your IP address, recorded when you send a form. The address itself is not kept.",
+                "why": "To block automated submissions, which is our legitimate interest.",
+                "kept": "2 days at most."
+            },
+            {
+                "title": "Visit statistics",
+                "data": "Page viewed, referring site, approximate country, region and city, device, browser and loading speed.",
+                "why": "To know which pages are useful and whether the site is fast enough, which is our legitimate interest. You can opt out below, under “Cookies and statistics”.",
+                "kept": "the visit identifier is anonymised and changes every day. It cannot be used to follow you from one day to the next."
+            },
+            {
+                "title": "Invoices",
+                "data": "Name, address and, where relevant, email and SIRET number of the recipient.",
+                "why": "To meet our accounting obligations.",
+                "kept": "10 years."
+            },
+            {
+                "title": "Administration area",
+                "data": "For committee members: name, email, logins, stated reason and actions taken.",
+                "why": "To protect the data and know who changed it, which is our legitimate interest.",
+                "kept": "12 months for the activity log, and the term of office for the account."
+            }
+        ],
+        "sharedTitle": "Who has access",
+        "sharedDesc": "Only authorised committee members can see your data. We do not sell it. These providers process it on our behalf:",
+        "providers": [
+            {
+                "name": "Supabase",
+                "role": "database, hosted in Paris"
+            },
+            {
+                "name": "Vercel (United States)",
+                "role": "website hosting and visit statistics"
+            },
+            {
+                "name": "Resend (United States)",
+                "role": "sending the newsletter"
+            },
+            {
+                "name": "Formspree (United States)",
+                "role": "forwarding contact messages to our mailbox"
+            },
+            {
+                "name": "Google (Gmail)",
+                "role": "the association's mailbox"
+            }
+        ],
+        "transferDesc": "Vercel and Resend are certified under the EU-U.S. Data Privacy Framework. Write to us to find out more about each provider's safeguards.",
+        "outsideDesc": "Links to WhatsApp, Google Maps, Google Calendar, Instagram and Facebook send nothing until you click them. After that, those services' own rules apply.",
+        "rightsTitle": "Your rights",
+        "rightsDesc": "You can ask to see your data, correct it, delete it, receive a copy of it or restrict its use. You can also object to its use and withdraw your consent at any time.",
+        "rightsHow": "Write to us, we reply within one month:",
+        "cnilDesc": "If you are not satisfied with our reply, you can file a complaint with the CNIL, the French data protection authority:",
+        "stored": [
+            "the language and the light or dark mode you chose;",
+            "your refusal of statistics, if you expressed it;",
+            "a 24-hour block if the membership form was filled in by a bot;",
+            "for committee members only, the login to the administration area."
+        ],
+        "audienceDesc": "Visit statistics are produced by Vercel, without cookies.",
+        "audienceOn": "Statistics are turned on for this device.",
+        "audienceOff": "Statistics are turned off for this device.",
+        "audienceRefuse": "Turn off statistics",
+        "audienceAccept": "Turn statistics back on",
+        "photosTitle": "Photos",
+        "photosDesc": "Do you appear in a photo on this site and want it removed? Write to us:",
+        "updated": "Last updated: 28 December 2026."
     },
     "join": {
         "title": "Join AEM Nice-PACA",
@@ -176,24 +311,24 @@
         "step": "Step",
         "of": "of",
         "required": "Required field",
-        "optional": "(optional)",
+        "optional": "optional",
         "back": "Back",
         "next": "Next",
         "submit": "Send my application",
         "submitting": "Sending...",
-        "successTitle": "Application sent! 🎉",
-        "successDesc": "Thanks for joining the adventure. A board member will contact you very soon at the email address you provided.",
+        "successTitle": "Application sent",
+        "successDesc": "Thank you! A board member will write to you at the email address you gave.",
         "successCta": "Back to home",
         "errorTitle": "An error occurred",
         "errorDesc": "We couldn't send your application. Check your internet connection and try again. If the problem persists, please contact us directly.",
         "errorRetry": "Try again",
         "step1Title": "Your identity",
         "step2Title": "Your academic background",
-        "step3Title": "Motivation & consent",
+        "step3Title": "Motivation and consent",
         "firstName": "First name",
         "lastName": "Last name",
         "email": "Email",
-        "emailHelp": "We'll reach out here — double-check the spelling.",
+        "emailHelp": "We'll reach out here, so double-check the spelling.",
         "phone": "Phone",
         "institution": "Institution",
         "institutionPlaceholder": "e.g. Université Côte d'Azur, SKEMA, EDHEC, Polytech Nice…",
@@ -211,7 +346,7 @@
         "city": "City of residence",
         "arrivalYear": "Year you arrived in France",
         "motivation": "Why join AEM?",
-        "motivationPlaceholder": "Tell us about yourself and what motivates you to join the association…",
+        "motivationPlaceholder": "Introduce yourself in a few words and tell us what brings you here.",
         "motivationHelp": "Minimum 10 characters, 2000 maximum.",
         "referral": "How did you hear about us?",
         "referralOptions": {
@@ -235,20 +370,78 @@
             "consentRequired": "You must accept the privacy policy",
             "arrivalYearInvalid": "Invalid year (between 2000 and {year})"
         },
-        "optional": "optional",
-        "arrivalYearHelp": "Enter the full 4-digit year (e.g. 2024)"
+        "arrivalYearHelp": "Enter the full 4-digit year (e.g. 2024)",
+        "privacy": "Only the association's committee reads your application. You can ask for it to be deleted at any time."
     },
     "faq": {
         "title": "Frequently asked questions",
         "q1": "How do I join the association?",
         "a1": "Fill out the membership form via the 'Join Us' button at the top of the site. A board member will get back to you within a few days to finalize your registration.",
         "q2": "Is there a membership fee?",
-        "a2": "Membership terms and fees are specified during your registration. We remain accessible to all Moroccan students in the PACA region.",
+        "a2": "Membership terms and any fees are explained when you sign up.",
         "q3": "Who can join AEM Nice-PACA?",
-        "a3": "Any Moroccan student (or of Moroccan origin) enrolled in a higher education institution in the PACA region can join us. Supporters and friends of the community are also welcome at our events.",
+        "a3": "Any Moroccan student, or student of Moroccan origin, enrolled in higher education in the PACA region. Friends of the association are also welcome at our events.",
         "q4": "Where do events take place?",
-        "a4": "Our events are mainly held in Nice and nearby cities (Sophia Antipolis, Cannes, Marseille). Exact locations are communicated via our social networks and newsletter.",
+        "a4": "Mostly in Nice, sometimes in Sophia Antipolis, Cannes or Marseille. The exact venue is announced on our social media and in the newsletter.",
         "q5": "How can I become a volunteer or join the board?",
-        "a5": "Contact us directly via the Contact page, specifying your motivation. We organize an annual general meeting each year to renew the board."
+        "a5": "Write to us from the Contact page and say what you'd like to do. The board is renewed every year at the general meeting."
+    },
+    "arrival": {
+        "title": "New in Nice",
+        "subtitle": "What to do in your first weeks: residence permit, bank, transport and health.",
+        "note": "Amounts and deadlines checked in December 2026 on the official websites. They can change: if in doubt, trust the official website. This page is not legal advice.",
+        "permit": {
+            "title": "Residence permit",
+            "steps": [
+                "If you have a long-stay visa that serves as a residence permit (VLS-TS), validate it online within 3 months of arriving. The tax is €100.",
+                "Keep the validation confirmation with your passport.",
+                "To stay after your visa ends, apply for renewal online between 4 and 2 months before the end date. It costs €150. A late application costs €180 more.",
+                "Prepare your passport, enrolment certificate, transcripts and proof of income. The full list is on the official website."
+            ],
+            "links": [
+                "Validate your VLS-TS (in French)",
+                "Renew your residence permit (in French)",
+                "All the rules for foreign students (in French)"
+            ]
+        },
+        "bank": {
+            "title": "Bank",
+            "steps": [
+                "First ask the bank for its list of documents, as it varies from one bank to another. Your passport, visa and enrolment certificate are often required.",
+                "Compare the fees before you sign: card, account fees, transfers to Morocco.",
+                "Once the account is open, download your bank details (RIB). You need them for health refunds, a salary or a subscription.",
+                "If a bank refuses, ask for a refusal letter. No answer after 15 days also counts as a refusal. The Banque de France can then name a bank that must open an account for you. This is free."
+            ],
+            "links": [
+                "The right to a bank account, step by step (in French)"
+            ]
+        },
+        "transport": {
+            "title": "Transport",
+            "steps": [
+                "Buses and trams in Nice are run by Lignes d'Azur. Tram line 2 links the airport to the city centre.",
+                "If you travel every week, look at the passes for young people and students. Current prices are on the Lignes d'Azur website.",
+                "For Cannes, Antibes, Monaco or Marseille, take the TER regional train. If you travel often, check the conditions of the ZOU! Études pass."
+            ],
+            "links": [
+                "Lignes d'Azur",
+                "ZOU! Études pass (in French)"
+            ]
+        },
+        "health": {
+            "title": "Health",
+            "steps": [
+                "Once you are enrolled, apply for French social security on the official website. It is available in French, English and Spanish. It is free: do not pay another website to do it.",
+                "When you have your number, create your ameli account and add your bank details to receive refunds.",
+                "Choose a regular doctor (médecin traitant) and declare them: your appointments will be better refunded.",
+                "Université Côte d'Azur has a health centre, by appointment on 04 89 15 14 61 or on Doctolib. Appointments with a psychologist there are free.",
+                "In an emergency, call 15 or 112."
+            ],
+            "links": [
+                "Register for social security",
+                "Université Côte d'Azur health centre",
+                "Santé Psy Étudiant (in French)"
+            ]
+        }
     }
 }

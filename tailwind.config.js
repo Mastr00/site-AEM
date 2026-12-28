@@ -11,8 +11,8 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Inter', 'system-ui', 'sans-serif'],
-                serif: ['EB Garamond', 'Georgia', 'serif'],
+                sans: ['Inter Variable', 'system-ui', 'sans-serif'],
+                serif: ['EB Garamond Variable', 'Georgia', 'serif'],
             },
             colors: {
                 // Couleurs standards Tailwind
@@ -27,6 +27,7 @@ export default {
                     700: '#047857',
                     800: '#065f46',
                     900: '#064e3b',
+                    950: '#022c22',
                 },
                 stone: {
                     50: '#fafaf9',

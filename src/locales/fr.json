@@ -1,26 +1,27 @@
 {
     "nav": {
         "home": "Accueil",
-        "about": "À Propos",
+        "about": "À propos",
         "events": "Événements",
+        "arrival": "J'arrive à Nice",
         "contact": "Contact",
         "join": "Rejoindre",
-        "legal": "Mentions Légales"
+        "legal": "Mentions légales"
     },
     "notFound": {
         "title": "Page introuvable",
-        "description": "La page que tu cherches n'existe pas ou a été déplacée. Pas de panique, retrouve ton chemin en un clic.",
+        "description": "La page que vous cherchez n'existe pas ou a été déplacée.",
         "home": "Retour à l'accueil",
         "back": "Page précédente",
-        "suggestions": "Peut-être que tu cherchais…"
+        "suggestions": "Vous cherchiez peut-être…"
     },
     "hero": {
-        "badge": "Association Étudiante · Depuis 2026",
-        "title1": "L'Excellence",
-        "title2": "Marocaine",
+        "badge": "Association étudiante depuis 2026",
+        "title1": "L'excellence",
+        "title2": "marocaine",
         "title3": "sur la Côte d'Azur",
-        "description": "Bienvenue à l'AEM Nice-PACA. Nous accompagnons, fédérons et célébrons les étudiants marocains de la région.",
-        "cta": "Nous Rejoindre",
+        "description": "L'AEM Nice-PACA aide les étudiants marocains à s'installer à Nice et dans la région, et organise des rencontres tout au long de l'année.",
+        "cta": "Nous rejoindre",
         "learnMore": "En savoir plus",
         "members": "Membres",
         "community": "Communauté",
@@ -31,48 +32,48 @@
         "discover": "Découvrir"
     },
     "features": {
-        "title": "Nos Piliers",
-        "subtitle": "L'AEM s'engage pour faciliter l'intégration et la réussite de chaque étudiant marocain à Nice.",
+        "title": "Ce que nous faisons",
+        "subtitle": "Trois choses, pour les étudiants qui arrivent comme pour ceux qui sont déjà là.",
         "support": {
             "title": "Accompagnement",
-            "desc": "Aide aux démarches administratives, conseils pour la recherche de logement et inscription universitaire pour les nouveaux arrivants."
+            "desc": "Démarches administratives, recherche de logement, inscription à l'université : on aide les nouveaux arrivants à s'y retrouver."
         },
         "integration": {
             "title": "Intégration",
-            "desc": "Rencontres, parrainages et sorties pour créer des liens forts dès votre arrivée sur la Côte d'Azur."
+            "desc": "Des rencontres, des parrainages et des sorties pour connaître du monde dès votre arrivée."
         },
         "culture": {
             "title": "Culture",
-            "desc": "Événements culturels marocains pour célébrer notre patrimoine et partager nos traditions avec la communauté niçoise."
+            "desc": "Des événements autour de la culture marocaine, à partager avec les Niçois."
         }
     },
     "cta": {
-        "title": "Prêt à Rejoindre l'Aventure ?",
-        "description": "Devenez membre de la communauté AEM Nice-PACA et participez à notre mission de solidarité et d'excellence.",
-        "button": "Contactez-nous"
+        "title": "Envie de nous rejoindre ?",
+        "description": "L'adhésion se fait en ligne, en trois courtes étapes.",
+        "button": "Remplir le formulaire"
     },
     "about": {
-        "title": "Notre Histoire & Mission",
-        "intro1": "Fondée le 26 janvier 2026 par un groupe d'étudiants passionnés, l'Association des Étudiants Marocains de Nice-PACA est née d'une volonté simple : créer un foyer loin de chez soi.",
-        "intro2": "Notre mission est double : faciliter l'intégration des étudiants marocains dans le tissu académique et social niçois, tout en faisant rayonner notre riche patrimoine culturel auprès de la communauté locale.",
+        "title": "Notre histoire et notre mission",
+        "intro1": "L'Association des Étudiants Marocains de Nice-PACA a été fondée le 26 janvier 2026 par un groupe d'étudiants, pour que ceux qui arrivent du Maroc ne se retrouvent pas seuls.",
+        "intro2": "Nous aidons les étudiants marocains à trouver leur place à l'université et dans la ville, et nous faisons connaître la culture marocaine à Nice.",
         "vision": {
-            "title": "Vision",
-            "desc": "Devenir la référence d'entraide étudiante dans le sud de la France et un pont culturel entre le Maroc et la France."
+            "title": "Notre objectif",
+            "desc": "Que chaque étudiant marocain de la région sache à qui s'adresser quand il a besoin d'aide."
         },
         "values": {
-            "title": "Valeurs",
-            "desc": "Solidarité, Excellence, Respect et Convivialité sont les maîtres mots qui guident chacune de nos actions."
+            "title": "Nos valeurs",
+            "desc": "La solidarité, l'excellence, le respect et la convivialité."
         },
-        "timelineTitle": "Notre Parcours",
+        "timelineTitle": "Depuis la création",
         "timeline": {
             "item1Year": "Jan 2026",
             "item1": "Création officielle de l'association",
             "item2Year": "Fév 2026",
-            "item2": "Lancement du premier réseau d'entraide étudiante à Nice",
+            "item2": "Premier réseau d'entraide étudiante à Nice",
             "item3Year": "Mar 2026",
             "item3": "Premiers événements culturels et d'intégration",
-            "item4Year": "Demain",
-            "item4": "Expansion à toute la région PACA et partenariats universitaires"
+            "item4Year": "Ensuite",
+            "item4": "Couvrir toute la région PACA et nouer des partenariats avec les universités"
         },
         "stats": {
             "members": "Membres actifs",
@@ -82,8 +83,8 @@
         }
     },
     "events": {
-        "title": "Nos Événements",
-        "subtitle": "Rejoignez-nous pour des expériences inoubliables tout au long de l'année",
+        "title": "Nos événements",
+        "subtitle": "Rencontres, culture et vie étudiante.",
         "programTag": "Programmation 2026",
         "viewDetails": "Voir détails",
         "filters": {
@@ -92,20 +93,51 @@
             "cultural": "Culturel",
             "academic": "Académique"
         },
-        "noEvents": "Aucun événement trouvé pour cette catégorie",
+        "noEvents": "Aucun événement dans cette catégorie pour le moment",
         "emptyTitle": "Les premiers événements arrivent bientôt",
-        "emptyDesc": "L'association vient d'être créée. Suivez-nous sur Instagram pour ne rien manquer des annonces à venir.",
-        "emptyCta": "Nous suivre sur Instagram"
+        "emptyDesc": "L'association vient d'être créée. Les prochaines dates seront annoncées sur Instagram.",
+        "emptyCta": "Nous suivre sur Instagram",
+        "upcoming": "À venir",
+        "past": "Événements passés",
+        "next": "Prochain événement",
+        "noUpcoming": "Pas de date annoncée pour le moment.",
+        "errorTitle": "Impossible de charger les événements",
+        "errorDesc": "Vérifiez votre connexion puis réessayez.",
+        "retry": "Réessayer",
+        "backToList": "Tous les événements",
+        "missingTitle": "Événement introuvable",
+        "missingDesc": "Il a peut-être été retiré, ou le lien est incomplet.",
+        "photos": "Photos",
+        "practical": "Infos pratiques",
+        "googleCalendar": "Ajouter à Google Agenda",
+        "otherCalendar": "Autre agenda (fichier .ics)",
+        "directions": "Itinéraire",
+        "share": "Partager",
+        "copyLink": "Copier le lien",
+        "linkCopied": "Lien copié",
+        "join": "Je participe",
+        "register": {
+            "name": "Prénom et nom",
+            "submit": "Je participe",
+            "left": "Places restantes :",
+            "done": "C'est noté, vous êtes sur la liste. Pour annuler, écrivez-nous depuis la page Contact.",
+            "full": "Il n'y a plus de place pour cet événement.",
+            "closed": "Les inscriptions sont fermées.",
+            "invalidEmail": "Cette adresse email n'est pas valide.",
+            "tooMany": "Trop d'essais en peu de temps. Réessayez dans quelques minutes.",
+            "failed": "L'inscription n'a pas fonctionné. Réessayez plus tard.",
+            "privacy": "Votre nom et votre email servent uniquement à organiser cet événement. Seul le bureau de l'association les voit. Ils sont supprimés 6 mois après l'événement."
+        }
     },
     "contact": {
         "title": "Contactez-nous",
-        "subtitle": "Vous avez une question ? Vous souhaitez devenir membre ou partenaire ? N'hésitez pas à nous envoyer un message.",
+        "subtitle": "Une question, une envie d'adhérer, une idée de partenariat ? Écrivez-nous.",
         "email": "Email",
         "location": "Siège social",
         "locationAddress": "7 Boulevard Auguste Raynaud",
         "locationCity": "06100 Nice, France",
-        "socialTitle": "Suivez nos aventures",
-        "socialDesc": "Retrouvez toutes nos stories et annonces en temps réel sur Instagram.",
+        "socialTitle": "Sur Instagram",
+        "socialDesc": "Les annonces et les photos des événements.",
         "form": {
             "firstName": "Prénom",
             "lastName": "Nom",
@@ -114,39 +146,40 @@
             "placeholderMessage": "Bonjour, je souhaiterais...",
             "sending": "Envoi en cours...",
             "send": "Envoyer le message",
-            "success": "Message envoyé avec succès ! Nous vous répondrons dans les plus brefs délais.",
-            "error": "Une erreur s'est produite. Veuillez réessayer."
+            "success": "Message envoyé. Nous vous répondrons dès que possible.",
+            "error": "Une erreur s'est produite. Veuillez réessayer.",
+            "privacy": "Votre message est lu par le bureau de l'association et sert uniquement à vous répondre. Il est supprimé de notre base après 12 mois."
         }
     },
     "footer": {
-        "about": "À Propos",
-        "aboutDesc": "L'Association des Étudiants Marocains de Nice-PACA accompagne et fédère les étudiants marocains depuis janvier 2026.",
-        "quickLinks": "Liens Rapides",
+        "about": "À propos",
+        "aboutDesc": "L'association des étudiants marocains de Nice et de la région PACA, créée en janvier 2026.",
+        "quickLinks": "Liens rapides",
         "followUs": "Suivez-nous",
         "rights": "Tous droits réservés.",
         "madeWith": "Fait avec",
         "by": "par l'équipe AEM Nice-PACA",
         "newsletterTitle": "Newsletter",
-        "newsletterDesc": "Recevez nos annonces d'événements et actualités.",
+        "newsletterDesc": "Les prochains événements, par email.",
         "newsletterSend": "Envoyer",
         "newsletterSuccess": "Inscription confirmée. Merci !",
-        "newsletterPendingConfirm": "Presque ! Consulte ta boîte mail (et les spams) pour confirmer ton inscription via le lien que nous venons d'envoyer.",
-        "newsletterAlready": "Tu es déjà inscrit(e). À bientôt !",
+        "newsletterPendingConfirm": "Il reste une étape : cliquez sur le lien que nous venons de vous envoyer par email (vérifiez aussi les spams).",
+        "newsletterAlready": "Vous êtes déjà inscrit(e).",
         "newsletterInvalidEmail": "Email invalide",
-        "newsletterError": "Erreur d'inscription. Réessaie plus tard.",
+        "newsletterError": "L'inscription n'a pas fonctionné. Réessayez plus tard.",
         "legalTitle": "Informations légales",
         "officialName": "Dénomination",
         "siren": "SIREN",
         "siret": "SIRET",
         "rna": "N° RNA",
         "address": "Siège social",
-        "legalLink": "Mentions légales"
+        "legalLink": "Mentions légales",
+        "newsletterPrivacy": "Votre email sert uniquement à envoyer la newsletter. Vous pouvez vous désinscrire à tout moment."
     },
     "legal": {
-        "title": "Mentions Légales",
-        "subtitle": "Informations légales conformément aux obligations françaises",
+        "title": "Mentions légales et confidentialité",
+        "subtitle": "Qui publie ce site, quelles données il recueille et comment exercer vos droits.",
         "editorTitle": "Éditeur du site",
-        "editorDesc": "Le présent site est édité par :",
         "legalForm": "Forme juridique",
         "legalFormValue": "Association loi 1901 déclarée (ESS)",
         "declarationDate": "Date de déclaration",
@@ -159,16 +192,118 @@
         "apeLabel": "Code APE",
         "apeValue": "94.99Z — Autres organisations fonctionnant par adhésion volontaire",
         "directorTitle": "Directeur de la publication",
-        "directorDesc": "Le Président de l'association, représentant légal de l'AEM Nice-PACA.",
+        "directorDesc": "La présidente de l'association, sa représentante légale.",
         "hostingTitle": "Hébergement",
-        "hostingDesc": "Ce site est hébergé par :",
-        "hostingValue": "Vercel Inc. — 340 S Lemon Ave #4133, Walnut, CA 91789, USA — vercel.com",
-        "dataTitle": "Données personnelles (RGPD)",
-        "dataDesc": "Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi « Informatique et Libertés », vous disposez d'un droit d'accès, de rectification, de suppression et d'opposition aux données personnelles vous concernant. Pour exercer ces droits, contactez-nous à l'adresse email indiquée sur la page Contact.\n\nDonnées collectées via le formulaire d'adhésion : nom, prénom, email, téléphone (facultatif), établissement, niveau d'études, filière, ville, année d'arrivée, motivation, source de connaissance, et, à des fins techniques anti-fraude, l'agent utilisateur du navigateur (user-agent) ainsi que la langue d'affichage choisie. Ces données sont stockées chez notre hébergeur de base de données (Supabase, Union européenne) et ne sont jamais revendues ni partagées avec des tiers à des fins commerciales. Données collectées via le formulaire de contact : nom, email et message, transmis au bureau de l'association via Formspree.",
-        "cookiesTitle": "Cookies",
-        "cookiesDesc": "Ce site n'utilise pas de cookies de suivi publicitaire. Seuls les cookies techniques nécessaires au bon fonctionnement du site peuvent être utilisés.",
+        "dataTitle": "Vos données personnelles",
+        "cookiesTitle": "Cookies et statistiques",
+        "cookiesDesc": "Ce site ne dépose aucun cookie publicitaire et ne vous suit pas sur d'autres sites. Il garde seulement ces réglages dans votre navigateur :",
         "ipTitle": "Propriété intellectuelle",
-        "ipDesc": "L'ensemble du contenu présent sur ce site (textes, images, logos) est la propriété de l'AEM Nice-PACA, sauf mention contraire. Toute reproduction, même partielle, est interdite sans autorisation écrite préalable."
+        "ipDesc": "L'ensemble du contenu présent sur ce site (textes, images, logos) est la propriété de l'AEM Nice-PACA, sauf mention contraire. Toute reproduction, même partielle, est interdite sans autorisation écrite préalable.",
+        "phone": "Téléphone",
+        "moreLink": "En savoir plus sur vos données",
+        "hostingDb": "Les données des formulaires sont enregistrées chez Supabase, sur des serveurs situés à Paris.",
+        "dataIntro": "L'AEM Nice-PACA est responsable des données recueillies sur ce site. Elles servent uniquement à ce qui est écrit ci-dessous. Pour toute question :",
+        "keptLabel": "Conservation :",
+        "uses": [
+            {
+                "title": "Candidature d'adhésion",
+                "data": "Obligatoire : prénom, nom, email, établissement, niveau d'études et motivation. Facultatif : téléphone, filière, ville, année d'arrivée et comment vous nous avez connus. S'y ajoutent la langue du site et le type de navigateur.",
+                "why": "Pour étudier votre candidature et vous répondre, avec votre consentement. Sans les informations obligatoires, nous ne pouvons pas la traiter.",
+                "kept": "le temps de l'étudier. Si elle est refusée ou archivée, elle est supprimée 12 mois après son envoi."
+            },
+            {
+                "title": "Membres",
+                "data": "Prénom, nom, email, téléphone, établissement, date d'adhésion et années de cotisation payées.",
+                "why": "Pour gérer votre adhésion.",
+                "kept": "pendant votre adhésion, puis 3 ans après votre départ."
+            },
+            {
+                "title": "Formulaire de contact",
+                "data": "Prénom, nom, email, message et langue du site.",
+                "why": "Pour vous répondre, ce qui est notre intérêt légitime.",
+                "kept": "12 mois dans notre base. La copie reçue par email est gardée le temps de l'échange."
+            },
+            {
+                "title": "Inscription à un événement",
+                "data": "Nom, email et langue du site.",
+                "why": "Pour organiser l'événement auquel vous demandez à participer.",
+                "kept": "6 mois après l'événement."
+            },
+            {
+                "title": "Newsletter",
+                "data": "Email, langue du site et date d'inscription.",
+                "why": "Pour vous envoyer nos actualités, avec votre consentement. Chaque email contient un lien de désinscription.",
+                "kept": "jusqu'à votre désinscription. Une inscription non confirmée est supprimée après 30 jours."
+            },
+            {
+                "title": "Protection contre le spam",
+                "data": "Une empreinte de votre adresse IP, enregistrée à l'envoi d'un formulaire. L'adresse elle-même n'est pas gardée.",
+                "why": "Pour bloquer les envois automatiques, ce qui est notre intérêt légitime.",
+                "kept": "2 jours au maximum."
+            },
+            {
+                "title": "Statistiques de visite",
+                "data": "Page vue, site de provenance, pays, région et ville approximatifs, appareil, navigateur et vitesse d'affichage.",
+                "why": "Pour savoir quelles pages sont utiles et si le site est assez rapide, ce qui est notre intérêt légitime. Vous pouvez refuser plus bas, dans « Cookies et statistiques ».",
+                "kept": "l'identifiant de visite est anonymisé et change chaque jour. Il ne permet pas de vous suivre d'un jour à l'autre."
+            },
+            {
+                "title": "Factures",
+                "data": "Nom, adresse et, selon le cas, email et SIRET du destinataire.",
+                "why": "Pour respecter nos obligations comptables.",
+                "kept": "10 ans."
+            },
+            {
+                "title": "Espace d'administration",
+                "data": "Pour les membres du bureau : nom, email, connexions, motif indiqué et actions effectuées.",
+                "why": "Pour protéger les données et savoir qui les a modifiées, ce qui est notre intérêt légitime.",
+                "kept": "12 mois pour le journal, et la durée du mandat pour le compte."
+            }
+        ],
+        "sharedTitle": "Qui y a accès",
+        "sharedDesc": "Seuls les membres du bureau autorisés consultent vos données. Nous ne les vendons pas. Ces prestataires les traitent pour notre compte :",
+        "providers": [
+            {
+                "name": "Supabase",
+                "role": "base de données, hébergée à Paris"
+            },
+            {
+                "name": "Vercel (États-Unis)",
+                "role": "hébergement du site et statistiques de visite"
+            },
+            {
+                "name": "Resend (États-Unis)",
+                "role": "envoi de la newsletter"
+            },
+            {
+                "name": "Formspree (États-Unis)",
+                "role": "envoi des messages de contact vers notre boîte email"
+            },
+            {
+                "name": "Google (Gmail)",
+                "role": "boîte email de l'association"
+            }
+        ],
+        "transferDesc": "Vercel et Resend sont certifiés au titre du cadre de protection des données entre l'Union européenne et les États-Unis. Écrivez-nous pour en savoir plus sur les garanties de chaque prestataire.",
+        "outsideDesc": "Les liens vers WhatsApp, Google Maps, Google Agenda, Instagram et Facebook n'envoient rien tant que vous ne cliquez pas dessus. Ensuite, les règles de ces services s'appliquent.",
+        "rightsTitle": "Vos droits",
+        "rightsDesc": "Vous pouvez demander à consulter vos données, à les corriger, à les supprimer, à en recevoir une copie ou à limiter leur utilisation. Vous pouvez aussi vous opposer à leur utilisation et retirer votre consentement à tout moment.",
+        "rightsHow": "Écrivez-nous, nous répondons sous un mois :",
+        "cnilDesc": "Si notre réponse ne vous convient pas, vous pouvez déposer une plainte auprès de la CNIL :",
+        "stored": [
+            "la langue et le mode clair ou sombre que vous avez choisis ;",
+            "votre refus des statistiques, si vous l'avez exprimé ;",
+            "un blocage de 24 heures si le formulaire d'adhésion a été rempli par un robot ;",
+            "pour les membres du bureau seulement, la connexion à l'espace d'administration."
+        ],
+        "audienceDesc": "Les statistiques de visite sont faites par Vercel, sans cookie.",
+        "audienceOn": "Les statistiques sont activées sur cet appareil.",
+        "audienceOff": "Les statistiques sont désactivées sur cet appareil.",
+        "audienceRefuse": "Refuser les statistiques",
+        "audienceAccept": "Réactiver les statistiques",
+        "photosTitle": "Photos",
+        "photosDesc": "Vous apparaissez sur une photo du site et vous souhaitez son retrait ? Écrivez-nous :",
+        "updated": "Dernière mise à jour : 28 décembre 2026."
     },
     "join": {
         "title": "Rejoindre l'AEM Nice-PACA",
@@ -176,24 +311,24 @@
         "step": "Étape",
         "of": "sur",
         "required": "Champ requis",
-        "optional": "(facultatif)",
+        "optional": "facultatif",
         "back": "Précédent",
         "next": "Suivant",
         "submit": "Envoyer ma candidature",
         "submitting": "Envoi en cours...",
-        "successTitle": "Candidature envoyée ! 🎉",
-        "successDesc": "Merci de rejoindre l'aventure. Un membre du bureau vous recontactera très vite à l'adresse email que vous avez indiquée.",
+        "successTitle": "Candidature envoyée",
+        "successDesc": "Merci ! Un membre du bureau vous écrira à l'adresse email que vous avez indiquée.",
         "successCta": "Retour à l'accueil",
         "errorTitle": "Une erreur est survenue",
         "errorDesc": "Impossible d'envoyer votre candidature. Vérifiez votre connexion internet et réessayez. Si le problème persiste, contactez-nous directement.",
         "errorRetry": "Réessayer",
         "step1Title": "Votre identité",
         "step2Title": "Votre parcours étudiant",
-        "step3Title": "Motivation & consentement",
+        "step3Title": "Motivation et consentement",
         "firstName": "Prénom",
         "lastName": "Nom",
         "email": "Email",
-        "emailHelp": "On vous y recontactera — vérifiez bien l'orthographe.",
+        "emailHelp": "On vous y recontactera, vérifiez bien l'orthographe.",
         "phone": "Téléphone",
         "institution": "Établissement",
         "institutionPlaceholder": "Ex : Université Côte d'Azur, SKEMA, EDHEC, Polytech Nice…",
@@ -211,9 +346,9 @@
         "city": "Ville de résidence",
         "arrivalYear": "Année d'arrivée en France",
         "motivation": "Pourquoi rejoindre l'AEM ?",
-        "motivationPlaceholder": "Parle-nous de toi, de ce qui te motive à rejoindre l'association…",
+        "motivationPlaceholder": "Présentez-vous en quelques mots et dites-nous ce qui vous amène.",
         "motivationHelp": "Minimum 10 caractères, 2000 maximum.",
-        "referral": "Comment nous as-tu connus ?",
+        "referral": "Comment nous avez-vous connus ?",
         "referralOptions": {
             "instagram": "Instagram",
             "word": "Bouche à oreille",
@@ -235,20 +370,78 @@
             "consentRequired": "Vous devez accepter la politique de confidentialité",
             "arrivalYearInvalid": "Année invalide (entre 2000 et {year})"
         },
-        "optional": "facultatif",
-        "arrivalYearHelp": "Écris l'année complète sur 4 chiffres (ex : 2024)"
+        "arrivalYearHelp": "Écrivez l'année complète sur 4 chiffres (ex : 2024)",
+        "privacy": "Seul le bureau de l'association lit votre candidature. Vous pouvez demander sa suppression à tout moment."
     },
     "faq": {
         "title": "Questions fréquentes",
         "q1": "Comment rejoindre l'association ?",
         "a1": "Remplissez le formulaire d'adhésion via le bouton « Rejoindre » en haut du site. Un membre du bureau vous recontactera sous quelques jours pour finaliser votre inscription.",
         "q2": "Y a-t-il une cotisation ?",
-        "a2": "Les modalités d'adhésion et de cotisation sont précisées lors de votre inscription. Nous restons accessibles à tous les étudiants marocains de la région PACA.",
+        "a2": "Les modalités d'adhésion et de cotisation vous sont précisées lors de l'inscription.",
         "q3": "Qui peut adhérer à l'AEM Nice-PACA ?",
-        "a3": "Tout étudiant marocain (ou d'origine marocaine) inscrit dans un établissement d'enseignement supérieur en région PACA peut nous rejoindre. Les sympathisants et amis de la communauté sont également les bienvenus lors de nos événements.",
+        "a3": "Tout étudiant marocain ou d'origine marocaine inscrit dans un établissement d'enseignement supérieur en région PACA. Les événements sont aussi ouverts aux amis de l'association.",
         "q4": "Où se déroulent les événements ?",
-        "a4": "Nos événements se tiennent principalement à Nice et dans les villes voisines (Sophia Antipolis, Cannes, Marseille). Les lieux précis sont communiqués via nos réseaux sociaux et notre newsletter.",
+        "a4": "Surtout à Nice, parfois à Sophia Antipolis, Cannes ou Marseille. Le lieu exact est annoncé sur nos réseaux et dans la newsletter.",
         "q5": "Comment devenir bénévole ou rejoindre le bureau ?",
-        "a5": "Contactez-nous directement via la page Contact en précisant votre motivation. Nous organisons chaque année une assemblée générale pour renouveler le bureau."
+        "a5": "Écrivez-nous depuis la page Contact en disant ce que vous aimeriez faire. Le bureau est renouvelé chaque année en assemblée générale."
+    },
+    "arrival": {
+        "title": "J'arrive à Nice",
+        "subtitle": "Les démarches des premières semaines : titre de séjour, banque, transport et santé.",
+        "note": "Montants et délais vérifiés en décembre 2026 sur les sites officiels. Ils peuvent changer : en cas de doute, le site officiel a raison. Cette page ne remplace pas un conseil juridique.",
+        "permit": {
+            "title": "Titre de séjour",
+            "steps": [
+                "Vous avez un visa long séjour valant titre de séjour (VLS-TS) : validez-le en ligne dans les 3 mois qui suivent votre arrivée. La taxe est de 100 €.",
+                "Gardez la confirmation de validation avec votre passeport.",
+                "Pour rester après la fin du visa, demandez le renouvellement en ligne, entre 4 et 2 mois avant la date de fin. Il coûte 150 €. En retard, il faut compter 180 € de plus.",
+                "Préparez votre passeport, votre certificat de scolarité, vos relevés de notes et vos justificatifs de ressources. La liste complète est sur le site officiel."
+            ],
+            "links": [
+                "Valider son VLS-TS",
+                "Renouveler son titre de séjour",
+                "Toutes les règles pour les étudiants étrangers"
+            ]
+        },
+        "bank": {
+            "title": "Banque",
+            "steps": [
+                "Demandez d'abord à la banque la liste des documents : elle change d'une banque à l'autre. Le passeport, le visa et le certificat de scolarité sont souvent demandés.",
+                "Comparez les frais avant de signer : carte, tenue de compte, virements vers le Maroc.",
+                "Une fois le compte ouvert, téléchargez votre RIB. Il sert pour les remboursements de santé, un salaire ou un abonnement.",
+                "Si une banque refuse, demandez une lettre de refus. Sans réponse après 15 jours, c'est aussi un refus. La Banque de France peut alors désigner une banque qui devra vous ouvrir un compte. C'est gratuit."
+            ],
+            "links": [
+                "Le droit au compte, étape par étape"
+            ]
+        },
+        "transport": {
+            "title": "Transport",
+            "steps": [
+                "À Nice, les bus et les tramways sont ceux du réseau Lignes d'Azur. La ligne 2 du tramway relie l'aéroport au centre-ville.",
+                "Si vous prenez les transports toutes les semaines, regardez les abonnements pour les jeunes et les étudiants. Les tarifs à jour sont sur le site de Lignes d'Azur.",
+                "Pour aller à Cannes, Antibes, Monaco ou Marseille, prenez le TER. Si vous faites souvent le trajet, regardez les conditions du Pass ZOU ! Études."
+            ],
+            "links": [
+                "Lignes d'Azur",
+                "Pass ZOU ! Études"
+            ]
+        },
+        "health": {
+            "title": "Santé",
+            "steps": [
+                "Une fois inscrit dans votre établissement, demandez votre affiliation à la Sécurité sociale sur le site officiel. Il existe en français, en anglais et en espagnol. C'est gratuit : ne payez pas un autre site pour le faire.",
+                "Quand vous avez votre numéro, créez votre compte ameli et ajoutez votre RIB pour être remboursé.",
+                "Choisissez un médecin traitant et déclarez-le : vos consultations seront mieux remboursées.",
+                "Université Côte d'Azur a un centre de santé, sur rendez-vous au 04 89 15 14 61 ou sur Doctolib. Les consultations avec un psychologue y sont gratuites.",
+                "En cas d'urgence, appelez le 15 ou le 112."
+            ],
+            "links": [
+                "Inscription à la Sécurité sociale",
+                "Centre de santé d'Université Côte d'Azur",
+                "Santé Psy Étudiant"
+            ]
+        }
     }
 }

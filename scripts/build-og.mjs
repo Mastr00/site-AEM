@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Convertit public/og-image.svg → public/og-image.png et public/og-image.jpg.
+ * Convertit public/og-image.svg → og-image.png, et app-icon.svg → icônes PNG.
  * Appelé en `prebuild` pour que Vercel régénère le PNG à chaque déploiement.
  *
  * Raison : Facebook / WhatsApp / LinkedIn ne lisent PAS le SVG dans les
@@ -24,14 +24,19 @@ const conversions = [
     out: 'public/og-image.png',
     width: 1200, // Open Graph recommande 1200×630
   },
+  { src: 'public/app-icon.svg', out: 'public/apple-touch-icon.png', width: 180 },
+  { src: 'public/app-icon.svg', out: 'public/icon-192.png', width: 192 },
+  { src: 'public/app-icon.svg', out: 'public/icon-512.png', width: 512 },
 ];
 
 for (const { src, out, width } of conversions) {
-  const svg = await readFile(join(ROOT, src));
+  // Le SVG référence le logo par son chemin public ; resvg a besoin d'une data URI.
+  const logo = (await readFile(join(ROOT, 'public/logo-full.png'))).toString('base64');
+  const svg = (await readFile(join(ROOT, src), 'utf8'))
+    .replace('href="/logo-full.png"', `href="data:image/png;base64,${logo}"`);
   const resvg = new Resvg(svg, {
     fitTo: { mode: 'width', value: width },
-    background: '#064e3b', // match gradient start → couverture propre si fond transparent
-    font: { loadSystemFonts: false }, // pas de dépendance système, on ne fait que du texte vectorisé
+    font: { loadSystemFonts: false }, // pas de dépendance système : ne pas mettre de <text> dans les SVG, il ne serait pas rendu
   });
   const png = resvg.render().asPng();
   await writeFile(join(ROOT, out), png);

@@ -1,7 +1,10 @@
-import React, { useState } from 'react';
-import { Mail, Instagram, ArrowRight, Send, CheckCircle, XCircle } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { CheckCircle, XCircle } from 'lucide-react';
+import PrivacyNote from '../components/ui/PrivacyNote';
+import PageHeader from '../components/ui/PageHeader';
 import { useLanguage } from '../src/contexts/LanguageContext';
-import { haptic, celebrate } from '../src/lib/feedback';
+import { submitPublicForm } from '../src/lib/publicForms';
+import { haptic } from '../src/lib/feedback';
 
 /**
  * Contact form endpoint (Formspree).
@@ -18,7 +21,9 @@ const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID || 'mvzdrgpv';
 const FORMSPREE_URL = FORMSPREE_ID ? `https://formspree.io/f/${FORMSPREE_ID}` : null;
 
 export default function Contact() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const mountedAt = useRef(Date.now());
+  const [website, setWebsite] = useState(''); // champ leurre
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -45,7 +50,10 @@ export default function Contact() {
 
     setStatus('sending');
     try {
-      const res = await fetch(FORMSPREE_URL, {
+      // Deux envois : Formspree prévient le bureau par email, l'Edge Function
+      // garde le message dans l'espace admin. Un seul suffit pour que rien ne
+      // soit perdu.
+      const byEmail = fetch(FORMSPREE_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
@@ -53,15 +61,23 @@ export default function Contact() {
           email: formData.email,
           message: formData.message,
           _subject: `[Site AEM] Message de ${formData.firstName} ${formData.lastName}`,
+          _gotcha: website,
         }),
-      });
-      if (!res.ok) throw new Error('Formspree responded with ' + res.status);
-      celebrate(); // haptic success + confetti 🎉
+      }).then((res) => { if (!res.ok) throw new Error('Formspree responded with ' + res.status); });
+      const toAdmin = submitPublicForm('contact-submit', {
+        first_name: formData.firstName.trim(), last_name: formData.lastName.trim(),
+        email: formData.email.trim(), message: formData.message.trim(), website, locale: language,
+      }, mountedAt.current).then((err) => { if (err) throw new Error('contact-submit: ' + err); });
+
+      const results = await Promise.allSettled([byEmail, toAdmin]);
+      results.filter((r) => r.status === 'rejected').forEach((r) => console.warn('[Contact]', r.reason));
+      if (results.every((r) => r.status === 'rejected')) throw new Error('both channels failed');
+      haptic('success');
       setStatus('success');
       setFormData({ firstName: '', lastName: '', email: '', message: '' });
       setTimeout(() => setStatus('idle'), 5000);
     } catch (err) {
-      console.error('[Contact] Formspree error:', err);
+      console.error('[Contact]', err);
       haptic('error');
       setStatus('error');
       setTimeout(() => setStatus('idle'), 5000);
@@ -77,47 +93,32 @@ export default function Contact() {
 
   return (
     <div className="pt-10 min-h-screen animate-fade-in">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+      <div className="container mx-auto px-4 md:px-8 py-12">
+        <div className="grid md:grid-cols-2 gap-12">
 
           {/* Contact Info Colonne Gauche */}
-          <div className="space-y-8 animate-slide-up">
+          <div className="space-y-8">
+            <PageHeader title={t('contact.title')} subtitle={t('contact.subtitle')} />
+
             <div>
-              <h1 className="text-4xl font-serif font-bold text-emerald-900 mb-4">{t('contact.title')}</h1>
-              <p className="text-stone-600">
-                {t('contact.subtitle')}
-              </p>
+              <h2 className="text-xl font-bold text-emerald-900">{t('contact.email')}</h2>
+              <a href="mailto:aem.nice.contact@gmail.com" className="text-lg text-stone-700 dark:text-stone-300 underline underline-offset-4 decoration-dore hover:text-emerald-900">aem.nice.contact@gmail.com</a>
             </div>
 
-            <div className="space-y-6">
-              <div className="flex items-start gap-4 group cursor-pointer">
-                <div className="bg-yellow-100 p-3 rounded-lg text-yellow-700 group-hover:bg-yellow-600 group-hover:text-white transition-colors">
-                  <Mail size={24} />
-                </div>
-                <div>
-                  <h3 className="font-bold text-stone-800">{t('contact.email')}</h3>
-                  <a href="mailto:aem.nice.contact@gmail.com" className="text-stone-600 hover:text-emerald-900 transition-colors">aem.nice.contact@gmail.com</a>
-                </div>
-              </div>
-            </div>
-
-            {/* Social Proof Box */}
-            <div className="gradient-moroccan text-white p-8 rounded-2xl relative overflow-hidden shadow-xl animate-glow-pulse">
-              <div className="relative z-10">
-                <h3 className="text-xl font-serif font-bold mb-2 text-dore">{t('contact.socialTitle')}</h3>
-                <p className="text-white/90 text-sm mb-6">{t('contact.socialDesc')}</p>
-                <a href="https://www.instagram.com/aem_paca?igsh=MXN1cXJxNHRoajNqaQ==" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-yellow-300 font-bold hover:text-yellow-200 transition-colors animated-underline">
-                  @aem_paca <ArrowRight size={16} />
+            <div className="bg-emerald-900 text-white p-8 relative overflow-hidden">
+              <div className="absolute inset-0 zellige text-dore opacity-10" />
+              <div className="relative">
+                <h2 className="text-xl font-serif font-bold mb-2 text-white">{t('contact.socialTitle')}</h2>
+                <p className="text-white/90 text-sm mb-5">{t('contact.socialDesc')}</p>
+                <a href="https://www.instagram.com/aem_paca?igsh=MXN1cXJxNHRoajNqaQ==" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-yellow-400 font-semibold hover:underline underline-offset-4">
+                  @aem_paca
                 </a>
-              </div>
-              <div className="absolute -right-5 -bottom-5 text-white/20 rotate-12">
-                <Instagram size={120} />
               </div>
             </div>
           </div>
 
           {/* Formulaire Colonne Droite */}
-          <div className="glass-card p-8 md:p-10 rounded-3xl shadow-xl animate-slide-up" style={{ animationDelay: '0.2s' }}>
+          <div className="bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-lg p-6 md:p-10">
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
@@ -164,6 +165,7 @@ export default function Contact() {
                 <textarea
                   required
                   rows="4"
+                  maxLength={5000}
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
@@ -172,10 +174,12 @@ export default function Contact() {
                 />
               </div>
 
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={website} onChange={(e) => setWebsite(e.target.value)} className="hidden" />
+
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="w-full py-4 bg-red-700 hover:bg-red-800 text-white font-bold rounded-lg shadow-lg shadow-red-700/20 hover:shadow-red-700/40 transition-all transform active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full py-4 bg-red-700 hover:bg-red-800 text-white font-bold rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {status === 'sending' ? (
                   <>
@@ -183,12 +187,11 @@ export default function Contact() {
                     {t('contact.form.sending')}
                   </>
                 ) : (
-                  <>
-                    <Send size={20} />
-                    {t('contact.form.send')}
-                  </>
+                  t('contact.form.send')
                 )}
               </button>
+
+              <PrivacyNote text={t('contact.form.privacy')} />
 
               {/* Success/Error Messages */}
               {status === 'success' && (

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, AlertCircle, Loader2, Home, Mail } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
+import { Khatam } from '../components/ui/GeoIcons';
 import { supabase } from '../src/lib/supabase';
 import { haptic } from '../src/lib/feedback';
 
@@ -84,9 +85,7 @@ export default function NewsletterUnsubscribe({ navigate }) {
 
           {status === 'ok' && (
             <>
-              <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-100 dark:bg-emerald-900/30 border-4 border-emerald-500 mb-6 animate-scale-in">
-                <CheckCircle2 size={44} className="text-emerald-600 dark:text-emerald-400" />
-              </div>
+              <Khatam size={56} className="mx-auto mb-6 text-emerald-900" />
               <h1 className="text-3xl md:text-4xl font-serif font-bold text-emerald-900 dark:text-yellow-400 mb-3">
                 Désinscription confirmée
               </h1>
@@ -101,9 +100,8 @@ export default function NewsletterUnsubscribe({ navigate }) {
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <button
                   onClick={() => navigate('home')}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-900 text-white rounded-lg font-semibold hover:bg-emerald-800 transition-all shadow-lg press"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-900 text-white rounded-lg font-semibold hover:bg-emerald-800 transition-all"
                 >
-                  <Home size={18} />
                   Retour à l'accueil
                 </button>
               </div>
@@ -112,10 +110,8 @@ export default function NewsletterUnsubscribe({ navigate }) {
 
           {status === 'already' && (
             <>
-              <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-yellow-100 dark:bg-yellow-900/30 border-4 border-yellow-500 mb-6">
-                <Mail size={44} className="text-yellow-600 dark:text-yellow-400" />
-              </div>
-              <h1 className="text-3xl font-serif font-bold text-stone-800 dark:text-stone-100 mb-3">
+              <Khatam size={56} className="mx-auto mb-6 text-dore" />
+              <h1 className="text-3xl font-serif font-bold text-emerald-900 mb-3">
                 C'est déjà fait
               </h1>
               <p className="text-stone-600 dark:text-stone-300 mb-8">
@@ -123,9 +119,8 @@ export default function NewsletterUnsubscribe({ navigate }) {
               </p>
               <button
                 onClick={() => navigate('home')}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-stone-800 dark:bg-stone-700 text-white rounded-lg font-semibold hover:bg-stone-900 dark:hover:bg-stone-600 transition-all press"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-900 text-white rounded-lg font-semibold hover:bg-emerald-800 transition-colors"
               >
-                <Home size={18} />
                 Retour à l'accueil
               </button>
             </>
@@ -133,10 +128,8 @@ export default function NewsletterUnsubscribe({ navigate }) {
 
           {(status === 'invalid' || status === 'error') && (
             <>
-              <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-red-100 dark:bg-red-900/30 border-4 border-red-500 mb-6">
-                <AlertCircle size={44} className="text-red-600 dark:text-red-400" />
-              </div>
-              <h1 className="text-3xl font-serif font-bold text-red-900 dark:text-red-300 mb-3">
+              <Khatam size={56} className="mx-auto mb-6 text-red-700" />
+              <h1 className="text-3xl font-serif font-bold text-emerald-900 mb-3">
                 {status === 'invalid' ? 'Lien invalide' : 'Erreur technique'}
               </h1>
               <p className="text-stone-600 dark:text-stone-300 mb-8 leading-relaxed">
@@ -147,16 +140,14 @@ export default function NewsletterUnsubscribe({ navigate }) {
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <button
                   onClick={() => navigate('home')}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-900 text-white rounded-lg font-semibold hover:bg-emerald-800 transition-all press"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-900 text-white rounded-lg font-semibold hover:bg-emerald-800 transition-colors"
                 >
-                  <Home size={18} />
                   Accueil
                 </button>
                 <button
                   onClick={() => navigate('contact')}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-600 text-stone-800 dark:text-stone-200 rounded-lg font-semibold hover:border-yellow-600 transition-all press"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-stone-800 border border-stone-300 dark:border-stone-600 text-stone-800 dark:text-stone-200 rounded-lg font-semibold hover:border-yellow-600 transition-colors"
                 >
-                  <Mail size={18} />
                   Nous contacter
                 </button>
               </div>

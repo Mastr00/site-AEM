@@ -1,23 +1,20 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  FileText,
   Loader2,
   Plus,
   Pencil,
   Trash2,
   X,
-  AlertCircle,
   CheckCircle2,
-  Eye,
   Download,
   Building2,
   User,
   Save,
   Send,
   Ban,
-  Receipt,
   Copy,
 } from 'lucide-react';
+import { Khatam } from '../ui/GeoIcons';
 import { supabase } from '../../src/lib/supabase';
 
 /* ===========================================================
@@ -33,7 +30,7 @@ import { supabase } from '../../src/lib/supabase';
 
 const STATUS_META = {
   draft:     { label: 'Brouillon', cls: 'bg-stone-100 text-stone-700 border-stone-300', dot: 'bg-stone-400' },
-  sent:      { label: 'Envoyée',   cls: 'bg-blue-100 text-blue-800 border-blue-300',    dot: 'bg-blue-500' },
+  sent:      { label: 'Envoyée',   cls: 'bg-white text-emerald-900 border-emerald-700',    dot: 'bg-emerald-700' },
   paid:      { label: 'Payée',     cls: 'bg-emerald-100 text-emerald-800 border-emerald-300', dot: 'bg-emerald-500' },
   cancelled: { label: 'Annulée',   cls: 'bg-red-100 text-red-800 border-red-300',       dot: 'bg-red-500' },
 };
@@ -271,8 +268,8 @@ export default function InvoicesView({ adminEmail, pushToast }) {
         }
         .inv-input:focus {
           outline: none;
-          border-color: rgb(202 138 4);
-          box-shadow: 0 0 0 3px rgb(234 179 8 / 0.15);
+          border-color: rgb(4 120 87);
+          box-shadow: 0 0 0 3px rgb(4 120 87 / 0.15);
         }
         .dark .inv-input {
           background: rgb(41 37 36);
@@ -283,11 +280,11 @@ export default function InvoicesView({ adminEmail, pushToast }) {
 
       {/* Stats header */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <StatCard icon={Pencil}      label="Brouillons"   value={stats.totalDraft} accent="stone" />
-        <StatCard icon={Send}        label="Envoyées"     value={stats.totalSent}  accent="blue"
+        <StatCard label="Brouillons"   value={stats.totalDraft} />
+        <StatCard label="Envoyées"     value={stats.totalSent}
                   hint={stats.sumPending > 0 ? `${eurFmt(stats.sumPending)} en attente` : null} />
-        <StatCard icon={CheckCircle2} label="Payées"      value={stats.totalPaid}  accent="emerald" />
-        <StatCard icon={Receipt}     label="Total encaissé" value={eurFmt(stats.sumPaid)} accent="yellow" />
+        <StatCard label="Payées"      value={stats.totalPaid} />
+        <StatCard label="Total encaissé" value={eurFmt(stats.sumPaid)} />
       </div>
 
       {/* Toolbar */}
@@ -309,7 +306,7 @@ export default function InvoicesView({ adminEmail, pushToast }) {
           />
           <button
             onClick={() => setEditing({ ...EMPTY_INVOICE })}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-900 text-white hover:bg-emerald-800 font-semibold shadow-md whitespace-nowrap press"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-900 text-white hover:bg-emerald-800 font-semibold whitespace-nowrap press"
           >
             <Plus size={18} />
             Nouvelle facture
@@ -324,8 +321,8 @@ export default function InvoicesView({ adminEmail, pushToast }) {
           Chargement des factures…
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-2xl border-2 border-dashed border-stone-300 dark:border-stone-700 p-12 text-center">
-          <FileText size={40} className="mx-auto mb-3 text-stone-400" />
+        <div className="rounded-lg border border-dashed border-stone-300 dark:border-stone-700 p-12 text-center">
+          <Khatam className="w-8 h-8 mx-auto mb-4 text-dore" />
           <p className="text-stone-600 dark:text-stone-400 mb-4">
             {invoices.length === 0 ? 'Aucune facture pour l\'instant.' : 'Aucune facture ne correspond aux filtres.'}
           </p>
@@ -374,23 +371,12 @@ export default function InvoicesView({ adminEmail, pushToast }) {
 /* ===========================================================
  *  Sub-components
  * =========================================================== */
-function StatCard({ icon: Icon, label, value, accent, hint }) {
-  const accents = {
-    emerald: 'text-emerald-700 bg-emerald-50 dark:bg-emerald-900/20 dark:text-emerald-300',
-    yellow:  'text-yellow-700 bg-yellow-50 dark:bg-yellow-900/20 dark:text-yellow-300',
-    stone:   'text-stone-700 bg-stone-100 dark:bg-stone-800 dark:text-stone-200',
-    blue:    'text-blue-700 bg-blue-50 dark:bg-blue-900/20 dark:text-blue-300',
-  };
+function StatCard({ label, value, hint }) {
   return (
-    <div className="rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 p-4 flex items-center gap-3">
-      <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${accents[accent]}`}>
-        <Icon size={20} />
-      </div>
-      <div className="min-w-0 flex-1">
-        <div className="text-xs text-stone-500 dark:text-stone-400 truncate">{label}</div>
-        <div className="text-lg font-bold text-stone-900 dark:text-stone-100 truncate">{value}</div>
-        {hint && <div className="text-xs text-stone-500 mt-0.5 truncate">{hint}</div>}
-      </div>
+    <div className="rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 p-4 min-w-0">
+      <div className="text-sm text-stone-600 dark:text-stone-300 truncate">{label}</div>
+      <div className="text-2xl font-serif font-bold text-emerald-900 dark:text-yellow-400 truncate mt-1">{value}</div>
+      {hint && <div className="text-xs text-stone-500 dark:text-stone-400 mt-1 truncate">{hint}</div>}
     </div>
   );
 }
@@ -399,7 +385,7 @@ function FilterChip({ active, onClick, label }) {
   return (
     <button
       onClick={onClick}
-      className={`px-3 py-1.5 rounded-full text-sm font-medium border transition-colors ${
+      className={`px-3 py-1.5 rounded text-sm font-medium border transition-colors ${
         active
           ? 'bg-emerald-900 text-white border-emerald-900 dark:bg-yellow-400 dark:text-stone-900 dark:border-yellow-400'
           : 'bg-white dark:bg-stone-800 text-stone-700 dark:text-stone-200 border-stone-300 dark:border-stone-600 hover:border-emerald-500'
@@ -415,14 +401,14 @@ function InvoiceRow({ invoice: inv, onEdit, onDuplicate, onDelete, onUpdateStatu
   const isDraft = inv.status === 'draft';
 
   return (
-    <div className="rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 p-4 hover:shadow-md transition-shadow">
+    <div className="rounded-lg border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 p-4">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 mb-1 flex-wrap">
             <span className="font-mono text-sm font-semibold text-stone-900 dark:text-stone-100">
               {inv.invoice_number}
             </span>
-            <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold rounded-full border ${meta.cls}`}>
+            <span className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-semibold rounded border ${meta.cls}`}>
               <span className={`w-1.5 h-1.5 rounded-full ${meta.dot}`} />
               {meta.label}
             </span>
@@ -483,7 +469,7 @@ function InvoiceRow({ invoice: inv, onEdit, onDuplicate, onDelete, onUpdateStatu
         {isDraft && (
           <button
             onClick={() => onUpdateStatus('sent')}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-lg border border-blue-300 text-blue-700 hover:bg-blue-50 dark:hover:bg-blue-900/20 press"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-lg border border-stone-300 dark:border-stone-600 hover:border-emerald-500 text-stone-700 dark:text-stone-200 press"
           >
             <Send size={14} />
             Marquer envoyée
@@ -581,8 +567,8 @@ function InvoiceEditor({ invoice, onClose, onSave }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-sm p-2 md:p-6 overflow-y-auto">
-      <div className="bg-white dark:bg-stone-900 rounded-2xl shadow-2xl w-full max-w-3xl my-4 md:my-8">
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 p-2 md:p-6 overflow-y-auto">
+      <div className="bg-white dark:bg-stone-900 rounded-lg shadow-lg w-full max-w-3xl my-4 md:my-8">
         {/* Header */}
         <div className="flex items-center justify-between p-4 md:p-5 border-b border-stone-200 dark:border-stone-700 sticky top-0 bg-white dark:bg-stone-900 rounded-t-2xl z-10">
           <div>
@@ -720,7 +706,7 @@ function InvoiceEditor({ invoice, onClose, onSave }) {
           </div>
 
           {/* Récap totaux */}
-          <div className="rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/50 p-4">
+          <div className="rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800/50 p-4">
             <div className="flex justify-between text-sm text-stone-600 dark:text-stone-400 mb-1">
               <span>Sous-total HT</span>
               <span>{eurFmt(totals.subtotal_cents)}</span>

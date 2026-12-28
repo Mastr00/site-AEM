@@ -10,8 +10,8 @@
 //
 //  Sécurité :
 //    verify_jwt=true : le JWT de session Supabase est vérifié automatiquement
-//    (signé par le projet). En plus on check dans le code que l'email du JWT
-//    correspond à l'admin hardcodé — double verrou.
+//    (signé par le projet). En plus, le code vérifie que l'email du JWT
+//    correspond à une ligne active de admin_users.
 //
 //  Secrets (env vars Supabase) :
 //    - SUPABASE_URL             (auto)
@@ -25,8 +25,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 // @ts-ignore
 import { serve } from 'https://deno.land/std@0.220.0/http/server.ts';
-
-const ADMIN_EMAIL = 'aem.nice.contact@gmail.com';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -259,9 +257,12 @@ serve(async (req) => {
     if (userErr || !user?.email) {
       return json({ error: 'unauthorized' }, 401);
     }
-    if (user.email.toLowerCase() !== ADMIN_EMAIL) {
-      return json({ error: 'forbidden' }, 403);
-    }
+    // Client service-role : contourne la RLS pour les lectures et mises à jour
+    const db = createClient(SUPABASE_URL, SERVICE_ROLE);
+    const actorEmail = user.email.toLowerCase();
+    const { data: admin } = await db
+      .from('admin_users').select('email').eq('email', actorEmail).eq('active', true).maybeSingle();
+    if (!admin) return json({ error: 'forbidden' }, 403);
 
     const body = await req.json().catch(() => ({}));
     const { campaignId, mode, testEmail } = body as {
@@ -272,9 +273,6 @@ serve(async (req) => {
 
     if (!campaignId || typeof campaignId !== 'string') return json({ error: 'campaignId required' }, 400);
     if (mode !== 'test' && mode !== 'send') return json({ error: 'mode must be test or send' }, 400);
-
-    // Client service-role pour bypass RLS sur les lectures/updates admin
-    const db = createClient(SUPABASE_URL, SERVICE_ROLE);
 
     // ---- Load campaign
     const { data: campaign, error: loadErr } = await db
@@ -330,6 +328,12 @@ serve(async (req) => {
       .from('newsletter_campaigns')
       .update({ status: 'sending' })
       .eq('id', campaign.id);
+
+    // Journal : le trigger ne voit pas qui agit ici (service_role)
+    await db.from('admin_activity_log').insert({
+      actor_email: actorEmail, action: 'send', entity: 'newsletter_campaigns',
+      entity_id: campaign.id, label: campaign.subject,
+    });
 
     // Fetch des abonnés confirmés (service_role bypass RLS)
     const { data: subs, error: subsErr } = await db

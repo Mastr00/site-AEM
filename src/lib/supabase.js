@@ -37,9 +37,9 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
 });
 
 /**
- * Email addresses allowed to access /admin. Must match the RLS policy on the
- * `membership_applications` table — editing this list in the frontend alone
- * is NOT enough, you must also update the RLS policy in Supabase.
+ * Accès de secours, utilisé seulement tant que la migration 017 n'est pas
+ * appliquée. Ensuite, les comptes sont dans la table `admin_users`
+ * (onglet Équipe) : ne pas ajouter d'adresse ici.
  */
 export const ADMIN_EMAILS = ['aem.nice.contact@gmail.com'];
 

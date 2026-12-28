@@ -45,14 +45,12 @@ export default function BackToTop({
       aria-hidden={!visible}
       className={[
         'fixed right-4 bottom-20 md:bottom-6 z-40',
-        'w-12 h-12 rounded-full',
+        'w-11 h-11 rounded-md',
         'bg-emerald-900 hover:bg-emerald-800 dark:bg-yellow-500 dark:hover:bg-yellow-400',
         'text-white dark:text-emerald-950',
-        'shadow-lg shadow-emerald-900/30 dark:shadow-yellow-500/30',
         'flex items-center justify-center',
         'transition-all duration-300 ease-out',
         'focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-yellow-500/50',
-        'active:scale-90',
         visible
           ? 'opacity-100 translate-y-0 pointer-events-auto'
           : 'opacity-0 translate-y-4 pointer-events-none',
