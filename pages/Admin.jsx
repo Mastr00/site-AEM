@@ -310,9 +310,15 @@ function LoginScreen({ navigate }) {
     if (error) {
       setStatus('error');
       // La base refuse la création de compte aux adresses absentes de l'équipe (migration 019)
-      setError(/saving new user|signups not allowed/i.test(error.message)
-        ? "Cette adresse n'a pas d'accès. Demande à un responsable de l'ajouter dans Équipe."
-        : error.message || 'Erreur inconnue');
+      if (/saving new user|signups not allowed/i.test(error.message)) {
+        setError("Cette adresse n'a pas d'accès. Demande à un responsable de l'ajouter dans Équipe.");
+      } else if (error.code === 'over_email_send_rate_limit') {
+        setError("Trop de liens demandés pour l'instant. Réessaie dans une heure, ou utilise un appareil où tu es encore connecté.");
+      } else if (error.code === 'email_address_not_authorized') {
+        setError("Le service d'emails ne peut pas encore écrire à cette adresse. Préviens un responsable.");
+      } else {
+        setError(error.message || 'Erreur inconnue');
+      }
     } else {
       setStatus('sent');
     }
