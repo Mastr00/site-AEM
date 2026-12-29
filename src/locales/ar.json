@@ -47,6 +47,17 @@
             "desc": "فعاليات حول الثقافة المغربية نتقاسمها مع سكان نيس."
         }
     },
+    "affiliations": {
+        "title": "الاعتماد والتجمّع",
+        "consulate": {
+            "title": "القنصلية العامة للمغرب بمارسيليا",
+            "desc": "جمعية AEM Nice-PACA معتمدة لدى القنصلية العامة للمملكة المغربية بمارسيليا."
+        },
+        "collective": {
+            "title": "Collectif des Forces Solidaires",
+            "desc": "جمعية AEM Nice-PACA عضو في تجمّع Collectif des Forces Solidaires."
+        }
+    },
     "cta": {
         "title": "هل تريد الانضمام إلينا؟",
         "description": "يتم الانضمام عبر الإنترنت في ثلاث خطوات قصيرة.",

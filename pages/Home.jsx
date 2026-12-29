@@ -1,4 +1,5 @@
 import React from 'react';
+import Affiliations from '../components/ui/Affiliations';
 import FeatureCard from '../components/ui/FeatureCard';
 import { DoorIcon, LinkIcon, StarIcon } from '../components/ui/GeoIcons';
 import NextEvent from '../components/ui/NextEvent';
@@ -70,6 +71,8 @@ export default function Home({ navigate }) {
           </div>
         </div>
       </section>
+
+      <Affiliations className="container mx-auto px-4 sm:px-6 md:px-8 pb-16 md:pb-24" />
 
       {/* CTA */}
       <section className="py-16 md:py-24 bg-emerald-900 text-white relative overflow-hidden">

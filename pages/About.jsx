@@ -3,6 +3,7 @@ import { useLanguage } from '../src/contexts/LanguageContext';
 import { Khatam } from '../components/ui/GeoIcons';
 import PageHeader from '../components/ui/PageHeader';
 import ZelligeDivider from '../components/ui/ZelligeDivider';
+import Affiliations from '../components/ui/Affiliations';
 import FAQ from '../components/ui/FAQ';
 
 export default function About() {
@@ -51,6 +52,8 @@ export default function About() {
               </div>
             </div>
           </div>
+
+          <Affiliations className="mb-16" />
 
           <ZelligeDivider />
 

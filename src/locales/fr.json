@@ -47,6 +47,17 @@
             "desc": "Des événements autour de la culture marocaine, à partager avec les Niçois."
         }
     },
+    "affiliations": {
+        "title": "Agrément et collectif",
+        "consulate": {
+            "title": "Consulat général du Maroc à Marseille",
+            "desc": "L'AEM Nice-PACA est agréée par le Consulat général du Royaume du Maroc à Marseille."
+        },
+        "collective": {
+            "title": "Collectif des Forces Solidaires",
+            "desc": "L'AEM Nice-PACA fait partie du Collectif des Forces Solidaires."
+        }
+    },
     "cta": {
         "title": "Envie de nous rejoindre ?",
         "description": "L'adhésion se fait en ligne, en trois courtes étapes.",

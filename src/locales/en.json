@@ -47,6 +47,17 @@
             "desc": "Events around Moroccan culture, shared with people in Nice."
         }
     },
+    "affiliations": {
+        "title": "Accreditation and collective",
+        "consulate": {
+            "title": "Consulate General of Morocco in Marseille",
+            "desc": "AEM Nice-PACA is accredited by the Consulate General of the Kingdom of Morocco in Marseille."
+        },
+        "collective": {
+            "title": "Collectif des Forces Solidaires",
+            "desc": "AEM Nice-PACA is a member of the Collectif des Forces Solidaires."
+        }
+    },
     "cta": {
         "title": "Want to join us?",
         "description": "You can sign up online, in three short steps.",
